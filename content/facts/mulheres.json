@@ -1,0 +1,23 @@
+{
+  "id": "mulheres",
+  "kind": "music",
+  "date": "2013-10-11",
+  "place": {
+    "set": "telas",
+    "x": 4.7
+  },
+  "small": true,
+  "title": {
+    "pt": "Mulheres",
+    "en": "Mulheres",
+    "es": "Mulheres"
+  },
+  "short": {
+    "pt": "Na TV Gazeta, no dia seguinte.",
+    "en": "On TV Gazeta, the day after.",
+    "es": "En TV Gazeta, al día siguiente."
+  },
+  "sources": [
+    "relato"
+  ]
+}

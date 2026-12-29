@@ -1,0 +1,44 @@
+{
+  "id": "rock-touche",
+  "kind": "music",
+  "date": "2013",
+  "place": {
+    "set": "tv",
+    "x": 35.9
+  },
+  "title": {
+    "pt": "Rock Touché",
+    "en": "Rock Touché",
+    "es": "Rock Touché"
+  },
+  "short": {
+    "pt": "O CD da dupla, com a capa oficial. O retrato é esse, e a pose também.",
+    "en": "The duo’s CD, with its official cover. Same picture, same pose.",
+    "es": "El CD del dúo, con la portada oficial. La foto es esa, y la pose también."
+  },
+  "detail": {
+    "pt": [
+      "Produção, gravação e mixagem de Maurício Cersosimo, no Mixnova Studios, em São Paulo. A discografia dele registra o disco em 2013."
+    ],
+    "en": [
+      "Produced, recorded and mixed by Maurício Cersosimo at Mixnova Studios, São Paulo. His discography lists it under 2013."
+    ],
+    "es": [
+      "Producción, grabación y mezcla de Maurício Cersosimo en Mixnova Studios, São Paulo. Su discografía lo registra en 2013."
+    ]
+  },
+  "links": [
+    {
+      "url": "http://www.mauriciocersosimo.com/full-discography.html",
+      "label": {
+        "pt": "Discografia de Maurício Cersosimo",
+        "en": "Maurício Cersosimo’s discography",
+        "es": "Discografía de Maurício Cersosimo"
+      }
+    }
+  ],
+  "sources": [
+    "cersosimo",
+    "relato"
+  ]
+}

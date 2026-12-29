@@ -1,0 +1,23 @@
+{
+  "id": "tititi",
+  "kind": "music",
+  "date": "2013-08",
+  "place": {
+    "set": "programas",
+    "x": 38.7
+  },
+  "small": true,
+  "title": {
+    "pt": "Revista TiTiTi",
+    "en": "TiTiTi magazine",
+    "es": "Revista TiTiTi"
+  },
+  "short": {
+    "pt": "Em agosto, também saímos em papel.",
+    "en": "In August we were in print, too.",
+    "es": "En agosto también salimos en papel."
+  },
+  "sources": [
+    "relato"
+  ]
+}

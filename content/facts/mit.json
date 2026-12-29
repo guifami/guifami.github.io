@@ -1,0 +1,22 @@
+{
+  "id": "mit",
+  "kind": "education",
+  "date": "2026",
+  "place": {
+    "set": "formacao",
+    "x": 19.6
+  },
+  "title": {
+    "pt": "MIT Professional Education",
+    "en": "MIT Professional Education",
+    "es": "MIT Professional Education"
+  },
+  "short": {
+    "pt": "Leadership & Innovation, em 2026.",
+    "en": "Leadership & Innovation, in 2026.",
+    "es": "Leadership & Innovation, en 2026."
+  },
+  "sources": [
+    "linkedin"
+  ]
+}

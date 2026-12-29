@@ -1,0 +1,52 @@
+@let w = book.words();
+@let it = fact();
+@if (brand(); as id) {<app-brand [id]="id" [size]="3.3" />}
+@if (date() || it.company) {
+  <p class="date" [class.sr]="brand() && !date()">{{ date() }}@if (it.company) {<span>{{ date() ? ' · ' : '' }}{{ it.company }}</span>}</p>
+}
+<h3>{{ title() }}</h3>
+@if (metric(); as deed) {
+  <p class="metric"><strong>{{ deed.value }}</strong> <span>{{ deed.label }}</span></p>
+} @else {
+  <p class="short">{{ short() }}</p>
+}
+
+@if (it.cover) {
+  <img ngSrc="images/capa-rock-touche.png" width="236" height="213" [alt]="title()" class="cover" />
+}
+@if (it.site) {
+  <p class="doors">
+    <a class="door" [href]="it.site" target="_blank" rel="noopener">{{ w.open }}<span class="sr"> {{ title() }}, {{ w.newTab }}</span></a>
+  </p>
+}
+@if (mine(); as repo) {
+  <p class="doors">
+    <a class="door code" [href]="'https://github.com/guifami/' + repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.6 2 12l6.4 6.4 1.7-1.7L5.4 12l4.7-4.7zM15.600 5.6l-1.7 1.7 4.7 4.7-4.7 4.7 1.7 1.7L22 12z" /></svg>{{ w.code }}<span class="sr">, {{ w.newTab }}</span></a>
+  </p>
+} @else if (it.repos; as repos) {<app-repos [repos]="repos" [of]="title()" />}
+@if (videos()[0]; as video) {<app-video class="first" [id]="video.id" [url]="video.url" [title]="video.title" />}
+@if (related(); as other) {
+  <p class="doors"><a class="door" [routerLink]="book.home()" [fragment]="other.id">{{ book.say(other.title) }}</a></p>
+}
+
+<details>
+  <summary>{{ w.more }}<span class="sr">: {{ title() }}</span></summary>
+  @if (metric()) {<p>{{ short() }}</p>}
+  @for (text of detail(); track $index) {
+    <p>{{ text }}</p>
+  }
+  @if (videos().length > 1) {
+    <ul class="videos">
+      @for (video of videos().slice(1); track video.title) {
+        <li><app-video [id]="video.id" [url]="video.url" [title]="video.title" /></li>
+      }
+    </ul>
+  }
+  <p class="sources">
+    {{ sources().length > 1 ? w.sources : w.source }}:
+    @for (source of sources(); track source.name; let last = $last) {
+      @if (source.url) {<a [href]="source.url" target="_blank" rel="noopener">{{ source.name }}</a>} @else {<span>{{ source.name }}</span>}{{ last && !links().length ? '' : ', ' }}
+    }
+    @for (link of links(); track link.url; let last = $last) {<a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>{{ last ? '' : ', ' }}}
+  </p>
+</details>

@@ -1,0 +1,33 @@
+{
+  "id": "festival-2013",
+  "kind": "music",
+  "date": "2013-11",
+  "place": {
+    "set": "telas",
+    "x": 18.0
+  },
+  "small": true,
+  "title": {
+    "pt": "De volta ao teatro",
+    "en": "Back at the theatre",
+    "es": "De vuelta al teatro"
+  },
+  "short": {
+    "pt": "VI Festival de Talentos, no Teatro Santos Dumont.",
+    "en": "6th Talent Festival, at Teatro Santos Dumont.",
+    "es": "VI Festival de Talentos, en el Teatro Santos Dumont."
+  },
+  "videos": [
+    {
+      "id": "zBS1-nxdFNM",
+      "title": {
+        "pt": "VI Festival de Talentos",
+        "en": "VI Festival de Talentos",
+        "es": "VI Festival de Talentos"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

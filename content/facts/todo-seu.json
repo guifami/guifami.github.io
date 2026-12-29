@@ -1,0 +1,33 @@
+{
+  "id": "todo-seu",
+  "kind": "music",
+  "date": "2013-08-23",
+  "place": {
+    "set": "programas",
+    "x": 20.0
+  },
+  "title": {
+    "pt": "Todo Seu",
+    "en": "Todo Seu",
+    "es": "Todo Seu"
+  },
+  "short": {
+    "pt": "Em 23 de agosto de 2013, no programa do Ronnie Von, na TV Gazeta, com a capa do nosso CD no telão.",
+    "en": "On August 23, 2013, on Ronnie Von’s show, on TV Gazeta, with the cover of our CD on the big screen.",
+    "es": "El 23 de agosto de 2013, en el programa de Ronnie Von, en TV Gazeta, con la portada de nuestro CD en la pantalla."
+  },
+  "videos": [
+    {
+      "id": "WDXBJyZd8AQ",
+      "title": {
+        "pt": "Gui e Rafa no Todo Seu",
+        "en": "Gui e Rafa on Todo Seu",
+        "es": "Gui e Rafa en Todo Seu"
+      }
+    }
+  ],
+  "sources": [
+    "youtube",
+    "relato"
+  ]
+}

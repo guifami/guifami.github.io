@@ -1,0 +1,72 @@
+{
+  "linkedin": {
+    "pt": "LinkedIn",
+    "en": "LinkedIn",
+    "es": "LinkedIn",
+    "url": "https://www.linkedin.com/in/guilherme-ruiz-da-silva-007005228/"
+  },
+  "github": {
+    "pt": "GitHub",
+    "en": "GitHub",
+    "es": "GitHub",
+    "url": "https://github.com/guifami"
+  },
+  "youtube": {
+    "pt": "YouTube",
+    "en": "YouTube",
+    "es": "YouTube"
+  },
+  "globoplay": {
+    "pt": "Globoplay",
+    "en": "Globoplay",
+    "es": "Globoplay",
+    "url": "https://globoplay.globo.com/v/2789149/"
+  },
+  "showlivre": {
+    "pt": "Descrição do vídeo do Showlivre",
+    "en": "Showlivre video description",
+    "es": "Descripción del video de Showlivre",
+    "url": "https://www.youtube.com/watch?v=4SbGUh-z3pU"
+  },
+  "cersosimo": {
+    "pt": "Discografia de Maurício Cersosimo",
+    "en": "Maurício Cersosimo’s discography",
+    "es": "Discografía de Maurício Cersosimo",
+    "url": "http://www.mauriciocersosimo.com/full-discography.html"
+  },
+  "selo-arquitetura": {
+    "pt": "Selo Arquitetura de Soluções Expert, no Brasil Open Badge",
+    "en": "Arquitetura de Soluções Expert badge, on Brasil Open Badge",
+    "es": "Insignia Arquitetura de Soluções Expert, en Brasil Open Badge",
+    "url": "https://www.brasilopenbadge.com.br/pages/badge/1a3aa7bab246413dd3ca90a1c82c0b75/ot"
+  },
+  "selo-rpa": {
+    "pt": "Selo RPA Automation Anywhere Expert, no Brasil Open Badge",
+    "en": "RPA Automation Anywhere Expert badge, on Brasil Open Badge",
+    "es": "Insignia RPA Automation Anywhere Expert, en Brasil Open Badge",
+    "url": "https://www.brasilopenbadge.com.br/pages/badge/3f75052bf33e6faa7836fd08ce3dc754"
+  },
+  "selo-hacka": {
+    "pt": "Selo Hacka Itaú Pró, no Brasil Open Badge",
+    "en": "Hacka Itaú Pró badge, on Brasil Open Badge",
+    "es": "Insignia Hacka Itaú Pró, en Brasil Open Badge",
+    "url": "https://www.brasilopenbadge.com.br/pages/badge/649c19233a78835a043226bd23004943/ot"
+  },
+  "relato": {
+    "pt": "Relato do Guilherme, dez/2026",
+    "en": "Told by Guilherme, Dec 2026",
+    "es": "Relato de Guilherme, dic/2026"
+  },
+  "sitio": {
+    "pt": "Código deste site",
+    "en": "This site’s code",
+    "es": "Código de este sitio",
+    "url": "https://github.com/guifami/guifami.github.io"
+  },
+  "adorocinema": {
+    "pt": "Ficha do filme no AdoroCinema",
+    "en": "The film’s page on AdoroCinema",
+    "es": "Ficha de la película en AdoroCinema",
+    "url": "https://www.adorocinema.com/filmes/filme-220557/"
+  }
+}

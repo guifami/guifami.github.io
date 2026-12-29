@@ -1,0 +1,23 @@
+{
+  "id": "aprendiz",
+  "kind": "career",
+  "date": "2021-03/2022-02",
+  "place": {
+    "set": "cidade",
+    "x": 7
+  },
+  "title": {
+    "pt": "Jovem aprendiz",
+    "en": "Apprentice",
+    "es": "Aprendiz"
+  },
+  "short": {
+    "pt": "Comecei em dados e operações e migrei para automação.",
+    "en": "I started in data and operations and moved to automation.",
+    "es": "Empecé en datos y operaciones y pasé a automatización."
+  },
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

@@ -1,0 +1,176 @@
+// The game has to open every time, and not only on the first visit with everything in order.
+import { type Page, expect, test } from '@playwright/test';
+
+const drawn = (page: Page, timeout = 25_000) => page.waitForSelector('app-game.drawn', { timeout });
+const start = (page: Page) => page.getByRole('button', { name: 'Começar' });
+const reading = (page: Page) => page.evaluate(() => !document.documentElement.classList.contains('game'));
+/** Breaks what matches, as many times as asked, and then lets it pass. */
+const breaks = async (page: Page, what: RegExp, times = Infinity) => {
+  const count = { asked: 0 };
+  await page.route(what, (route) => (count.asked++ < times ? route.fulfill({ status: 404, body: 'gone' }) : route.continue()));
+  return count;
+};
+/** The world really follows the visitor: a figure frozen on the screen would not do. */
+const walks = async (page: Page) => {
+  const sign = page.locator('app-hud .set span').first();
+  await page.evaluate(() => (location.hash = 'cidade'));
+  await expect(sign).toHaveText('Carreira Profissional', { timeout: 15_000 });
+  await expect.poll(() => page.evaluate(() => document.querySelector('.notice')?.textContent), { timeout: 20_000 }).toBe('');
+};
+
+test.describe('the game opens @gpu', () => {
+  test('on the second visit, on a reload, and with another tab open', async ({ page, context }) => {
+    await page.goto('/');
+    await drawn(page);
+    await start(page).click();
+    await page.reload();
+    await drawn(page);
+    const other = await context.newPage();
+    await other.goto('/');
+    await drawn(other);
+    await walks(other);
+  });
+
+  test('again after "Read instead", in this tab with the button, and by itself in the next visit', async ({ page, context }) => {
+    await page.goto('/');
+    await drawn(page);
+    await page.getByRole('button', { name: /Setlist/ }).click();
+    await page.getByRole('button', { name: 'Ler sem jogar' }).click();
+    await expect.poll(() => reading(page)).toBe(true);
+    await expect(page.locator('.notice')).toContainText('versão para ler');
+    // The next visit.
+    const next = await context.newPage();
+    await next.goto('/');
+    await drawn(next);
+    // The same tab, after a reload: still to read, and the yellow button opens the game with sound.
+    await page.reload();
+    expect(await reading(page)).toBe(true);
+    await start(page).click();
+    await drawn(page);
+    await expect(page.getByRole('button', { name: 'Desligar o som' })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 10_000 }).toBeGreaterThan(100);
+    await walks(page);
+  });
+
+  test('for who had asked to read in an older version', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('plugado.mode', 'read'));
+    await page.goto('/');
+    await drawn(page);
+  });
+
+  for (const [name, what] of [['page', /\/main-[^/]*\.js/], ['3D', /\/chunk-[^/]*\.js/]] as const) test(`when an old copy asks for a script of the ${name} that is not there anymore`, async ({ page }) => {
+    await breaks(page, what, 1);
+    await page.goto('/');
+    await drawn(page);
+    await walks(page);
+  });
+
+  test('when a set does not come at once', async ({ page }) => {
+    const title = await breaks(page, /world\/titulo\.bin/, 2);
+    const other = await breaks(page, /world\/natal\.bin/, 4);
+    await page.goto('/');
+    await drawn(page);
+    await expect.poll(() => other.asked, { timeout: 20_000 }).toBeGreaterThan(4);
+    expect(title.asked).toBe(3);
+    await page.evaluate(() => (location.hash = 'violoes'));
+    await expect.poll(() => page.evaluate(() => document.querySelector('.notice')?.textContent), { timeout: 20_000 }).toBe('');
+  });
+
+  test('when WebGPU does not answer', async ({ page }) => {
+    await page.addInitScript(() => 'GPU' in window && ((window as any).GPU.prototype.requestAdapter = () => new Promise(() => undefined)));
+    await page.goto('/');
+    await expect(page.locator('.notice')).toHaveText('Montando o palco…', { timeout: 6000 });
+    await drawn(page);
+    await walks(page);
+  });
+
+  test('when WebGPU refuses, and when there is none', async ({ page, context }) => {
+    await page.addInitScript(() => 'GPU' in window && ((window as any).GPU.prototype.requestAdapter = async () => null));
+    await page.goto('/');
+    await drawn(page);
+    const none = await context.newPage();
+    await none.addInitScript(() => Reflect.deleteProperty(Navigator.prototype, 'gpu'));
+    await none.goto('/');
+    await drawn(none);
+    await walks(none);
+  });
+
+  test('when WebGPU says that it drew, and the screen is empty', async ({ page }) => {
+    await page.addInitScript(() => 'GPUQueue' in window && ((window as any).GPUQueue.prototype.submit = () => undefined));
+    await page.goto('/');
+    await drawn(page);
+    await walks(page);
+  });
+
+  test('again when the graphics card is lost', async ({ page }) => {
+    await page.addInitScript(() => {
+      if (!('GPUAdapter' in window)) return;
+      const ask = (window as any).GPUAdapter.prototype.requestDevice;
+      (window as any).GPUAdapter.prototype.requestDevice = async function (...it: unknown[]) {
+        const device = await ask.apply(this, it);
+        Object.defineProperty(device, 'lost', { value: new Promise((lose) => ((window as any).lose = () => lose({ reason: 'unknown', message: 'The computer slept' }))) });
+        return device;
+      };
+    });
+    await page.goto('/');
+    await drawn(page);
+    await page.locator('.world canvas').evaluate((it) => (it.id = 'lost'));
+    await page.evaluate(() => (window as any).lose());
+    await expect(page.locator('.world canvas:not(#lost)')).toBeVisible();
+    await expect(page.locator('#lost')).toHaveCount(0);
+    await walks(page);
+  });
+
+  test('again when WebGL is lost', async ({ page }) => {
+    await page.goto('/?webgl');
+    await drawn(page);
+    await page.locator('.world canvas').evaluate((it: HTMLCanvasElement) => (it.id = 'lost') && it.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext());
+    await expect(page.locator('.world canvas:not(#lost)')).toBeVisible();
+    await walks(page);
+    expect(await reading(page)).toBe(false);
+  });
+
+  test('for who asked the system for less movement, but only after the button', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('.notice')).toContainText('versão para ler');
+    await start(page).click();
+    await drawn(page);
+  });
+});
+
+test.describe('when nothing works, the page is still there to read', () => {
+  test('without the script of the page', async ({ page }) => {
+    const main = await breaks(page, /\/main-[^/]*\.js/);
+    await page.goto('/');
+    await expect.poll(() => reading(page)).toBe(true);
+    await page.waitForTimeout(500);
+    expect(main.asked).toBe(2);
+    await expect(page.getByRole('heading', { name: 'Carreira Profissional' })).toBeVisible();
+    await start(page).click();
+    await expect.poll(() => main.asked).toBeGreaterThan(2);
+  });
+
+  test('without the 3D, and says what to do', async ({ page }) => {
+    const parts = await breaks(page, /world\/.*\.bin/);
+    await page.goto('/');
+    await expect(page.locator('.notice')).toContainText('não carregou', { timeout: 30_000 });
+    expect(await reading(page)).toBe(true);
+    await page.unroute(/world\/.*\.bin/);
+    expect(parts.asked).toBeGreaterThan(0);
+    await start(page).click();
+    await page.waitForLoadState();
+    await expect.poll(() => reading(page)).toBe(false);
+  });
+
+  test('without any way to draw', async ({ page }) => {
+    await page.addInitScript(() => {
+      Reflect.deleteProperty(Navigator.prototype, 'gpu');
+      HTMLCanvasElement.prototype.getContext = () => null;
+    });
+    await page.goto('/');
+    await expect(page.locator('.notice')).toContainText('não desenha em 3D');
+    await start(page).click();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+  });
+});

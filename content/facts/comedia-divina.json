@@ -1,0 +1,44 @@
+{
+  "id": "comedia-divina",
+  "kind": "music",
+  "date": "2017",
+  "place": {
+    "set": "telas",
+    "x": 42.6
+  },
+  "title": {
+    "pt": "A Comédia Divina",
+    "en": "A Comédia Divina (The Divine Comedy)",
+    "es": "A Comédia Divina (La comedia divina)"
+  },
+  "short": {
+    "pt": "Nossa participação especial no cinema: com Murilo Rosa, cantamos no palco de uma igreja fundada por Satanás.",
+    "en": "Our special appearance in a film: with the actor Murilo Rosa, we sang on the stage of a church founded by Satan.",
+    "es": "Nuestra participación especial en el cine: con el actor Murilo Rosa, cantamos en el escenario de una iglesia fundada por Satanás."
+  },
+  "detail": {
+    "pt": [
+      "O filme é de 2017, com direção de Toni Venturi. É uma comédia baseada em “A Igreja do Diabo”, conto de Machado de Assis, com referências à Divina Comédia, de Dante Alighieri."
+    ],
+    "en": [
+      "The film is from 2017, directed by Toni Venturi. It is a comedy based on “A Igreja do Diabo” (The Devil’s Church), a short story by Machado de Assis, with references to Dante Alighieri’s Divine Comedy."
+    ],
+    "es": [
+      "La película es de 2017, dirigida por Toni Venturi. Es una comedia basada en “A Igreja do Diabo” (La iglesia del diablo), cuento de Machado de Assis, con referencias a la Divina Comedia, de Dante Alighieri."
+    ]
+  },
+  "links": [
+    {
+      "url": "https://www.adorocinema.com/filmes/filme-220557/",
+      "label": {
+        "pt": "A Comédia Divina, no AdoroCinema",
+        "en": "A Comédia Divina, on AdoroCinema",
+        "es": "A Comédia Divina, en AdoroCinema"
+      }
+    }
+  ],
+  "sources": [
+    "relato",
+    "adorocinema"
+  ]
+}

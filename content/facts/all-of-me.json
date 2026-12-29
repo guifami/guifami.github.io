@@ -1,0 +1,33 @@
+{
+  "id": "all-of-me",
+  "kind": "music",
+  "date": "2017-11",
+  "place": {
+    "set": "telas",
+    "x": 22.0
+  },
+  "small": true,
+  "title": {
+    "pt": "All of Me",
+    "en": "All of Me",
+    "es": "All of Me"
+  },
+  "short": {
+    "pt": "Nossa versão da música de John Legend.",
+    "en": "Our version of the John Legend song.",
+    "es": "Nuestra versión de la canción de John Legend."
+  },
+  "videos": [
+    {
+      "id": "kMH2AKor2II",
+      "title": {
+        "pt": "All of Me, versão de Gui e Rafa",
+        "en": "All of Me, covered by Gui e Rafa",
+        "es": "All of Me, versión de Gui e Rafa"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

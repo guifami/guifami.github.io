@@ -1,0 +1,22 @@
+{
+  "id": "piano",
+  "kind": "now",
+  "place": {
+    "set": "piano",
+    "x": 16.5
+  },
+  "title": {
+    "pt": "Ainda toco",
+    "en": "I still play",
+    "es": "Todavía toco"
+  },
+  "short": {
+    "pt": "Hoje, mais piano e baixo, na igreja.",
+    "en": "These days it is mostly piano and bass, at church.",
+    "es": "Hoy, más piano y bajo, en la iglesia."
+  },
+  "sources": [
+    "relato"
+  ],
+  "related": "biblia-aberta"
+}

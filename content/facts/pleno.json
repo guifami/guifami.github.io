@@ -1,0 +1,50 @@
+{
+  "id": "pleno",
+  "kind": "career",
+  "date": "2024-08/2025-09",
+  "place": {
+    "set": "cidade",
+    "x": 46.5
+  },
+  "title": {
+    "pt": "Engenheiro pleno",
+    "en": "Mid-level engineer",
+    "es": "Ingeniero semi sénior"
+  },
+  "metric": {
+    "value": {
+      "pt": "15% a 35%",
+      "en": "15% to 35%",
+      "es": "15% a 35%"
+    },
+    "label": {
+      "pt": "mais rápidas: as entregas da comunidade de Garantias com a StackSpot AI",
+      "en": "faster deliveries in the Collateral community, with StackSpot AI",
+      "es": "más rápidas: las entregas de la comunidad de Garantías con StackSpot AI"
+    }
+  },
+  "short": {
+    "pt": "Levei a StackSpot AI à comunidade de Garantias: entregas de 15% a 35% mais rápidas.",
+    "en": "I brought StackSpot AI to the Collateral community: deliveries 15% to 35% faster.",
+    "es": "Llevé StackSpot AI a la comunidad de Garantías: entregas entre un 15% y un 35% más rápidas."
+  },
+  "detail": {
+    "pt": [
+      "Também dei um workshop de acessibilidade."
+    ],
+    "en": [
+      "I also ran a workshop on accessibility."
+    ],
+    "es": [
+      "También di un taller de accesibilidad."
+    ]
+  },
+  "tech": [
+    "ia",
+    "acessibilidade"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

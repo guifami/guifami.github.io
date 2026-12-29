@@ -1,0 +1,22 @@
+{
+  "id": "uscs",
+  "kind": "education",
+  "date": "2023/2026-06",
+  "place": {
+    "set": "formacao",
+    "x": 9.5
+  },
+  "title": {
+    "pt": "Ciência da Computação na USCS",
+    "en": "Computer Science at USCS",
+    "es": "Ciencias de la Computación en USCS"
+  },
+  "short": {
+    "pt": "Universidade Municipal de São Caetano do Sul, de 2023 a jun/2026.",
+    "en": "Municipal University of São Caetano do Sul, Brazil, 2023 to Jun 2026.",
+    "es": "Universidad Municipal de São Caetano do Sul, Brasil, de 2023 a jun/2026."
+  },
+  "sources": [
+    "linkedin"
+  ]
+}

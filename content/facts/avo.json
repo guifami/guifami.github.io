@@ -1,0 +1,49 @@
+{
+  "id": "avo",
+  "kind": "music",
+  "place": {
+    "set": "natal",
+    "x": 31.5
+  },
+  "title": {
+    "pt": "O vô Reginaldo",
+    "en": "Grandpa Reginaldo",
+    "es": "El abuelo Reginaldo"
+  },
+  "short": {
+    "pt": "Foi ele quem ensinou os primeiros acordes para mim e para o Rafa.",
+    "en": "He is the one who taught Rafa and me our first chords.",
+    "es": "Fue él quien nos enseñó los primeros acordes a Rafa y a mí."
+  },
+  "detail": {
+    "pt": [
+      "Nos anos 60, ele tinha uma banda com os irmãos, e o instrumento principal dele era o baixo.",
+      "Reginaldo Ruiz, nosso avô, também subiu ao palco com a gente em agosto de 2012, em São Caetano do Sul.",
+      "Em casa, a família também ouvia música caipira."
+    ],
+    "en": [
+      "In the 60s he had a band with his brothers, and his main instrument was the bass.",
+      "Reginaldo Ruiz, our grandfather, also joined us on stage in August 2012, in São Caetano do Sul, Brazil.",
+      "At home, the family also listened to música caipira, the country music of rural Brazil."
+    ],
+    "es": [
+      "En los años 60 tenía una banda con sus hermanos, y su instrumento principal era el bajo.",
+      "Reginaldo Ruiz, nuestro abuelo, también subió al escenario con nosotros en agosto de 2012, en São Caetano do Sul, Brasil.",
+      "En casa, la familia también escuchaba música caipira, la música del campo brasileño."
+    ]
+  },
+  "videos": [
+    {
+      "id": "P4szT30Xahw",
+      "title": {
+        "pt": "Com o vô no palco, agosto de 2012",
+        "en": "On stage with grandpa, August 2012",
+        "es": "Con el abuelo en el escenario, agosto de 2012"
+      }
+    }
+  ],
+  "sources": [
+    "showlivre",
+    "relato"
+  ]
+}

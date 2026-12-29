@@ -1,0 +1,34 @@
+{
+  "id": "workshops",
+  "kind": "career",
+  "place": {
+    "set": "cidade",
+    "x": 38.2
+  },
+  "title": {
+    "pt": "Workshops",
+    "en": "Workshops",
+    "es": "Talleres"
+  },
+  "metric": {
+    "value": {
+      "pt": "+100 pessoas",
+      "en": "100+ people",
+      "es": "+100 personas"
+    },
+    "label": {
+      "pt": "na plateia dos workshops que dei como júnior",
+      "en": "in the audience of the workshops I gave as a junior",
+      "es": "en el público de los talleres que di como júnior"
+    }
+  },
+  "short": {
+    "pt": "Mais de 100 pessoas na plateia dos workshops que dei como júnior.",
+    "en": "More than 100 people in the audience of the workshops I gave as a junior.",
+    "es": "Más de 100 personas en el público de los talleres que di como júnior."
+  },
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

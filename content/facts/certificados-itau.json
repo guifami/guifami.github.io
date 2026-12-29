@@ -1,0 +1,19 @@
+{
+  "id": "certificados-itau",
+  "kind": "education",
+  "title": {
+    "pt": "Certificações Itaú",
+    "en": "Itaú certifications",
+    "es": "Certificaciones Itaú"
+  },
+  "short": {
+    "pt": "Arquitetura de Soluções Expert (2023), RPA Automation Anywhere Expert (2023) e Hacka Itaú Pró, de projeto implantado (2022).",
+    "en": "Solutions Architecture Expert (2023), RPA Automation Anywhere Expert (2023) and Hacka Itaú Pró, for a project put into use (2022).",
+    "es": "Arquitectura de Soluciones Expert (2023), RPA Automation Anywhere Expert (2023) y Hacka Itaú Pró, por un proyecto implantado (2022)."
+  },
+  "sources": [
+    "selo-arquitetura",
+    "selo-rpa",
+    "selo-hacka"
+  ]
+}

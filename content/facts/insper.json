@@ -1,0 +1,22 @@
+{
+  "id": "insper",
+  "kind": "education",
+  "date": "2026-06/2027-12",
+  "place": {
+    "set": "formacao",
+    "x": 27.8
+  },
+  "title": {
+    "pt": "Pós-graduação no Insper",
+    "en": "Postgraduate at Insper",
+    "es": "Posgrado en Insper"
+  },
+  "short": {
+    "pt": "Transformação Digital, de jun/2026 a dez/2027.",
+    "en": "Digital Transformation, Jun 2026 to Dec 2027.",
+    "es": "Transformación Digital, de jun/2026 a dic/2027."
+  },
+  "sources": [
+    "linkedin"
+  ]
+}

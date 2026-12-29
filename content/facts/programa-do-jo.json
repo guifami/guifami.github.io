@@ -1,0 +1,40 @@
+{
+  "id": "programa-do-jo",
+  "kind": "music",
+  "date": "2013-08-28",
+  "place": {
+    "set": "programas",
+    "x": 32.8
+  },
+  "title": {
+    "pt": "Programa do Jô",
+    "en": "Programa do Jô",
+    "es": "Programa do Jô"
+  },
+  "short": {
+    "pt": "Em 28 de agosto de 2013, quem nos entrevistou foi o Jô Soares.",
+    "en": "On August 28, 2013, we were interviewed by Jô Soares on his late-night talk show.",
+    "es": "El 28 de agosto de 2013 nos entrevistó Jô Soares en su programa nocturno."
+  },
+  "videos": [
+    {
+      "url": "https://globoplay.globo.com/v/2789149/",
+      "title": {
+        "pt": "A entrevista, no Globoplay",
+        "en": "The interview, on Globoplay",
+        "es": "La entrevista, en Globoplay"
+      }
+    },
+    {
+      "url": "https://globoplay.globo.com/v/2789066/",
+      "title": {
+        "pt": "O fim do programa, no Globoplay",
+        "en": "The end of the show, on Globoplay",
+        "es": "El final del programa, en Globoplay"
+      }
+    }
+  ],
+  "sources": [
+    "globoplay"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "showlivre",
+  "kind": "music",
+  "date": "2013-10-10",
+  "place": {
+    "set": "telas",
+    "x": 0.8
+  },
+  "small": true,
+  "title": {
+    "pt": "Estúdio Showlivre",
+    "en": "Estúdio Showlivre",
+    "es": "Estúdio Showlivre"
+  },
+  "short": {
+    "pt": "Ao vivo pela internet, com entrevista.",
+    "en": "Live on the internet, with an interview.",
+    "es": "En vivo por internet, con entrevista."
+  },
+  "videos": [
+    {
+      "id": "J4vcZ9ENyj0",
+      "title": {
+        "pt": "Ao vivo no Estúdio Showlivre",
+        "en": "Live at Estúdio Showlivre",
+        "es": "En vivo en Estúdio Showlivre"
+      }
+    },
+    {
+      "id": "4SbGUh-z3pU",
+      "title": {
+        "pt": "Entrevista no Showlivre",
+        "en": "Showlivre interview",
+        "es": "Entrevista en Showlivre"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

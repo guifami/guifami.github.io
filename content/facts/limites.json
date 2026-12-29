@@ -1,0 +1,25 @@
+{
+  "id": "limites",
+  "kind": "career",
+  "place": {
+    "set": "pix",
+    "x": 25.5
+  },
+  "title": {
+    "pt": "Majoração de limites",
+    "en": "Raising limits",
+    "es": "Aumento de límites"
+  },
+  "short": {
+    "pt": "O limite do Pix só sobe depois de pedir passagem. Entrega do time.",
+    "en": "A Pix limit only goes up after asking for permission. Shipped with the team.",
+    "es": "El límite de Pix solo sube después de pedir paso. Entrega del equipo."
+  },
+  "tech": [
+    "java"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

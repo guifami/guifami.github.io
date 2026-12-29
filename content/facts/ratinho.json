@@ -1,0 +1,32 @@
+{
+  "id": "ratinho",
+  "kind": "music",
+  "date": "2013-09-04",
+  "place": {
+    "set": "programas",
+    "x": 44.8
+  },
+  "title": {
+    "pt": "Programa do Ratinho",
+    "en": "Programa do Ratinho",
+    "es": "Programa do Ratinho"
+  },
+  "short": {
+    "pt": "No SBT, em 4 de setembro de 2013.",
+    "en": "On SBT, September 4, 2013.",
+    "es": "En SBT, el 4 de septiembre de 2013."
+  },
+  "videos": [
+    {
+      "id": "knTvxweBFL8",
+      "title": {
+        "pt": "Gui e Rafa no Ratinho",
+        "en": "Gui e Rafa on Ratinho",
+        "es": "Gui e Rafa en Ratinho"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pais",
+  "kind": "music",
+  "place": {
+    "set": "show",
+    "x": 3.7
+  },
+  "title": {
+    "pt": "Meu pai e minha mãe",
+    "en": "My dad and my mom",
+    "es": "Mi papá y mi mamá"
+  },
+  "short": {
+    "pt": "Eles nos apoiaram a vida inteira. Por isso estão aqui, no caminho até o palco.",
+    "en": "They have supported us our whole lives. That is why they are here, on the way to the stage.",
+    "es": "Nos apoyaron toda la vida. Por eso están aquí, camino al escenario."
+  },
+  "sources": [
+    "relato"
+  ],
+  "small": true
+}

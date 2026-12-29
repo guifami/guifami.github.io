@@ -1,0 +1,17 @@
+{
+  "id": "idiomas",
+  "kind": "profile",
+  "title": {
+    "pt": "Idiomas",
+    "en": "Languages",
+    "es": "Idiomas"
+  },
+  "short": {
+    "pt": "Português nativo, inglês e espanhol profissionais.",
+    "en": "Native Portuguese, professional English and Spanish.",
+    "es": "Portugués nativo, inglés y español profesionales."
+  },
+  "sources": [
+    "linkedin"
+  ]
+}

@@ -1,0 +1,36 @@
+@let w = book.words();
+<header>
+  <button type="button" class="set" (click)="open()" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.100l-6 3.400 1.400-6.700-5-4.600 6.700-.8z" /></svg>
+    <span>{{ playing() ? w.phases[game.phase()][0] : w.setlist }}</span><span class="sr">. {{ w.setlist }}</span>
+  </button>
+  <span class="gap"></span>
+  @if (playing()) {
+    <button type="button" class="sound" (click)="game.setSound(!game.sounding())" [attr.aria-pressed]="game.sounding()" [attr.aria-label]="game.sounding() ? w.soundOff : w.soundOn" [title]="game.sounding() ? w.soundOff : w.soundOn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.500V4.500L8 9z" />@if (game.sounding()) {<path class="line" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12" />} @else {<path class="line" d="M16.500 9.500l5 5m0-5l-5 5" />}</svg>
+    </button>
+  }
+  <a class="resume" [routerLink]="book.resume()">{{ w.resume }}</a>
+</header>
+
+<dialog #list class="list" [attr.aria-label]="w.setlist" (click)="outside($event)">
+  <div class="paper">
+    <div class="top"><h2>{{ w.setlist }}</h2><button type="button" (click)="close()">{{ w.close }}</button></div>
+    <ol>
+      @for (phase of phases(); track phase) {
+        <li><a [routerLink]="book.home()" [fragment]="phase" (click)="go($event, phase)" [attr.aria-current]="playing() && game.phase() === phase ? 'location' : null">{{ w.phases[phase][0] }}</a></li>
+      }
+    </ol>
+    <nav [attr.aria-label]="w.language">
+      @for (it of languages; track it.id) {<a [routerLink]="it.path" [attr.lang]="it.id" [attr.hreflang]="it.id" [attr.aria-current]="book.language() === it.id ? 'true' : null" (click)="close()">{{ it.name }}</a>}
+    </nav>
+    @if (playing()) {<button type="button" class="mode" (click)="close(); read.emit()">{{ w.reading }}</button>} @else {<button type="button" class="mode" (click)="play.emit()">{{ w.gaming }}</button>}
+    @if (playing() && game.picks().length) {
+      <p class="found">{{ w.picks.count }}: {{ game.picks().length }}/12</p>
+      @if (game.picks().length === 12) {
+        <section class="notes"><h3>{{ w.picks.backstage }}</h3><p>{{ w.picks.opened }}</p><ul>@for (note of w.picks.notes; track $index) {<li>{{ note }}</li>}</ul></section>
+      }
+    }
+    <p>{{ w.personal }}</p>
+  </div>
+</dialog>

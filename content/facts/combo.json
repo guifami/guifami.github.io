@@ -1,0 +1,23 @@
+{
+  "id": "combo",
+  "kind": "music",
+  "date": "2013-10-10",
+  "place": {
+    "set": "telas",
+    "x": 2.75
+  },
+  "small": true,
+  "title": {
+    "pt": "Combo Fala+Joga",
+    "en": "Combo Fala+Joga",
+    "es": "Combo Fala+Joga"
+  },
+  "short": {
+    "pt": "Na PlayTV, no mesmo dia do Showlivre.",
+    "en": "On PlayTV, the same day as Showlivre.",
+    "es": "En PlayTV, el mismo día que Showlivre."
+  },
+  "sources": [
+    "relato"
+  ]
+}

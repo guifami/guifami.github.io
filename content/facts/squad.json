@@ -1,0 +1,50 @@
+{
+  "id": "squad",
+  "kind": "career",
+  "date": "2025-10/",
+  "place": {
+    "set": "pix",
+    "x": 5.5
+  },
+  "title": {
+    "pt": "Tech Lead no Pix do next",
+    "en": "Tech Lead, Pix at next",
+    "es": "Tech Lead en Pix de next"
+  },
+  "metric": {
+    "value": {
+      "pt": "9 pessoas",
+      "en": "9 people",
+      "es": "9 personas"
+    },
+    "label": {
+      "pt": "no squad que lidero, e continuo programando o Core em Java",
+      "en": "in the squad I lead, and I still code the Java core",
+      "es": "en el squad que lidero, y sigo programando el Core en Java"
+    }
+  },
+  "short": {
+    "pt": "Lidero um squad de nove pessoas e continuo programando o Core em Java.",
+    "en": "I lead a squad of nine and still code the Java core.",
+    "es": "Lidero un squad de nueve personas y sigo programando el Core en Java."
+  },
+  "detail": {
+    "pt": [
+      "Software Engineer II e Tech Lead. O Pix é o sistema de pagamentos instantâneos do Brasil, e o next é o banco digital do Bradesco."
+    ],
+    "en": [
+      "Software Engineer II and Tech Lead. Pix is Brazil’s instant payment system, and next is Bradesco’s digital bank."
+    ],
+    "es": [
+      "Software Engineer II y Tech Lead. Pix es el sistema de pagos instantáneos de Brasil, y next es el banco digital de Bradesco."
+    ]
+  },
+  "tech": [
+    "java",
+    "microsservicos"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

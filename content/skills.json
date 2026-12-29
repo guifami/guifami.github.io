@@ -1,0 +1,462 @@
+[
+ {
+  "id": "java",
+  "name": {
+   "pt": "Java",
+   "en": "Java",
+   "es": "Java"
+  },
+  "group": "linguagens",
+  "level": 4
+ },
+ {
+  "id": "typescript",
+  "name": {
+   "pt": "TypeScript",
+   "en": "TypeScript",
+   "es": "TypeScript"
+  },
+  "group": "linguagens",
+  "level": 3
+ },
+ {
+  "id": "python",
+  "name": {
+   "pt": "Python",
+   "en": "Python",
+   "es": "Python"
+  },
+  "group": "linguagens",
+  "level": 3
+ },
+ {
+  "id": "go",
+  "name": {
+   "pt": "Golang",
+   "en": "Golang",
+   "es": "Golang"
+  },
+  "group": "linguagens",
+  "level": 2
+ },
+ {
+  "id": "csharp",
+  "name": {
+   "pt": "C#",
+   "en": "C#",
+   "es": "C#"
+  },
+  "group": "linguagens",
+  "level": 2
+ },
+ {
+  "id": "spring",
+  "name": {
+   "pt": "Spring Boot",
+   "en": "Spring Boot",
+   "es": "Spring Boot"
+  },
+  "group": "frameworks",
+  "level": 4
+ },
+ {
+  "id": "quarkus",
+  "name": {
+   "pt": "Quarkus",
+   "en": "Quarkus",
+   "es": "Quarkus"
+  },
+  "group": "frameworks",
+  "level": 3
+ },
+ {
+  "id": "angular",
+  "name": {
+   "pt": "Angular",
+   "en": "Angular",
+   "es": "Angular"
+  },
+  "group": "frameworks",
+  "level": 3
+ },
+ {
+  "id": "gin",
+  "name": {
+   "pt": "Gin",
+   "en": "Gin",
+   "es": "Gin"
+  },
+  "group": "frameworks",
+  "level": 2
+ },
+ {
+  "id": "dotnet",
+  "name": {
+   "pt": ".NET",
+   "en": ".NET",
+   "es": ".NET"
+  },
+  "group": "frameworks",
+  "level": 2
+ },
+ {
+  "id": "api-gateway",
+  "name": {
+   "pt": "API Gateway",
+   "en": "API Gateway",
+   "es": "API Gateway"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "ecs",
+  "name": {
+   "pt": "ECS",
+   "en": "ECS",
+   "es": "ECS"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "eks",
+  "name": {
+   "pt": "EKS",
+   "en": "EKS",
+   "es": "EKS"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "s3",
+  "name": {
+   "pt": "S3",
+   "en": "S3",
+   "es": "S3"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "lambda",
+  "name": {
+   "pt": "Lambda",
+   "en": "Lambda",
+   "es": "Lambda"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "sqs",
+  "name": {
+   "pt": "SQS",
+   "en": "SQS",
+   "es": "SQS"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "sns",
+  "name": {
+   "pt": "SNS",
+   "en": "SNS",
+   "es": "SNS"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "rds",
+  "name": {
+   "pt": "RDS",
+   "en": "RDS",
+   "es": "RDS"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "dynamodb",
+  "name": {
+   "pt": "DynamoDB",
+   "en": "DynamoDB",
+   "es": "DynamoDB"
+  },
+  "group": "aws"
+ },
+ {
+  "id": "kafka",
+  "name": {
+   "pt": "Kafka",
+   "en": "Kafka",
+   "es": "Kafka"
+  },
+  "group": "outras",
+  "family": "mensageria"
+ },
+ {
+  "id": "postgresql",
+  "name": {
+   "pt": "PostgreSQL",
+   "en": "PostgreSQL",
+   "es": "PostgreSQL"
+  },
+  "group": "outras",
+  "family": "bancos"
+ },
+ {
+  "id": "docker",
+  "name": {
+   "pt": "Docker",
+   "en": "Docker",
+   "es": "Docker"
+  },
+  "group": "outras",
+  "family": "containers"
+ },
+ {
+  "id": "kubernetes",
+  "name": {
+   "pt": "Kubernetes",
+   "en": "Kubernetes",
+   "es": "Kubernetes"
+  },
+  "group": "outras",
+  "family": "containers"
+ },
+ {
+  "id": "terraform",
+  "name": {
+   "pt": "Terraform",
+   "en": "Terraform",
+   "es": "Terraform"
+  },
+  "group": "outras",
+  "family": "infra"
+ },
+ {
+  "id": "datadog",
+  "name": {
+   "pt": "Datadog",
+   "en": "Datadog",
+   "es": "Datadog"
+  },
+  "group": "observabilidade"
+ },
+ {
+  "id": "cloudwatch",
+  "name": {
+   "pt": "CloudWatch",
+   "en": "CloudWatch",
+   "es": "CloudWatch"
+  },
+  "group": "observabilidade",
+  "by": "AWS"
+ },
+ {
+  "id": "log-analytics",
+  "name": {
+   "pt": "Log Analytics",
+   "en": "Log Analytics",
+   "es": "Log Analytics"
+  },
+  "group": "observabilidade",
+  "by": "Azure"
+ },
+ {
+  "id": "splunk",
+  "name": {
+   "pt": "Splunk",
+   "en": "Splunk",
+   "es": "Splunk"
+  },
+  "group": "observabilidade"
+ },
+ {
+  "id": "appdynamics",
+  "name": {
+   "pt": "AppDynamics",
+   "en": "AppDynamics",
+   "es": "AppDynamics"
+  },
+  "group": "observabilidade"
+ },
+ {
+  "id": "grafana",
+  "name": {
+   "pt": "Grafana",
+   "en": "Grafana",
+   "es": "Grafana"
+  },
+  "group": "observabilidade"
+ },
+ {
+  "id": "mcp",
+  "name": {
+   "pt": "MCP",
+   "en": "MCP",
+   "es": "MCP"
+  },
+  "group": "ia"
+ },
+ {
+  "id": "rag",
+  "name": {
+   "pt": "RAG",
+   "en": "RAG",
+   "es": "RAG"
+  },
+  "group": "ia"
+ },
+ {
+  "id": "fine-tuning",
+  "name": {
+   "pt": "Fine-Tuning",
+   "en": "Fine-Tuning",
+   "es": "Fine-Tuning"
+  },
+  "group": "ia"
+ },
+ {
+  "id": "spring-ai",
+  "name": {
+   "pt": "Spring AI",
+   "en": "Spring AI",
+   "es": "Spring AI"
+  },
+  "group": "ia"
+ },
+ {
+  "id": "langchain4j",
+  "name": {
+   "pt": "LangChain4j",
+   "en": "LangChain4j",
+   "es": "LangChain4j"
+  },
+  "group": "ia"
+ },
+ {
+  "id": "kotlin",
+  "name": {
+   "pt": "Kotlin",
+   "en": "Kotlin",
+   "es": "Kotlin"
+  }
+ },
+ {
+  "id": "microsservicos",
+  "name": {
+   "pt": "Microsserviços",
+   "en": "Microservices",
+   "es": "Microservicios"
+  }
+ },
+ {
+  "id": "hexagonal",
+  "name": {
+   "pt": "Arquitetura hexagonal",
+   "en": "Hexagonal architecture",
+   "es": "Arquitectura hexagonal"
+  }
+ },
+ {
+  "id": "sse",
+  "name": {
+   "pt": "Server-Sent Events",
+   "en": "Server-Sent Events",
+   "es": "Server-Sent Events"
+  }
+ },
+ {
+  "id": "rpa",
+  "name": {
+   "pt": "RPA",
+   "en": "RPA",
+   "es": "RPA"
+  }
+ },
+ {
+  "id": "threejs",
+  "name": {
+   "pt": "Three.js",
+   "en": "Three.js",
+   "es": "Three.js"
+  }
+ },
+ {
+  "id": "webgpu",
+  "name": {
+   "pt": "WebGPU",
+   "en": "WebGPU",
+   "es": "WebGPU"
+  }
+ },
+ {
+  "id": "path-tracing",
+  "name": {
+   "pt": "Path tracing",
+   "en": "Path tracing",
+   "es": "Path tracing"
+  }
+ },
+ {
+  "id": "microfrontends",
+  "name": {
+   "pt": "Microfrontends",
+   "en": "Microfrontends",
+   "es": "Microfrontends"
+  }
+ },
+ {
+  "id": "acessibilidade",
+  "name": {
+   "pt": "Acessibilidade",
+   "en": "Accessibility",
+   "es": "Accesibilidad"
+  }
+ },
+ {
+  "id": "aws",
+  "name": {
+   "pt": "AWS",
+   "en": "AWS",
+   "es": "AWS"
+  }
+ },
+ {
+  "id": "glue",
+  "name": {
+   "pt": "AWS Glue",
+   "en": "AWS Glue",
+   "es": "AWS Glue"
+  }
+ },
+ {
+  "id": "tracing",
+  "name": {
+   "pt": "Tracing distribuído",
+   "en": "Distributed tracing",
+   "es": "Trazas distribuidas"
+  }
+ },
+ {
+  "id": "prometheus",
+  "name": {
+   "pt": "Prometheus",
+   "en": "Prometheus",
+   "es": "Prometheus"
+  }
+ },
+ {
+  "id": "ia",
+  "name": {
+   "pt": "IA aplicada",
+   "en": "Applied AI",
+   "es": "IA aplicada"
+  }
+ },
+ {
+  "id": "pytorch",
+  "name": {
+   "pt": "PyTorch",
+   "en": "PyTorch",
+   "es": "PyTorch"
+  }
+ }
+]

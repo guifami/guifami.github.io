@@ -1,0 +1,64 @@
+{
+  "id": "quebre-minha-producao",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 14.5
+  },
+  "title": {
+    "pt": "Quebre minha produção",
+    "en": "Break my production",
+    "es": "Rompe mi producción"
+  },
+  "short": {
+    "pt": "Derrube uma loja Java de verdade e veja agentes de IA acharem a causa.",
+    "en": "Take down a real Java shop and watch AI agents find out why.",
+    "es": "Tumba una tienda Java de verdad y mira cómo agentes de IA encuentran la causa."
+  },
+  "detail": {
+    "pt": [
+      "A decisão que define o projeto: nada é corrigido sem uma pessoa aprovar. O modelo só recebe ferramentas de leitura, e a correção vem de uma lista fechada de ações, nunca de texto gerado.",
+      "Quando o backend está fora do ar, o site toca gravações de incidentes reais."
+    ],
+    "en": [
+      "The decision that shapes it: nothing gets fixed without a person’s approval. The model only gets read-only tools, and fixes come from a closed list of actions, never from generated text.",
+      "When the backend is offline, the site plays recordings of real incidents."
+    ],
+    "es": [
+      "La decisión que define el proyecto: nada se corrige sin que una persona lo apruebe. El modelo solo recibe herramientas de lectura, y la corrección sale de una lista cerrada de acciones, nunca de texto generado.",
+      "Cuando el backend está fuera de línea, el sitio reproduce grabaciones de incidentes reales."
+    ]
+  },
+  "tech": [
+    "java",
+    "spring",
+    "spring-ai",
+    "rag",
+    "mcp",
+    "fine-tuning",
+    "ia",
+    "postgresql",
+    "prometheus",
+    "docker",
+    "hexagonal",
+    "angular",
+    "typescript",
+    "sse"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/break-my-prod-web/",
+  "repos": [
+    {
+      "name": "break-my-prod-web",
+      "side": "front"
+    },
+    {
+      "name": "break-my-prod-api",
+      "side": "back"
+    }
+  ],
+  "color": "#E32517",
+  "featured": true
+}

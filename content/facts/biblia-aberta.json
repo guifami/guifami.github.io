@@ -1,0 +1,51 @@
+{
+  "id": "biblia-aberta",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 34
+  },
+  "title": {
+    "pt": "Bíblia Aberta",
+    "en": "Open Bible",
+    "es": "Biblia Abierta"
+  },
+  "short": {
+    "pt": "Uma Bíblia num cantinho de oração, com seis versões e páginas que viram no dedo.",
+    "en": "A Bible in a quiet prayer corner, with six versions and pages that turn under your finger.",
+    "es": "Una Biblia en un rincón de oración, con seis versiones y páginas que se pasan con el dedo."
+  },
+  "detail": {
+    "pt": [
+      "A decisão que define o projeto: o texto precisava parecer impresso. A página ao vivo tem a mesma curva da foto, e cada ponto recebe a luz exata daquele lugar.",
+      "Só entraram versões de licença livre. As outras abrem no site oficial."
+    ],
+    "en": [
+      "The decision that shapes it: the text had to look printed. The live page has the same curve as the photo, and every point gets the exact light of that spot.",
+      "Only freely licensed versions are included. The others open on their official site."
+    ],
+    "es": [
+      "La decisión que define el proyecto: el texto debía parecer impreso. La página en vivo tiene la misma curva que la foto, y cada punto recibe la luz exacta de ese lugar.",
+      "Solo entraron versiones de licencia libre. Las otras se abren en su sitio oficial."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "threejs",
+    "webgpu",
+    "path-tracing"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/open-bible-web/",
+  "repos": [
+    {
+      "name": "open-bible-web",
+      "side": "front"
+    }
+  ],
+  "color": "#7A4A26",
+  "featured": true
+}

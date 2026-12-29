@@ -1,0 +1,35 @@
+{
+  "id": "raul-gil",
+  "kind": "music",
+  "place": {
+    "set": "tv",
+    "x": 8.6
+  },
+  "title": {
+    "pt": "Programa Raul Gil",
+    "en": "Programa Raul Gil",
+    "es": "Programa Raul Gil"
+  },
+  "short": {
+    "pt": "Na nossa primeira aparição, tivemos a participação especial do grupo All You Need Is Love, cover dos Beatles que é nossa inspiração.",
+    "en": "On our first appearance we had special guests: All You Need Is Love, the Beatles cover band that inspires us.",
+    "es": "En nuestra primera aparición tuvimos la participación especial del grupo All You Need Is Love, cover de los Beatles que es nuestra inspiración."
+  },
+  "detail": {
+    "pt": [
+      "Duas vezes no SBT, no quadro “Eu e as Crianças”, com “I Want to Hold Your Hand” e “Vou Deixar”.",
+      "As duas participações foram em 2012 ou 2013."
+    ],
+    "en": [
+      "Twice on SBT, one of Brazil’s big TV networks, with “I Want to Hold Your Hand” and “Vou Deixar”.",
+      "Both appearances were in 2012 or 2013."
+    ],
+    "es": [
+      "Dos veces en SBT, una de las grandes cadenas de Brasil, con “I Want to Hold Your Hand” y “Vou Deixar”.",
+      "Las dos participaciones fueron en 2012 o 2013."
+    ]
+  },
+  "sources": [
+    "relato"
+  ]
+}

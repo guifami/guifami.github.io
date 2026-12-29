@@ -1,0 +1,45 @@
+name: Projetos novos
+
+# Once a week, looks for new public repositories and opens a pull request with a draft. It never publishes anything alone.
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: projetos-novos
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      BRANCH: projetos-novos
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node studio/repos.ts | tee "$RUNNER_TEMP/found.txt"
+      - name: Open the pull request
+        run: |
+          if git diff --quiet -- content/crates.json; then exit 0; fi
+          # An open pull request may already have the text of a person. Leave it alone.
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git commit -m 'Rascunho de projetos novos' -- content/crates.json
+          git push --force origin "$BRANCH"
+          {
+            echo 'Repositórios públicos que ainda não estão no site:'
+            echo
+            sed 's/^/- /' "$RUNNER_TEMP/found.txt"
+            echo
+            echo 'Escreva o texto em português, inglês e espanhol e as tecnologias em `content/crates.json`. Enquanto houver "(a confirmar)", a revisão do conteúdo recusa a publicação.'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --title 'Projetos novos para a loja de discos' --body-file "$RUNNER_TEMP/body.md"

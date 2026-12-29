@@ -1,0 +1,70 @@
+{
+  "id": "festivais",
+  "kind": "music",
+  "date": "2012",
+  "place": {
+    "set": "teatro",
+    "x": 7
+  },
+  "title": {
+    "pt": "Festivais de 2012",
+    "en": "Festivals of 2012",
+    "es": "Festivales de 2012"
+  },
+  "short": {
+    "pt": "Aos 8 anos, tocamos “Meu Erro” e “Pretty Woman” em São Caetano do Sul.",
+    "en": "At 8, we played “Meu Erro” and “Pretty Woman” in São Caetano do Sul, Brazil.",
+    "es": "A los 8 años tocamos “Meu Erro” y “Pretty Woman” en São Caetano do Sul."
+  },
+  "detail": {
+    "pt": [
+      "Em julho, veio o V Festival de Talentos de São Caetano do Sul. Em 19 de agosto, “Meu Erro” e “Pretty Woman”.",
+      "Em 25 de novembro, fizemos uma participação especial no festival, no Teatro Santos Dumont: Beatles, Roupa Nova, Skank, Claudinho e Buchecha e, no bis, Titãs."
+    ],
+    "en": [
+      "July brought the 5th São Caetano do Sul Talent Festival. On August 19 came “Meu Erro” and “Pretty Woman”.",
+      "On November 25 we were special guests at the festival, at Teatro Santos Dumont: Beatles, Roupa Nova, Skank, Claudinho e Buchecha and, for the encore, Titãs."
+    ],
+    "es": [
+      "En julio llegó el V Festival de Talentos de São Caetano do Sul. El 19 de agosto, “Meu Erro” y “Pretty Woman”.",
+      "El 25 de noviembre fuimos invitados especiales del festival, en el Teatro Santos Dumont: Beatles, Roupa Nova, Skank, Claudinho e Buchecha y, en el bis, Titãs."
+    ]
+  },
+  "videos": [
+    {
+      "id": "HBOpiQWXvr0",
+      "title": {
+        "pt": "V Festival de Talentos, julho de 2012",
+        "en": "5th Talent Festival, July 2012",
+        "es": "V Festival de Talentos, julio de 2012"
+      }
+    },
+    {
+      "id": "P4szT30Xahw",
+      "title": {
+        "pt": "São Caetano do Sul, 19/08/2012",
+        "en": "São Caetano do Sul, 19/08/2012",
+        "es": "São Caetano do Sul, 19/08/2012"
+      }
+    },
+    {
+      "id": "tBJjJ5qz3DM",
+      "title": {
+        "pt": "São Caetano do Sul, 19/08/2012",
+        "en": "São Caetano do Sul, 19/08/2012",
+        "es": "São Caetano do Sul, 19/08/2012"
+      }
+    },
+    {
+      "id": "ogQpTQQx8xA",
+      "title": {
+        "pt": "Teatro Santos Dumont, 25/11/2012",
+        "en": "Teatro Santos Dumont, 25/11/2012",
+        "es": "Teatro Santos Dumont, 25/11/2012"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

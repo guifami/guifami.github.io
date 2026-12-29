@@ -1,0 +1,52 @@
+{
+  "id": "incidente",
+  "kind": "career",
+  "date": "2025-10/",
+  "place": {
+    "set": "pix",
+    "x": 57.2
+  },
+  "title": {
+    "pt": "IA que investiga incidentes",
+    "en": "AI that investigates incidents",
+    "es": "IA que investiga incidentes"
+  },
+  "metric": {
+    "value": {
+      "pt": "≈ 93%",
+      "en": "≈ 93%",
+      "es": "≈ 93%"
+    },
+    "label": {
+      "pt": "de assertividade em produção: segue o erro, acha a causa e sugere a correção",
+      "en": "right in production: it follows the error, finds the cause and suggests the fix",
+      "es": "de acierto en producción: sigue el error, encuentra la causa y sugiere la corrección"
+    }
+  },
+  "short": {
+    "pt": "Criei um fluxo de IA que segue o erro entre os serviços, acha a causa e sugere a correção.",
+    "en": "I built an AI flow that follows an error across services, finds the cause and suggests the fix.",
+    "es": "Creé un flujo de IA que sigue el error entre los servicios, encuentra la causa y sugiere la corrección."
+  },
+  "detail": {
+    "pt": [
+      "Ele usa tracing distribuído para achar o microsserviço responsável, analisa o código e propõe a mudança. Tem cerca de 93% de assertividade em produção."
+    ],
+    "en": [
+      "It uses distributed tracing to find the microservice at fault, analyses the code and proposes the change. It is right about 93% of the time in production."
+    ],
+    "es": [
+      "Usa trazas distribuidas para encontrar el microservicio responsable, analiza el código y propone el cambio. Acierta cerca del 93% de las veces en producción."
+    ]
+  },
+  "tech": [
+    "java",
+    "ia",
+    "tracing",
+    "microsservicos"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

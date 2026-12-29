@@ -1,0 +1,45 @@
+{
+  "id": "natal-exagerado",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 40.5
+  },
+  "title": {
+    "pt": "Natal Exagerado",
+    "en": "Over-the-top Christmas",
+    "es": "Navidad Exagerada"
+  },
+  "short": {
+    "pt": "Um globo de neve com um nome gravado, enviado por link.",
+    "en": "A snow globe with a name engraved on it, sent as a link.",
+    "es": "Un globo de nieve con un nombre grabado, enviado por enlace."
+  },
+  "detail": {
+    "pt": [
+      "A decisão que define o projeto: não ter servidor. O recado viaja inteiro no próprio link, depois do #, e nunca passa por ninguém no caminho."
+    ],
+    "en": [
+      "The decision that shapes it: having no server. The whole message travels inside the link, after the #, and nobody on the way ever sees it."
+    ],
+    "es": [
+      "La decisión que define el proyecto: no tener servidor. El mensaje viaja entero en el propio enlace, después del #, y nadie lo ve por el camino."
+    ]
+  },
+  "tech": [
+    "typescript",
+    "threejs"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/snow-globe-web/",
+  "repos": [
+    {
+      "name": "snow-globe-web",
+      "side": "front"
+    }
+  ],
+  "color": "#2E9E4F",
+  "featured": true
+}

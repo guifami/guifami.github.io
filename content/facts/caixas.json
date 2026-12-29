@@ -1,0 +1,22 @@
+{
+  "id": "caixas",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 49
+  },
+  "title": {
+    "pt": "As caixas de discos",
+    "en": "The record crates",
+    "es": "Las cajas de discos"
+  },
+  "short": {
+    "pt": "Todos os outros repositórios, com busca. Comece pelo PIX Payments, que conversa com o meu trabalho.",
+    "en": "Every other repository, searchable. Start with PIX Payments, the one closest to my day job.",
+    "es": "Todos los demás repositorios, con búsqueda. Empieza por PIX Payments, el más cercano a mi trabajo."
+  },
+  "sources": [
+    "github"
+  ],
+  "action": "crates"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "tvsc",
+  "kind": "music",
+  "date": "2015-10-08",
+  "place": {
+    "set": "telas",
+    "x": 20.0
+  },
+  "small": true,
+  "title": {
+    "pt": "Aqui, São Caetano!",
+    "en": "Aqui, São Caetano!",
+    "es": "Aqui, São Caetano!"
+  },
+  "short": {
+    "pt": "Conversa na TVSC, pelo Dia das Crianças.",
+    "en": "A talk show on TVSC, for Children’s Day.",
+    "es": "Charla en TVSC, por el Día del Niño."
+  },
+  "videos": [
+    {
+      "id": "adXrGRWjhM0",
+      "title": {
+        "pt": "Talk show na TVSC",
+        "en": "Talk show on TVSC",
+        "es": "Programa de entrevistas en TVSC"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

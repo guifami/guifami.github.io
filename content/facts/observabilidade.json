@@ -1,0 +1,48 @@
+{
+  "id": "observabilidade",
+  "kind": "career",
+  "place": {
+    "set": "cidade",
+    "x": 53.6
+  },
+  "title": {
+    "pt": "Observabilidade com Datadog",
+    "en": "Observability with Datadog",
+    "es": "Observabilidad con Datadog"
+  },
+  "metric": {
+    "value": {
+      "pt": "20% a 50%",
+      "en": "20% to 50%",
+      "es": "20% a 50%"
+    },
+    "label": {
+      "pt": "menos tempo para resolver incidentes, com o Datadog nos times",
+      "en": "less time to resolve incidents, with Datadog across teams",
+      "es": "menos tiempo para resolver incidentes, con Datadog en los equipos"
+    }
+  },
+  "short": {
+    "pt": "Espalhei o Datadog pelos times, e o tempo para resolver incidentes caiu de 20% a 50%.",
+    "en": "I spread Datadog across teams, and the time to resolve incidents fell by 20% to 50%.",
+    "es": "Difundí Datadog entre los equipos, y el tiempo para resolver incidentes bajó entre un 20% y un 50%."
+  },
+  "detail": {
+    "pt": [
+      "Esse tempo é o MTTR: quanto se leva, em média, para resolver um incidente."
+    ],
+    "en": [
+      "That time is the MTTR: how long, on average, it takes to resolve an incident."
+    ],
+    "es": [
+      "Ese tiempo es el MTTR: cuánto se tarda, en promedio, en resolver un incidente."
+    ]
+  },
+  "tech": [
+    "datadog"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

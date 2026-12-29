@@ -1,0 +1,25 @@
+{
+  "id": "apostas",
+  "kind": "career",
+  "place": {
+    "set": "pix",
+    "x": 31.7
+  },
+  "title": {
+    "pt": "Bloqueio de apostas não autorizadas",
+    "en": "Blocking unauthorized betting",
+    "es": "Bloqueo de apuestas no autorizadas"
+  },
+  "short": {
+    "pt": "Pix bloqueado para casas de apostas não autorizadas. Entrega do time.",
+    "en": "Pix is blocked for unauthorized betting sites. Shipped with the team.",
+    "es": "Pix bloqueado para casas de apuestas no autorizadas. Entrega del equipo."
+  },
+  "tech": [
+    "java"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

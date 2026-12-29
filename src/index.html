@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guilherme Ruiz</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11131a" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Before the first paint: is this a game or a page to read? Nobody should see it change its mind.
+      (function () {
+        var root = document.documentElement;
+        var box = function (name) { try { return window[name]; } catch (e) { return null; } };
+        var visit = box('sessionStorage');
+        var always = box('localStorage');
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var able = false;
+        try { able = 'DecompressionStream' in window && ('gpu' in navigator || !!document.createElement('canvas').getContext('webgl2')); } catch (e) {}
+        // To read is a wish for this visit. The next one opens in the game again.
+        var reads = (visit && visit.getItem('plugado.mode') === 'read') || (calm && !(always && always.getItem('plugado.mode') === 'play'));
+        root.classList.add(!able ? 'unable' : reads ? 'reading' : 'game');
+
+        // An old copy of the page asks for files that a new version has replaced. A fresh copy solves it. Only once, until the game is drawn again.
+        window.plugadoFresh = function () {
+          try {
+            if (!visit || visit.getItem('plugado.fresh')) return false;
+            visit.setItem('plugado.fresh', '1');
+            if (!visit.getItem('plugado.fresh')) return false;
+          } catch (e) { return false; }
+          location.reload();
+          return true;
+        };
+        // The page itself did not wake up: its script did not come, or this browser does not understand it. What is written can still be read.
+        window.plugadoStuck = function () {
+          if (window.plugadoFresh()) return;
+          root.classList.remove('game');
+          root.classList.add('unable');
+          addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.go')) location.reload(); });
+        };
+        addEventListener('error', function (e) {
+          if (root.hasAttribute('data-awake')) return;
+          var from = e.target && e.target.tagName === 'SCRIPT' ? e.target.src : e.filename;
+          if (/\/(main|chunk)-[^/]*\.js/.test(from || '')) window.plugadoStuck();
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "pix-automatico",
+  "kind": "career",
+  "place": {
+    "set": "pix",
+    "x": 13
+  },
+  "title": {
+    "pt": "Pix Automático",
+    "en": "Pix Automático",
+    "es": "Pix Automático"
+  },
+  "short": {
+    "pt": "Autorize uma vez, e o pagamento se repete sozinho. Entrega do time.",
+    "en": "Authorize it once, and the payment repeats by itself. Shipped with the team.",
+    "es": "Autorízalo una vez, y el pago se repite solo. Entrega del equipo."
+  },
+  "tech": [
+    "java"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

@@ -1,0 +1,75 @@
+:host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.6rem 2.8rem; }
+section { break-inside: avoid; }
+section.away { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h3 { margin: 0 0 0.55rem; font: 850 1.45rem/1.05 var(--sign); }
+h4 { margin: 0.9rem 0 0.4rem; font: 750 1rem/1.1 var(--sign); }
+ul { list-style: none; margin: 0; padding: 0; }
+.stack { display: grid; }
+.stack li { display: flex; align-items: center; gap: 0.7rem; min-height: 2.7rem; padding: 0.28rem 0; border-top: 2px solid color-mix(in srgb, currentColor 13%, transparent); }
+.stack li:first-child, .stack.two li:nth-child(2) { border-top: 0; }
+.stack.two { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; }
+.stack b { font: 750 1.08rem/1.1 var(--text); flex: 1; }
+.icon { width: 2rem; height: 2rem; flex: none; transition: transform 0.2s; }
+.more { font-size: 0.96rem; min-width: 6.2rem; }
+.meter { display: flex; gap: 0.18rem; }
+.meter i { width: 0.8rem; height: 0.5rem; border-radius: 0.14rem; background: color-mix(in srgb, currentColor 22%, transparent); }
+.meter .on { background: #d9480f; }
+.lit b { text-decoration: underline 0.16em #ff5a1f; text-underline-offset: 0.22em; }
+.lit .icon { transform: scale(1.18); }
+.used { margin: 0.7rem 0 0; padding-top: 0.7rem; border-top: 2px solid color-mix(in srgb, currentColor 13%, transparent); font-size: 0.98rem; line-height: 1.35; }
+.used a { color: inherit; font-weight: 650; text-underline-offset: 0.18em; }
+.certificates { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.certificates li { display: flex; align-items: center; gap: 0.8rem; }
+.certificates img { width: 5.4rem; height: auto; flex: none; margin-left: -0.4rem; }
+.certificates p { margin: 0; line-height: 1.2; }
+.certificates b { display: block; font-size: 1.08rem; }
+.certificates small { font-size: 0.92rem; }
+.certificates a { color: inherit; text-decoration-thickness: 0.1em; text-underline-offset: 0.18em; }
+.certificates.three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.certificates.three li { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.certificates.three img { margin: 0; }
+.certificates.three b { font-size: 0.95rem; line-height: 1.15; }
+.certificates.three small { font-size: 0.85rem; }
+.proofs { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 1.1rem; padding-top: 0.8rem; border-top: 2px solid color-mix(in srgb, currentColor 16%, transparent); }
+.proofs h4 { margin: 0; }
+.proofs ul { display: flex; gap: 0.45rem; }
+.proofs a { display: block; border-radius: 50%; transition: transform 0.16s; }
+.proofs a:hover { transform: translateY(-2px) scale(1.06); }
+.proofs img { display: block; width: 3.1rem; height: auto; }
+@media (max-width: 700px) {
+  .certificates { gap: 0.3rem; }
+  .certificates img { width: 4.3rem; }
+  .certificates.three li { gap: 0.2rem; }
+  .certificates.three img { width: 3.9rem; }
+  .certificates.three b { font-size: 0.9rem; }
+  .stack li { min-height: 2.1rem; padding: 0.14rem 0; gap: 0.5rem; }
+  .stack.two { column-gap: 0.8rem; }
+  .icon { width: 1.6rem; height: 1.6rem; }
+  .stack b { font-size: 1rem; }
+  .more { font-size: 0.9rem; min-width: 5.600rem; }
+  .meter i { width: 0.6rem; }
+  .used { margin-top: 0.4rem; padding-top: 0.45rem; font-size: 0.92rem; }
+  .proofs { margin-top: 0.5rem; padding-top: 0.5rem; }
+  .proofs img { width: 2.6rem; }
+}
+/* In the game the wall already shows the whole list. The card is about the one in front of him; the others stay for who listens. */
+:host(.live) h3 { font-size: 1rem; margin: 0 0 0.6rem; color: #4d5560; }
+:host(.live) .stack { display: block; }
+:host(.live) .stack li:not(.lit) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+:host(.live) .stack .lit { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.95rem; row-gap: 0.1rem; border: 0; padding: 0; min-height: 0; }
+:host(.live) .lit .icon { width: 3.6rem; height: 3.6rem; grid-row: 1 / span 2; transform: none; }
+:host(.live) .lit b { font: 850 1.75rem/1 var(--sign); text-decoration: none; align-self: end; }
+:host(.live) .lit b:last-child { grid-row: 1 / span 2; align-self: center; }
+:host(.live) .lit .more { grid-area: 2 / 2; font-size: 1.05rem; font-weight: 600; }
+:host(.live) .lit .meter { grid-area: 2 / 2; justify-self: end; align-self: center; }
+:host(.live) .lit .meter i { width: 1.1rem; }
+@media (max-width: 700px) { :host(.live) h3 { font-size: 0.95rem; margin-bottom: 0.35rem; } :host(.live) .lit .icon { width: 3rem; height: 3rem; } :host(.live) .lit b { font-size: 1.45rem; } }
+@media (prefers-reduced-motion: reduce) { .proofs a, .icon { transition: none; } .proofs a:hover { transform: none; } }
+@media print {
+  :host { grid-template-columns: 1fr 1fr; gap: 8pt 12mm; }
+  h3 { font-size: 11pt; margin-bottom: 2pt; } h4 { font-size: 9.6pt; margin: 5pt 0 3pt; }
+  .stack li { min-height: 0; padding: 1.5pt 0; gap: 4pt; border-top-width: 0.6pt; } .stack b { font-size: 9.4pt; } .icon { width: 11pt; height: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .more { font-size: 9.2pt; min-width: 23mm; } .meter i { width: 7pt; height: 4.500pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .certificates, .certificates.three { gap: 3pt 8pt; } .certificates img, .certificates.three img { width: 15mm; margin: 0; }
+  .certificates b, .certificates.three b { font-size: 9.2pt; } .certificates small, .certificates.three small { font-size: 8.6pt; }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "aws",
+  "kind": "education",
+  "title": {
+    "pt": "Certificações AWS",
+    "en": "AWS certifications",
+    "es": "Certificaciones AWS"
+  },
+  "short": {
+    "pt": "Solutions Architect Associate e Cloud Practitioner.",
+    "en": "Solutions Architect Associate and Cloud Practitioner.",
+    "es": "Solutions Architect Associate y Cloud Practitioner."
+  },
+  "tech": [
+    "aws"
+  ],
+  "sources": [
+    "github"
+  ]
+}

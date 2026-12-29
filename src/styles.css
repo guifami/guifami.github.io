@@ -1,0 +1,23 @@
+@import '@fontsource-variable/anybody/standard.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+
+:root {
+  --sign: 'Anybody Variable', 'Arial Black', Impact, sans-serif;
+  --text: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --graphite: #20242b;
+  --paper: #f3f5f2;
+  --cable: #ffd21a;
+  --gui: #ff5a1f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: #11131a; color: var(--paper); font: 400 1.0625rem/1.5 var(--text); -webkit-text-size-adjust: 100%; scrollbar-color: #57606c transparent; }
+body { margin: 0; overflow-x: clip; }
+button, input, textarea, select { font: inherit; }
+a, button, summary, input, textarea, select, [tabindex] { outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--cable); box-shadow: 0 0 0 6px #11131a; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 50; top: 0.5rem; left: 0.5rem; padding: 0.7rem 1rem; background: var(--cable); color: #11131a; font-weight: 700; border-radius: 0.5rem; translate: 0 -200%; }
+.skip:focus { translate: 0 0; }
+/* Paper is white up to its edge: without this, the dark page shows in the margins of the PDF. */
+@media print { :root { color-scheme: light; } html, body { background: #fff; } .skip { display: none; } }

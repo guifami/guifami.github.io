@@ -1,0 +1,49 @@
+{
+  "id": "estagio",
+  "kind": "career",
+  "date": "2022-03/2023-09",
+  "place": {
+    "set": "cidade",
+    "x": 21.5
+  },
+  "title": {
+    "pt": "Estágio",
+    "en": "Intern",
+    "es": "Prácticas"
+  },
+  "metric": {
+    "value": {
+      "pt": "≈ 300 pessoas",
+      "en": "≈ 300 people",
+      "es": "≈ 300 personas"
+    },
+    "label": {
+      "pt": "de trabalho manual equivalente, automatizado por um robô",
+      "en": "worth of manual work, automated by a robot",
+      "es": "de trabajo manual equivalente, automatizado por un robot"
+    }
+  },
+  "short": {
+    "pt": "Um robô que automatizou trabalho manual equivalente ao de cerca de 300 pessoas.",
+    "en": "A robot that automated manual work equivalent to that of about 300 people.",
+    "es": "Un robot que automatizó trabajo manual equivalente al de unas 300 personas."
+  },
+  "detail": {
+    "pt": [
+      "Era um robô de ressarcimento, feito em RPA. O trabalho contribuiu para o prêmio PQFD."
+    ],
+    "en": [
+      "It was a refunds robot, built with RPA. The work contributed to the PQFD award."
+    ],
+    "es": [
+      "Era un robot de reembolsos, hecho con RPA. El trabajo contribuyó al premio PQFD."
+    ]
+  },
+  "tech": [
+    "rpa"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

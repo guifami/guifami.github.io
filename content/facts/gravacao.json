@@ -1,0 +1,33 @@
+{
+  "id": "gravacao",
+  "kind": "music",
+  "date": "2013",
+  "place": {
+    "set": "tv",
+    "x": 22.6
+  },
+  "title": {
+    "pt": "Gravando com Maurício Cersosimo",
+    "en": "Recording with Maurício Cersosimo",
+    "es": "Grabando con Maurício Cersosimo"
+  },
+  "short": {
+    "pt": "Antes do CD, o estúdio. Ele produziu, gravou e mixou o nosso disco, no Mixnova Studios, em São Paulo.",
+    "en": "Before the CD, the studio. He produced, recorded and mixed our record at Mixnova Studios, in São Paulo.",
+    "es": "Antes del CD, el estudio. Él produjo, grabó y mezcló nuestro disco en Mixnova Studios, en São Paulo."
+  },
+  "links": [
+    {
+      "url": "http://www.mauriciocersosimo.com/full-discography.html",
+      "label": {
+        "pt": "Discografia de Maurício Cersosimo",
+        "en": "Maurício Cersosimo’s discography",
+        "es": "Discografía de Maurício Cersosimo"
+      }
+    }
+  ],
+  "sources": [
+    "cersosimo",
+    "relato"
+  ]
+}

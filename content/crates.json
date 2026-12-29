@@ -1,0 +1,245 @@
+[
+  {
+    "repo": "pix-payments-api",
+    "side": "back",
+    "name": "PIX Payments",
+    "language": "Go",
+    "year": 2026,
+    "tech": [
+      "go",
+      "postgresql",
+      "kafka",
+      "hexagonal"
+    ],
+    "about": {
+      "pt": "Contas, chaves e pagamentos Pix em Go, com arquitetura hexagonal, DDD, PostgreSQL e Kafka.",
+      "en": "Accounts, keys and Pix payments in Go, with hexagonal architecture, DDD, PostgreSQL and Kafka.",
+      "es": "Cuentas, claves y pagos Pix en Go, con arquitectura hexagonal, DDD, PostgreSQL y Kafka."
+    },
+    "highlight": true
+  },
+  {
+    "repo": "iabmob-android",
+    "side": "mobile",
+    "name": "IABMob",
+    "language": "Kotlin",
+    "year": 2024,
+    "tech": [
+      "kotlin"
+    ],
+    "about": {
+      "pt": "Compara os caminhos entre dois lugares: o mais rápido, o mais barato e o mais verde.",
+      "en": "Compares routes between two places: the fastest, the cheapest and the greenest.",
+      "es": "Compara los caminos entre dos lugares: el más rápido, el más barato y el más verde."
+    }
+  },
+  {
+    "repo": "people-registry-api",
+    "side": "back",
+    "name": "People Registry",
+    "language": "Java",
+    "year": 2023,
+    "tech": [
+      "java",
+      "spring"
+    ],
+    "about": {
+      "pt": "Cadastro de pessoas em Spring Boot, no último nível de maturidade REST.",
+      "en": "People registry in Spring Boot, at the highest REST maturity level.",
+      "es": "Registro de personas en Spring Boot, en el nivel más alto de madurez REST."
+    }
+  },
+  {
+    "repo": "finance-tracker-mobile",
+    "side": "mobile",
+    "name": "Finance Tracker",
+    "language": "C#",
+    "year": 2023,
+    "tech": [
+      "csharp",
+      "dotnet"
+    ],
+    "about": {
+      "pt": "Receitas, despesas e saldo no celular, sem conta e sem internet.",
+      "en": "Income, expenses and balance on your phone, with no account and no internet.",
+      "es": "Ingresos, gastos y saldo en el móvil, sin cuenta y sin internet."
+    }
+  },
+  {
+    "repo": "shop-4-devs-web",
+    "side": "front",
+    "name": "Shop 4 Devs",
+    "language": "TypeScript",
+    "year": 2023,
+    "tech": [
+      "typescript",
+      "angular"
+    ],
+    "site": "https://guifami.github.io/shop-4-devs-web/",
+    "about": {
+      "pt": "Loja de tecnologia para desenvolvedores, com busca, carrinho e conta.",
+      "en": "A tech shop for developers, with search, cart and account.",
+      "es": "Tienda de tecnología para desarrolladores, con búsqueda, carrito y cuenta."
+    }
+  },
+  {
+    "repo": "shop-4-devs-api",
+    "side": "back",
+    "name": "Shop 4 Devs API",
+    "language": "C#",
+    "year": 2023,
+    "tech": [
+      "csharp",
+      "dotnet"
+    ],
+    "about": {
+      "pt": "A API da loja, com categorias, produtos e usuários.",
+      "en": "The shop’s API, with categories, products and users.",
+      "es": "La API de la tienda, con categorías, productos y usuarios."
+    }
+  },
+  {
+    "repo": "recipe-book-api",
+    "side": "back",
+    "name": "Recipe Book",
+    "language": "C#",
+    "year": 2023,
+    "tech": [
+      "csharp",
+      "dotnet"
+    ],
+    "about": {
+      "pt": "Livro de receitas pessoal: cada pessoa entra e guarda as suas.",
+      "en": "A personal recipe book: everyone signs in and keeps their own.",
+      "es": "Libro de recetas personal: cada persona entra y guarda las suyas."
+    }
+  },
+  {
+    "repo": "clean-catalog-api",
+    "side": "full",
+    "name": "Clean Catalog",
+    "language": "C#",
+    "year": 2022,
+    "tech": [
+      "csharp",
+      "dotnet"
+    ],
+    "about": {
+      "pt": "Catálogo de papelaria: um site e uma API sobre as mesmas regras.",
+      "en": "A stationery catalogue: a site and an API on top of the same rules.",
+      "es": "Catálogo de papelería: un sitio y una API sobre las mismas reglas."
+    }
+  },
+  {
+    "repo": "maua-esports-web",
+    "side": "front",
+    "name": "Mauá Esports",
+    "language": "TypeScript",
+    "year": 2022,
+    "tech": [
+      "typescript",
+      "angular"
+    ],
+    "site": "https://guifami.github.io/maua-esports-web/",
+    "about": {
+      "pt": "Site do time de esportes eletrônicos do Instituto Mauá.",
+      "en": "Website of the Instituto Mauá esports team.",
+      "es": "Sitio del equipo de deportes electrónicos del Instituto Mauá."
+    }
+  },
+  {
+    "repo": "haktoo-desktop",
+    "side": "desktop",
+    "name": "Haktoo",
+    "language": "Java",
+    "year": 2022,
+    "tech": [
+      "java"
+    ],
+    "about": {
+      "pt": "Quiz de sala de aula: dez perguntas, dez minutos.",
+      "en": "A classroom quiz: ten questions, ten minutes.",
+      "es": "Quiz para el aula: diez preguntas, diez minutos."
+    }
+  },
+  {
+    "repo": "pokedex-web",
+    "side": "front",
+    "name": "Pokédex",
+    "language": "TypeScript",
+    "year": 2022,
+    "tech": [
+      "typescript",
+      "angular"
+    ],
+    "site": "https://guifami.github.io/pokedex-web/",
+    "about": {
+      "pt": "Os Pokémon da PokéAPI em cartões, com busca e ficha completa.",
+      "en": "Pokémon from PokéAPI on cards, with search and full details.",
+      "es": "Los Pokémon de PokéAPI en tarjetas, con búsqueda y ficha completa."
+    }
+  },
+  {
+    "repo": "csharp-fundamentals",
+    "side": "study",
+    "name": "C# Fundamentals",
+    "language": "C#",
+    "year": 2022,
+    "tech": [
+      "csharp"
+    ],
+    "about": {
+      "pt": "Os fundamentos do C# em 78 exercícios curtos.",
+      "en": "The fundamentals of C# in 78 short exercises.",
+      "es": "Los fundamentos de C# en 78 ejercicios cortos."
+    }
+  },
+  {
+    "repo": "product-manager-web",
+    "side": "front",
+    "name": "Product Manager",
+    "language": "TypeScript",
+    "year": 2022,
+    "tech": [
+      "typescript",
+      "angular"
+    ],
+    "site": "https://guifami.github.io/product-manager-web/",
+    "about": {
+      "pt": "Cadastro de produtos em uma tela só.",
+      "en": "Product management on a single screen.",
+      "es": "Gestión de productos en una sola pantalla."
+    }
+  },
+  {
+    "repo": "product-catalog-web",
+    "side": "front",
+    "name": "Product Catalog",
+    "language": "TypeScript",
+    "year": 2022,
+    "tech": [
+      "typescript",
+      "angular"
+    ],
+    "site": "https://guifami.github.io/product-catalog-web/",
+    "about": {
+      "pt": "Cadastro de produtos com uma página para cada ação.",
+      "en": "Product catalogue with one page per action.",
+      "es": "Catálogo de productos con una página para cada acción."
+    }
+  },
+  {
+    "repo": "climate-change-web",
+    "side": "front",
+    "name": "Climate Change",
+    "language": "Astro",
+    "year": 2021,
+    "tech": [],
+    "site": "https://guifami.github.io/climate-change-web/",
+    "about": {
+      "pt": "Pesquisas de cinco grupos sobre o clima, no Colégio Universitário USCS.",
+      "en": "Climate research by five student groups at Colégio Universitário USCS.",
+      "es": "Investigaciones de cinco grupos sobre el clima, en el Colégio Universitário USCS."
+    }
+  }
+]

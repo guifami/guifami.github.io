@@ -1,0 +1,22 @@
+{
+  "id": "contato",
+  "kind": "contact",
+  "place": {
+    "set": "show",
+    "x": 35
+  },
+  "title": {
+    "pt": "Contato",
+    "en": "Contact",
+    "es": "Contacto"
+  },
+  "short": {
+    "pt": "Vamos conversar? GitHub, LinkedIn ou um e-mail escrito aqui mesmo.",
+    "en": "Shall we talk? GitHub, LinkedIn, or an email written right here.",
+    "es": "¿Conversamos? GitHub, LinkedIn o un correo escrito aquí mismo."
+  },
+  "sources": [
+    "linkedin"
+  ],
+  "action": "contact"
+}

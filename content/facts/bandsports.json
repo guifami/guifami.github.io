@@ -1,0 +1,23 @@
+{
+  "id": "bandsports",
+  "kind": "music",
+  "date": "2013-07",
+  "place": {
+    "set": "programas",
+    "x": 12.1
+  },
+  "small": true,
+  "title": {
+    "pt": "BandSports",
+    "en": "BandSports",
+    "es": "BandSports"
+  },
+  "short": {
+    "pt": "Entrevista no Primeiro Tempo.",
+    "en": "An interview on Primeiro Tempo.",
+    "es": "Entrevista en Primeiro Tempo."
+  },
+  "sources": [
+    "relato"
+  ]
+}

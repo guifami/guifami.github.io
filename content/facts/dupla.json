@@ -1,0 +1,36 @@
+{
+  "id": "dupla",
+  "kind": "music",
+  "place": {
+    "set": "troca",
+    "x": 7.6
+  },
+  "title": {
+    "pt": "Eu fui para o baixo",
+    "en": "I went for the bass",
+    "es": "Yo me fui al bajo"
+  },
+  "short": {
+    "pt": "Depois do violão, eu quis o baixo, instrumento do meu avô na banda dos anos 60 com os irmãos. O Rafa quis a guitarra.",
+    "en": "After the acoustic guitars, I wanted the bass, my grandfather’s instrument in his 60s band with his brothers. Rafa wanted the electric guitar.",
+    "es": "Después del violão, yo quise el bajo, instrumento de mi abuelo en su banda de los 60 con sus hermanos. Rafa, la guitarra eléctrica."
+  },
+  "detail": {
+    "pt": [
+      "Assim nasceu a formação da dupla Gui e Rafa: baixo e guitarra. O Paul McCartney também pesou na minha escolha.",
+      "Em 2013, nós dois estudávamos na Fundação das Artes de São Caetano do Sul."
+    ],
+    "en": [
+      "That became the line-up of our duo, Gui e Rafa: bass and electric guitar. Paul McCartney also weighed on my choice.",
+      "In 2013 we were both studying at Fundação das Artes, the arts school of São Caetano do Sul."
+    ],
+    "es": [
+      "Así quedó la formación de nuestro dúo, Gui e Rafa: bajo y guitarra eléctrica. Paul McCartney también influyó en mi elección.",
+      "En 2013 los dos estudiábamos en la Fundação das Artes, la escuela de artes de São Caetano do Sul."
+    ]
+  },
+  "sources": [
+    "showlivre",
+    "relato"
+  ]
+}

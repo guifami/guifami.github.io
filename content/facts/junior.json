@@ -1,0 +1,43 @@
+{
+  "id": "junior",
+  "kind": "career",
+  "date": "2023-09/2024-08",
+  "place": {
+    "set": "cidade",
+    "x": 33
+  },
+  "title": {
+    "pt": "Engenheiro júnior",
+    "en": "Junior engineer",
+    "es": "Ingeniero júnior"
+  },
+  "short": {
+    "pt": "Microsserviços em Java, AWS Lambda e Glue, arquitetura hexagonal.",
+    "en": "Java microservices, AWS Lambda and Glue, hexagonal architecture.",
+    "es": "Microservicios en Java, AWS Lambda y Glue, arquitectura hexagonal."
+  },
+  "detail": {
+    "pt": [
+      "Também cuidei da governança de microfrontends."
+    ],
+    "en": [
+      "I also looked after microfrontend governance."
+    ],
+    "es": [
+      "También me ocupé de la gobernanza de microfrontends."
+    ]
+  },
+  "tech": [
+    "java",
+    "aws",
+    "lambda",
+    "glue",
+    "hexagonal",
+    "microsservicos",
+    "microfrontends"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco"
+}

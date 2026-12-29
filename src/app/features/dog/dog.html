@@ -1,0 +1,25 @@
+@let w = book.words().dog;
+<div class="top"><h2>{{ w.title }}</h2><button type="button" class="shut" (click)="shut.emit()">{{ book.words().close }}</button></div>
+<div class="talk" role="status">
+  @if (asked()) {<p class="asked">{{ asked() }}</p>} @else {<p>{{ w.hello }}</p>}
+  @if (state() === 'thinking') {<p class="wait">{{ w.thinking }}</p>}
+  @if (state() === 'failed') {<p>{{ w.failed }}</p>}
+  @if (said(); as it) {
+    @if (free()) {<p class="answer">{{ free() }}</p><p class="small">{{ w.freeNote }}</p>} @else {<p class="answer">{{ book.say(it.text) }}</p>}
+    @if (it.sources.length) {
+      <p class="small">{{ it.sources.length > 1 ? book.words().sources : book.words().source }}:
+        @for (id of it.sources; track id; let last = $last) {@let from = source(id);@if (from.url) {<a [href]="from.url" target="_blank" rel="noopener">{{ from.name }}</a>} @else {<span>{{ from.name }}</span>}{{ last ? '' : ', ' }}}
+      </p>
+    }
+    @if (it.goal) {<button type="button" class="go" (click)="run.emit(it.goal)">{{ w.go }}</button>}
+    @if (it.maybe.length) {<p class="small">{{ w.maybe }}</p><p class="chips">@for (fact of it.maybe; track fact.id) {<button type="button" (click)="about(fact)">{{ book.say(fact.title) }}</button>}</p>}
+  }
+</div>
+@if (!asked()) {<p class="chips">@for (example of w.examples; track example) {<button type="button" (click)="ask(example)">{{ example }}</button>}</p>}
+<form (submit)="send($event)">
+  <label class="sr" for="dog-box">{{ w.field }}</label>
+  <input #box id="dog-box" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" [placeholder]="w.field" />
+  <button type="submit">{{ w.ask }}</button>
+</form>
+@if (canTalk()) {<label class="loose"><input type="checkbox" [checked]="loose()" (change)="loose.set(!loose())" /> {{ w.free }}</label>}
+<p class="small">{{ w.privacy }}@if (grade(); as g) { {{ w.grade(g.right, g.total) }}}</p>

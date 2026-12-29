@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.angular/
+coverage/
+studio/out/
+referencias*
+Profile.pdf
+.DS_Store
+src/app/generated/
+public/audio/
+test-results/
+playwright-report/
+__pycache__/
+docs/
+PENDENCIAS.md
+PROGRESSO.md
+.env*

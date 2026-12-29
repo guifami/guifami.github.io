@@ -1,0 +1,51 @@
+{
+  "id": "banco-plenilunio",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 27.5
+  },
+  "title": {
+    "pt": "Banco Plenilúnio",
+    "en": "Moonlit Bank",
+    "es": "Banco Plenilunio"
+  },
+  "short": {
+    "pt": "O banco dos bruxos. Desenhe uma runa no ar para abrir o cofre.",
+    "en": "A bank for wizards. Draw a rune in the air to open the vault.",
+    "es": "El banco de los magos. Dibuja una runa en el aire para abrir la bóveda."
+  },
+  "detail": {
+    "pt": [
+      "A decisão que define o projeto: iluminar uma foto. A cena é calculada antes, por path tracing, e a página guarda a cor, o metal e a distância de cada ponto para a varinha clarear tudo na hora.",
+      "Toda transferência passa pelo Espelho da Verdade, o antifraude do banco."
+    ],
+    "en": [
+      "The decision that shapes it: lighting a photograph. The scene is path traced beforehand, and the page keeps the colour, metal and distance of every point so that the wand can light it live.",
+      "Every transfer goes through the Mirror of Truth, the bank’s fraud check."
+    ],
+    "es": [
+      "La decisión que define el proyecto: iluminar una foto. La escena se calcula antes, con path tracing, y la página guarda el color, el metal y la distancia de cada punto para que la varita la ilumine al momento.",
+      "Toda transferencia pasa por el Espejo de la Verdad, el antifraude del banco."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "threejs",
+    "webgpu",
+    "path-tracing"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/moonlit-bank-web/",
+  "repos": [
+    {
+      "name": "moonlit-bank-web",
+      "side": "front"
+    }
+  ],
+  "color": "#2B2F6B",
+  "featured": true
+}

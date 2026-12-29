@@ -1,0 +1,31 @@
+{
+  "id": "violoes",
+  "kind": "music",
+  "place": {
+    "set": "natal",
+    "x": 6.6
+  },
+  "title": {
+    "pt": "O pedido ao Papai Noel",
+    "en": "What we asked Santa for",
+    "es": "Lo que le pedimos a Papá Noel"
+  },
+  "short": {
+    "pt": "Aos 5 anos, meu irmão gêmeo e eu pedimos ao Papai Noel os nossos dois primeiros violões. E eles vieram.",
+    "en": "When we were 5, my twin brother and I asked Santa for our first two guitars. And they came.",
+    "es": "A los 5 años, mi hermano gemelo y yo le pedimos a Papá Noel nuestras dos primeras guitarras. Y llegaron."
+  },
+  "videos": [
+    {
+      "id": "4SbGUh-z3pU",
+      "title": {
+        "pt": "Gui e Rafa no Estúdio Showlivre",
+        "en": "Gui e Rafa at Estúdio Showlivre",
+        "es": "Gui e Rafa en Estúdio Showlivre"
+      }
+    }
+  ],
+  "sources": [
+    "showlivre"
+  ]
+}

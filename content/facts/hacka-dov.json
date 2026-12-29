@@ -1,0 +1,35 @@
+{
+  "id": "hacka-dov",
+  "kind": "career",
+  "place": {
+    "set": "cidade",
+    "x": 12.6
+  },
+  "title": {
+    "pt": "Campeão do Hacka DOV",
+    "en": "Hacka DOV champion",
+    "es": "Campeón del Hacka DOV"
+  },
+  "metric": {
+    "value": {
+      "pt": "1º lugar",
+      "en": "1st place",
+      "es": "1.er puesto"
+    },
+    "label": {
+      "pt": "em um hackathon, ainda como jovem aprendiz",
+      "en": "in a hackathon, while still an apprentice",
+      "es": "en un hackathon, cuando aún era aprendiz"
+    }
+  },
+  "short": {
+    "pt": "Um hackathon, ainda como jovem aprendiz.",
+    "en": "A hackathon, while still an apprentice.",
+    "es": "Un hackathon, cuando aún era aprendiz."
+  },
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Itaú Unibanco",
+  "award": true
+}

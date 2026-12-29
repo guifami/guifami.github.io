@@ -1,0 +1,146 @@
+[
+  {
+    "id": "caipira",
+    "set": "natal",
+    "x": 25.4,
+    "y": 2.55,
+    "text": {
+      "pt": "Em casa, a família também ouvia música caipira.",
+      "en": "At home, the family also listened to música caipira, Brazil’s country music.",
+      "es": "En casa, la familia también escuchaba música caipira, el country brasileño."
+    },
+    "source": "relato"
+  },
+  {
+    "id": "violino",
+    "set": "troca",
+    "x": 11.2,
+    "y": 2.1,
+    "text": {
+      "pt": "Em 2012, o meu baixo tinha corpo de violino. Influência de Paul McCartney.",
+      "en": "In 2012, my bass had a violin-shaped body. Blame Paul McCartney’s influence.",
+      "es": "En 2012, mi bajo tenía cuerpo de violín. Influencia de Paul McCartney."
+    },
+    "source": "youtube"
+  },
+  {
+    "id": "bis",
+    "set": "teatro",
+    "x": 4.0,
+    "y": 2.0,
+    "text": {
+      "pt": "No festival de novembro de 2012, o bis foi Titãs.",
+      "en": "At the November 2012 festival, the encore was a song by Titãs, a Brazilian rock band.",
+      "es": "En el festival de noviembre de 2012, el bis fue de Titãs, una banda de rock brasileña."
+    },
+    "source": "youtube"
+  },
+  {
+    "id": "fundacao",
+    "set": "programas",
+    "x": 9.6,
+    "y": 2.7,
+    "text": {
+      "pt": "Em 2013, os dois estudavam na Fundação das Artes de São Caetano do Sul.",
+      "en": "In 2013, the two of them studied at the Fundação das Artes arts school, in São Caetano do Sul.",
+      "es": "En 2013, los dos estudiaban en la escuela Fundação das Artes, en São Caetano do Sul."
+    },
+    "source": "relato"
+  },
+  {
+    "id": "diretor",
+    "set": "telas",
+    "x": 6.8,
+    "y": 2.9,
+    "text": {
+      "pt": "O clipe de O Meu Cão tem composição de Val Santos e direção de Maurício Eca.",
+      "en": "The song O Meu Cão was written by Val Santos, and its video directed by Maurício Eca.",
+      "es": "O Meu Cão es una composición de Val Santos, y el video lo dirigió Maurício Eca."
+    },
+    "source": "youtube"
+  },
+  {
+    "id": "sem-gravacao",
+    "set": "conversor",
+    "x": 39.0,
+    "y": 3.4,
+    "text": {
+      "pt": "Nenhum som deste site é gravação. Cada nota é calculada na hora, no seu aparelho.",
+      "en": "No sound on this site is a recording. Every note is worked out live, on your device.",
+      "es": "Ningún sonido de este sitio es una grabación. Cada nota se calcula al momento, en tu dispositivo."
+    },
+    "source": "sitio"
+  },
+  {
+    "id": "pqfd",
+    "set": "cidade",
+    "x": 26.4,
+    "y": 2.7,
+    "text": {
+      "pt": "O robô do estágio contribuiu para o prêmio PQFD.",
+      "en": "The robot from my internship contributed to the PQFD award.",
+      "es": "El robot de mi pasantía contribuyó al premio PQFD."
+    },
+    "source": "linkedin"
+  },
+  {
+    "id": "a11y",
+    "set": "cidade",
+    "x": 50.2,
+    "y": 5.9,
+    "text": {
+      "pt": "Como pleno, também dei um workshop de acessibilidade.",
+      "en": "As a mid-level engineer, I also ran an accessibility workshop.",
+      "es": "Como desarrollador semi senior, también di un taller de accesibilidad."
+    },
+    "source": "linkedin"
+  },
+  {
+    "id": "mesa",
+    "set": "pix",
+    "x": 11.2,
+    "y": 2.7,
+    "text": {
+      "pt": "O squad tem nove pessoas contando comigo: duas de Java, duas de iOS, duas de Android e três QAs.",
+      "en": "The squad has nine people, counting me: two on Java, two on iOS, two on Android and three QAs.",
+      "es": "El squad tiene nueve personas contándome a mí: dos de Java, dos de iOS, dos de Android y tres QA."
+    },
+    "source": "sitio"
+  },
+  {
+    "id": "mixnova",
+    "set": "loja",
+    "x": 45.4,
+    "y": 2.0,
+    "text": {
+      "pt": "Você achou o Rock Touché. Ele foi gravado e mixado no Mixnova Studios, em São Paulo.",
+      "en": "You found Rock Touché. It was recorded and mixed at Mixnova Studios, in São Paulo.",
+      "es": "Encontraste Rock Touché. Se grabó y mezcló en Mixnova Studios, en São Paulo."
+    },
+    "source": "cersosimo"
+  },
+  {
+    "id": "passos",
+    "set": "piano",
+    "x": 22.6,
+    "y": 1.6,
+    "text": {
+      "pt": "Aqui, cada passo seu é uma nota do acorde que está tocando.",
+      "en": "Here, every step you take is a note of the chord being played.",
+      "es": "Aquí, cada paso tuyo es una nota del acorde que está sonando."
+    },
+    "source": "sitio"
+  },
+  {
+    "id": "doze-cordas",
+    "set": "show",
+    "x": 6.9,
+    "y": 2.95,
+    "text": {
+      "pt": "O violão de 12 cordas era a identidade do vô Reginaldo. Hoje ele sobe ao palco com a gente.",
+      "en": "The 12-string guitar was Grandpa Reginaldo’s identity. Today he goes on stage with us.",
+      "es": "La guitarra de 12 cuerdas era la identidad del abuelo Reginaldo. Hoy sube al escenario con nosotros."
+    },
+    "source": "relato"
+  }
+]

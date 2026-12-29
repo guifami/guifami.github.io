@@ -1,0 +1,59 @@
+{
+  "id": "teleton",
+  "kind": "music",
+  "date": "2013-10-26",
+  "place": {
+    "set": "telas",
+    "x": 10.4
+  },
+  "title": {
+    "pt": "Teleton",
+    "en": "Teleton",
+    "es": "Teletón"
+  },
+  "short": {
+    "pt": "Três edições no SBT: 2013, 2014 e 2015. Na última, cantamos para as crianças da AACD.",
+    "en": "Three editions of Brazil’s Telethon: 2013, 2014 and 2015. In the last one we sang for the children of AACD.",
+    "es": "Tres ediciones en SBT: 2013, 2014 y 2015. En la última cantamos para los niños de la AACD."
+  },
+  "detail": {
+    "pt": [
+      "Em 26 de outubro de 2013, a primeira. Em novembro de 2014, com “Hora do Game”. Em outubro de 2015, para as crianças da AACD."
+    ],
+    "en": [
+      "The first on October 26, 2013. In November 2014, with “Hora do Game”. In October 2015, for the children of AACD, a rehabilitation charity."
+    ],
+    "es": [
+      "La primera, el 26 de octubre de 2013. En noviembre de 2014, con “Hora do Game”. En octubre de 2015, para los niños de la AACD, una entidad de rehabilitación."
+    ]
+  },
+  "videos": [
+    {
+      "id": "7veUBURnfv8",
+      "title": {
+        "pt": "Teleton 2013",
+        "en": "Teleton 2013",
+        "es": "Teleton 2013"
+      }
+    },
+    {
+      "id": "zwMagbwVDA8",
+      "title": {
+        "pt": "Teleton 2014, “Hora do Game”",
+        "en": "Teleton 2014, “Hora do Game”",
+        "es": "Teleton 2014, “Hora do Game”"
+      }
+    },
+    {
+      "id": "7uMo7VPRxmE",
+      "title": {
+        "pt": "Teleton 2015",
+        "en": "Teleton 2015",
+        "es": "Teleton 2015"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

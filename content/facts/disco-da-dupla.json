@@ -1,0 +1,34 @@
+{
+  "id": "disco-da-dupla",
+  "kind": "music",
+  "place": {
+    "set": "loja",
+    "x": 44.7
+  },
+  "title": {
+    "pt": "Este disco não é de código",
+    "en": "This record has no code in it",
+    "es": "Este disco no tiene código"
+  },
+  "short": {
+    "pt": "Gui e Rafa, Rock Touché, 2013. Estava na mochila desde o flash.",
+    "en": "Gui e Rafa, Rock Touché, 2013. It has been in the backpack since the flash.",
+    "es": "Gui e Rafa, Rock Touché, 2013. Estaba en la mochila desde el flash."
+  },
+  "detail": {
+    "pt": [
+      "Produção, gravação e mixagem de Maurício Cersosimo, no Mixnova Studios, em São Paulo."
+    ],
+    "en": [
+      "Produced, recorded and mixed by Maurício Cersosimo at Mixnova Studios, São Paulo."
+    ],
+    "es": [
+      "Producción, grabación y mezcla de Maurício Cersosimo en Mixnova Studios, São Paulo."
+    ]
+  },
+  "sources": [
+    "cersosimo",
+    "relato"
+  ],
+  "cover": true
+}

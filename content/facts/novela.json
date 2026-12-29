@@ -1,0 +1,32 @@
+{
+  "id": "novela",
+  "kind": "music",
+  "place": {
+    "set": "telas",
+    "x": 29.2
+  },
+  "title": {
+    "pt": "Cúmplices de um Resgate",
+    "en": "Cúmplices de um Resgate",
+    "es": "Cúmplices de um Resgate"
+  },
+  "short": {
+    "pt": "“O Meu Cão” tocou na novela do SBT sobre as gêmeas Isabela e Manuela. O Fred e o Barney pararam para ouvir.",
+    "en": "“O Meu Cão” played on this SBT soap opera about the twins Isabela and Manuela. Fred and Barney stopped to listen.",
+    "es": "“O Meu Cão” sonó en esta telenovela de SBT sobre las gemelas Isabela y Manuela. Fred y Barney se pararon a escuchar."
+  },
+  "videos": [
+    {
+      "id": "adXrGRWjhM0",
+      "title": {
+        "pt": "A TVSC conta a história",
+        "en": "TVSC tells the story",
+        "es": "TVSC cuenta la historia"
+      }
+    }
+  ],
+  "sources": [
+    "relato",
+    "youtube"
+  ]
+}

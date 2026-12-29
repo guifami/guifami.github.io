@@ -1,0 +1,25 @@
+{
+  "id": "med",
+  "kind": "career",
+  "place": {
+    "set": "pix",
+    "x": 18.5
+  },
+  "title": {
+    "pt": "MED 2.0",
+    "en": "MED 2.0",
+    "es": "MED 2.0"
+  },
+  "short": {
+    "pt": "Ajuda a recuperar o dinheiro levado em fraudes. Entrega do time.",
+    "en": "Helps recover money lost to fraud. Shipped with the team.",
+    "es": "Ayuda a recuperar el dinero perdido en fraudes. Entrega del equipo."
+  },
+  "tech": [
+    "java"
+  ],
+  "sources": [
+    "linkedin"
+  ],
+  "company": "Bradesco"
+}

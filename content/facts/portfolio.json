@@ -1,0 +1,51 @@
+{
+  "id": "portfolio",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 7.2
+  },
+  "title": {
+    "pt": "Este portfólio",
+    "en": "This portfolio",
+    "es": "Este portafolio"
+  },
+  "short": {
+    "pt": "Um currículo jogável: um mundo 3D no navegador, sem servidor. O código está todo no GitHub.",
+    "en": "A résumé you can play: a 3D world in the browser, with no server. All of its code is on GitHub.",
+    "es": "Un currículum jugable: un mundo 3D en el navegador, sin servidor. Todo su código está en GitHub."
+  },
+  "detail": {
+    "pt": [
+      "Angular e Three.js, com WebGPU e volta para WebGL 2. Cada boneco, instrumento e cenário é esculpido por código, e a música é calculada na hora, no seu aparelho.",
+      "O Cão, a IA que responde perguntas aqui, roda inteiro no navegador: ele só escolhe entre respostas já escritas e revisadas."
+    ],
+    "en": [
+      "Angular and Three.js, with WebGPU and a fallback to WebGL 2. Every character, instrument and set is sculpted in code, and the music is worked out live on your device.",
+      "The Dog, the AI that answers questions here, runs entirely in the browser: it only picks among answers already written and reviewed."
+    ],
+    "es": [
+      "Angular y Three.js, con WebGPU y respaldo en WebGL 2. Cada personaje, instrumento y escenario está esculpido con código, y la música se calcula al momento en tu dispositivo.",
+      "El Perro, la IA que responde preguntas aquí, funciona entero en el navegador: solo elige entre respuestas ya escritas y revisadas."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "threejs",
+    "webgpu",
+    "ia",
+    "acessibilidade"
+  ],
+  "sources": [
+    "sitio"
+  ],
+  "repos": [
+    {
+      "name": "guifami.github.io",
+      "side": "front"
+    }
+  ],
+  "color": "#F2A81D",
+  "featured": true
+}

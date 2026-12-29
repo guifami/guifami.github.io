@@ -1,0 +1,34 @@
+{
+  "id": "record-news",
+  "kind": "music",
+  "date": "2013-07",
+  "place": {
+    "set": "programas",
+    "x": 14.15
+  },
+  "small": true,
+  "title": {
+    "pt": "Record News",
+    "en": "Record News",
+    "es": "Record News"
+  },
+  "short": {
+    "pt": "Musical e entrevista, aos 9 anos.",
+    "en": "Live music and an interview, at age 9.",
+    "es": "Música en vivo y entrevista, a los 9 años."
+  },
+  "videos": [
+    {
+      "id": "GkVdWnadiXU",
+      "title": {
+        "pt": "Gui e Rafa na Record News",
+        "en": "Gui e Rafa on Record News",
+        "es": "Gui e Rafa en Record News"
+      }
+    }
+  ],
+  "sources": [
+    "relato",
+    "youtube"
+  ]
+}

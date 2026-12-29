@@ -1,0 +1,33 @@
+{
+  "id": "armazem-brasil",
+  "kind": "music",
+  "date": "2013-11-24",
+  "place": {
+    "set": "telas",
+    "x": 16.0
+  },
+  "small": true,
+  "title": {
+    "pt": "Armazém Brasil",
+    "en": "Armazém Brasil",
+    "es": "Armazém Brasil"
+  },
+  "short": {
+    "pt": "Na CNT, em novembro.",
+    "en": "On CNT, in November.",
+    "es": "En CNT, en noviembre."
+  },
+  "videos": [
+    {
+      "id": "IW4jOo_T9CI",
+      "title": {
+        "pt": "Gui e Rafa no Armazém Brasil",
+        "en": "Gui e Rafa on Armazém Brasil",
+        "es": "Gui e Rafa en Armazém Brasil"
+      }
+    }
+  ],
+  "sources": [
+    "youtube"
+  ]
+}

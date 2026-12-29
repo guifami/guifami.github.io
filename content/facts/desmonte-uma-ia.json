@@ -1,0 +1,53 @@
+{
+  "id": "desmonte-uma-ia",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 21
+  },
+  "title": {
+    "pt": "Desmonte uma IA",
+    "en": "Take apart an AI",
+    "es": "Desarma una IA"
+  },
+  "short": {
+    "pt": "Uma rede neural roda numa placa 3D. Arranque uma memória, e ela trava nas palavras.",
+    "en": "A neural network runs on a 3D board. Pull out a memory chip and it starts to stutter.",
+    "es": "Una red neuronal funciona en una placa 3D. Arráncale una memoria y empieza a trabarse."
+  },
+  "detail": {
+    "pt": [
+      "A decisão que define o projeto: fazer o estrago ser real. Os números da rede ficam espalhados pelas oito memórias, e arrancar uma zera de verdade um oitavo deles.",
+      "A rede tem 115.584 números e foi treinada em PyTorch. No navegador, a inferência é TypeScript puro."
+    ],
+    "en": [
+      "The decision that shapes it: making the damage real. The network’s numbers are spread over eight memory chips, and pulling one really zeroes an eighth of them.",
+      "The network has 115,584 numbers and was trained in PyTorch. In the browser, inference is plain TypeScript."
+    ],
+    "es": [
+      "La decisión que define el proyecto: que el daño fuera real. Los números de la red están repartidos en ocho memorias, y arrancar una pone en cero de verdad un octavo de ellos.",
+      "La red tiene 115.584 números y se entrenó en PyTorch. En el navegador, la inferencia es TypeScript puro."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "threejs",
+    "python",
+    "pytorch",
+    "ia",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/take-apart-ai-web/",
+  "repos": [
+    {
+      "name": "take-apart-ai-web",
+      "side": "front"
+    }
+  ],
+  "color": "#4D6FD9",
+  "featured": true
+}

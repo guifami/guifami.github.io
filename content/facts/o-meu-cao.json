@@ -1,0 +1,47 @@
+{
+  "id": "o-meu-cao",
+  "kind": "music",
+  "date": "2013-07-23",
+  "place": {
+    "set": "programas",
+    "x": 5.9
+  },
+  "title": {
+    "pt": "O clipe de “O Meu Cão”",
+    "en": "The “O Meu Cão” video",
+    "es": "El videoclip de “O Meu Cão”"
+  },
+  "short": {
+    "pt": "Nosso clipe oficial, lançado em 23 de julho de 2013. O Fred e o Barney não quiseram ficar dentro da tela.",
+    "en": "Our official video, “My Dog”, released on July 23, 2013. Fred and Barney refused to stay inside the screen.",
+    "es": "Nuestro videoclip oficial, “Mi perro”, del 23 de julio de 2013. Fred y Barney no quisieron quedarse dentro de la pantalla."
+  },
+  "detail": {
+    "pt": [
+      "Composição de Val Santos e direção de Maurício Eca.",
+      "O Fred, o golden, e o Barney, o dálmata, são os dois cachorros que eu tive."
+    ],
+    "en": [
+      "Written by Val Santos and directed by Maurício Eca.",
+      "Fred, the golden, and Barney, the dalmatian, are the two dogs I had."
+    ],
+    "es": [
+      "Composición de Val Santos y dirección de Maurício Eca.",
+      "Fred, el golden, y Barney, el dálmata, son los dos perros que tuve."
+    ]
+  },
+  "videos": [
+    {
+      "id": "IeBdYspTuRM",
+      "title": {
+        "pt": "O Meu Cão, clipe oficial",
+        "en": "O Meu Cão, official video",
+        "es": "O Meu Cão, videoclip oficial"
+      }
+    }
+  ],
+  "sources": [
+    "youtube",
+    "relato"
+  ]
+}
