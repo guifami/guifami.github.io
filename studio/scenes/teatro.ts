@@ -34,19 +34,6 @@ const puff = (k: number): Shape => { const s = new Shape(); s.moveTo(-1.1 * k, 0
 function above(L: number, rnd: () => number): Group {
   const it = group();
   const beam = plain('#5B3A24', 0.75);
-  // The ruler where a child is measured. Here it does not stop at the ceiling: each number is 2.2 metres of the way.
-  const [rx, rz, step] = [15.42, -1.05, 2.2];
-  const ruler = group([rx, 0, rz]);
-  const tall = LEVELS.studio - 0.5;
-  ruler.add(piece(fine(block(0.92, tall, 0.07, 0.03, 2), 0.5), { kind: 'wood', color: '#F2CF8E', color2: '#D9A95E', rough: 0.55, scale: 1.3, axis: 'y' }, [0, tall / 2 + 0.1, 0]));
-  for (const s of [-1, 1]) ruler.add(piece(fine(block(0.05, tall, 0.1, 0.012, 1), 0.7), plain('#A8662E', 0.5), [s * 0.47, tall / 2 + 0.1, 0]));
-  const ink = plain('#3A2416', 0.7);
-  for (let i = 0; i * (step / 10) < tall - 0.3; i++) { const w = i % 10 ? (i % 5 ? 0.16 : 0.26) : 0.42; ruler.add(piece(block(w, i % 10 ? 0.022 : 0.034, 0.012, 0.003, 1), ink, [-0.44 + w / 2, 0.2 + i * (step / 10), 0.042])); }
-  for (let k = 0; 0.2 + k * step < tall - 0.4; k++) { const t = word(String(90 + k * 10), 0.22, ink, { wdth: 84, wght: 850, depth: 0.012, gap: 0.012 }); t.position.set(0.13, 0.29 + k * step, 0.038); ruler.add(t); }
-  // Two pencils, one for each brother. They are twins: the marks go up together.
-  for (let k = 0; k < 8; k++) for (const [color, lag, x] of [['#FF5A1F', 0.0, 0.1], ['#2E9E4F', 0.13 - (k % 3) * 0.09, 0.27]] as const) ruler.add(piece(block(0.3, 0.05, 0.02, 0.012, 2), lamp(color, 0.9), [x, 1.18 + k * step + lag, 0.05], [0, 0, (k % 2 ? 1 : -1) * 0.05]));
-  it.add(ruler);
-
   // The loft: what a theatre keeps over the heads of everybody.
   it.add(piece(fine(new PlaneGeometry(L + 6, LEVELS.roof - 6), 0.8), plain('#54211A', 0.9), [L / 2, (LEVELS.roof + 6) / 2, -5.9]));
   for (const y of [9.4, 11.5]) for (const z of [-4.9, -3.1]) it.add(piece(fine(block(L + 2, 0.16, 0.16, 0.02, 1), 0.6), beam, [L / 2, y + (z > -4 ? 0.2 : 0), z]));

@@ -86,7 +86,9 @@ function cut(id: (typeof PARTS)[number]['id']): Marks {
 }
 /** What is heard at each place. Between two marks the sound goes smoothly from one to the other. */
 export const MARKS: Record<SetId, Marks> = {
-  titulo: [[0, mix({ nylon: 0.45, open: 0.5 })], [18, mix({ nylon: 0.8, open: 0.8 })]],
+  // The city: a machine that works at night. In the room of the child only the strings are left, and with two of them the bass comes.
+  titulo: [[0, mix({ pad: 0.5, synth: 0.25, open: 0.5 })], [9, mix({ pad: 0.7, synth: 0.6, bass: 0.5, open: 0.8 })], [17, mix({ pad: 0.5, synth: 0.2, nylon: 0.4, open: 0.8 })]],
+  infancia: [[0, mix({ nylon: 0.7, open: 0.8 })], [24, mix({ nylon: 0.8, open: 0.9 })], [29.5, mix({ nylon: 1, bass: 0.55 })], [41, mix({ nylon: 0.95, bass: 0.2 })]],
   natal: [[0, mix({ nylon: 0.9 })], [39, mix({ nylon: 1, pad: 0.15 })]],
   // The bass and the electric guitar come in when each one gets his own.
   troca: [[0, mix({ nylon: 1, pad: 0.2 })], [4, mix({ nylon: 0.9, bass: 0.45, pad: 0.25 })], [8.6, mix({ nylon: 1, bass: 0.5, pad: 0.2 })], [10, mix({ nylon: 0.7, bass: 1, lead: 0.7, drums: 0.3 })], [12.6, mix({ nylon: 1, bass: 0.6, pad: 0.3 })]],

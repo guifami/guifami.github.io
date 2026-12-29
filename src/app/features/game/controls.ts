@@ -38,7 +38,7 @@ export class Controls {
     document.defaultView!.addEventListener('blur', () => this.held.clear(), { signal });
     document.addEventListener('wheel', () => (this.aim = null), { signal, passive: true });
     document.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' || busy(e.target) || (e.target as HTMLElement).closest('a, button, summary, app-fact, app-dog, .jack')) return;
+      if (e.pointerType === 'mouse' || busy(e.target) || (e.target as HTMLElement).closest('a, button, summary, app-fact, .jack')) return;
       this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId, side: false };
       this.fling = 0;
       this.aim = null;

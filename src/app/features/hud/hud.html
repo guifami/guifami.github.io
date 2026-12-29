@@ -1,7 +1,7 @@
 @let w = book.words();
 <header>
   <button type="button" class="set" (click)="open()" aria-haspopup="dialog">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.7.8-5 4.6 1.4 6.7L12 17.100l-6 3.400 1.400-6.700-5-4.600 6.700-.8z" /></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v2.600H4zM4 10.700h11v2.600H4zM4 15.900h16v2.600H4z" /></svg>
     <span>{{ playing() ? w.phases[game.phase()][0] : w.setlist }}</span><span class="sr">. {{ w.setlist }}</span>
   </button>
   <span class="gap"></span>

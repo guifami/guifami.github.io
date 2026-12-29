@@ -27,10 +27,21 @@ test.describe('the game @gpu', () => {
     const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
     await page.mouse.move(x, y);
     await page.mouse.down();
-    // The amplifier is behind the two of them, up and to the left.
-    await page.mouse.move(x - 170, y - 150, { steps: 8 });
+    // The socket is in the post at the end of the name: up, and to the right.
+    await page.mouse.move(x + 60, y - 190, { steps: 8 });
     await page.mouse.up();
     await expect(page.getByRole('button', { name: 'Desligar o som' })).toBeVisible();
+  });
+
+  test('begins with Gui alone, and meets his twin before the first music', async ({ page }) => {
+    await open(page, '/#violao');
+    await expect(page.locator('.lead.on')).not.toContainText(/Rafa|gêmeo/);
+    await page.evaluate(() => (location.hash = 'gemeo'));
+    await expect(page.locator('app-fact.near').getByRole('heading')).toHaveText('Rafael, meu irmão gêmeo');
+    const twin = await place(page);
+    await page.evaluate(() => (location.hash = 'violoes'));
+    await expect(page.locator('app-fact.near').getByRole('heading')).toHaveText('O pedido ao Papai Noel');
+    expect(await place(page)).toBeGreaterThan(twin);
   });
 
   test('walks with the keys, both ways', async ({ page }) => {
@@ -83,10 +94,10 @@ test.describe('the game @gpu', () => {
     await page.reload();
     await page.waitForSelector('app-game.drawn', { timeout: 30_000 });
     await page.getByRole('button', { name: /Setlist/ }).click();
-    await expect(page.locator('dialog')).toContainText('Palhetas: 1/12');
+    await expect(page.getByRole('dialog', { name: 'Setlist' })).toContainText('Palhetas: 1/12');
   });
 
-  for (const at of ['', '#dupla', '#cidade', '#estagio', '#skill-java', '#skill-lambda', '#skill-kafka', '#skill-datadog', '#incidente', '#formacao', '#insper', '#portfolio', '#contato']) test(`is accessible at "${at}"`, async ({ page }) => {
+  for (const at of ['', '#gemeo', '#dupla', '#cidade', '#estagio', '#skill-java', '#skill-lambda', '#skill-kafka', '#skill-datadog', '#incidente', '#formacao', '#uscs', '#insper', '#portfolio', '#contato']) test(`is accessible at "${at}"`, async ({ page }) => {
     await open(page, `/${at}`);
     await page.waitForTimeout(700);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();

@@ -19,9 +19,9 @@ import { Book } from '../../state/book';
   styles: `
     main { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 2rem clamp(1.2rem, 8vw, 8rem); outline: none; }
     svg { width: min(34rem, 90%); overflow: visible; margin-left: calc(-1 * clamp(1.2rem, 8vw, 8rem)); }
-    path { fill: none; stroke: #ffd21a; stroke-width: 12; stroke-linecap: round; } rect { fill: #f3f5f2; } .tip { fill: #c9ccd2; }
-    h1 { margin: 1rem 0 0.4rem; font: 900 clamp(2.2rem, 7vw, 5rem)/0.95 var(--sign); font-stretch: 75%; max-width: 14ch; text-wrap: balance; }
-    p { font-size: 1.15rem; margin: 0.4rem 0; } a { color: #ffd21a; margin-right: 1.4rem; display: inline-block; padding: 0.4rem 0; }
+    path { fill: none; stroke: #5fe0d2; stroke-width: 12; stroke-linecap: round; } rect { fill: #f4f8f9; } .tip { fill: #c9ccd2; }
+    h1 { margin: 1rem 0 0.4rem; font: 640 clamp(1.8rem, 5vw, 3.8rem)/1.02 var(--sign); font-stretch: 114%; max-width: 14ch; text-wrap: balance; }
+    p { font-size: 1.15rem; margin: 0.4rem 0; } a { color: #5fe0d2; margin-right: 1.4rem; display: inline-block; padding: 0.4rem 0; }
   `,
 })
 export class MissingPage { protected readonly book = inject(Book); }

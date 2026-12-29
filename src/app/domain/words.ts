@@ -7,7 +7,7 @@ const pt = {
   role: 'Tech Lead e engenheiro de software no Pix do next, Bradesco',
   pitch: 'Lidero um squad de nove pessoas e continuo programando em Java. Antes disso, fui o Gui da dupla Gui e Rafa.',
   start: 'Começar',
-  plugIt: 'Arraste o plugue até o livro',
+  plugIt: 'Arraste o plugue até a entrada',
   startNote: 'Plugue o cabo e role a página',
   quick: 'Tenho 30 segundos',
   resume: 'Currículo',
@@ -39,8 +39,8 @@ const pt = {
   still: 'Quadro da fase',
   checkpoint: (n: number, all: number) => `Checkpoint ${n} de ${all}`,
   phases: {
-    titulo: ['Plugue o cabo', 'Um cabo solto e um livro do tamanho de uma casa. A história começa lá dentro.'],
-    violao: ['Infância', 'Noite de Natal, 5 anos e o primeiro violão.'],
+    titulo: ['Plugue o cabo', 'Uma cidade quase apagada espera por um cabo. A história começa na janela do fundo.'],
+    violao: ['Infância', 'Do quarto para o quintal, e de lá para o primeiro violão.'],
     noar: ['Carreira Artística', 'A dupla Gui e Rafa nos palcos e na TV.'],
     conversor: ['Da Música à Tecnologia', 'Dentro do cabo, o som vira dado.'],
     cidade: ['Carreira Profissional', 'Itaú Unibanco, de mar/2021 a set/2025.'],
@@ -54,7 +54,7 @@ const pt = {
   groups: { linguagens: 'Linguagens', frameworks: 'Frameworks', aws: 'AWS', outras: 'Outras tecnologias', observabilidade: 'Observabilidade', ia: 'Inteligência artificial' } as Record<SkillGroup, string>,
   families: { mensageria: 'Mensageria', bancos: 'Bancos de dados', containers: 'Containers', infra: 'Infra como código' } as Record<Family, string>,
   skills: { level: 'Nível', used: 'Onde usei', levels: ['Iniciante', 'Intermediário', 'Avançado', 'Especialista'] as readonly string[], certificate: 'Certificação AWS', itau: 'Certificações Itaú', services: 'Serviços' },
-  crates: { search: 'Buscar nos discos', all: 'Todas as linguagens', none: 'Nenhum disco com isso. Tente outra palavra.', found: (n: number) => (n === 1 ? '1 disco' : `${n} discos`), highlight: 'Comece por este' },
+  crates: { search: 'Buscar nos projetos', all: 'Todas as linguagens', none: 'Nenhum projeto com isso. Tente outra palavra.', found: (n: number) => (n === 1 ? '1 projeto' : `${n} projetos`), highlight: 'Comece por este' },
   incident: {
     note: 'Simulação com serviços fictícios, inspirada em um fluxo real com cerca de 93% de assertividade em produção.',
     alarm: 'O Pix quebrou na hora de concluir o pagamento. Por onde os agentes de IA começam?',
@@ -76,10 +76,6 @@ const pt = {
     opened: 'Seu e-mail abriu com a mensagem pronta: é só confirmar o envio. Se nada abriu, use o Gmail ou escreva para', note: 'A mensagem sai do seu próprio e-mail, para',
   },
   picks: { notes: ["O 3D não tem nenhum modelo baixado: bonecos, instrumentos e cidade são fórmulas esculpidas por código.", "A luz do cenário é calculada antes, raio por raio, e guardada nos pontos da malha. Só os bonecos são iluminados ao vivo.", "Os bonecos mudam de pose doze vezes por volta, como em stop motion. A câmera corre lisa.", "A mesma posição mostra sempre a mesma cena. Por isso dá para voltar, dar F5 ou mandar o link de qualquer ponto.", "A música é uma só, com sete camadas. Violão, baixo e guitarra são cordas simuladas, e cada passo cai numa nota do acorde.", "Não há servidor, cookie nem rastreador. O custo mensal do site é zero."] as readonly string[], found: (n: number) => `Palheta ${n} de 12`, count: 'Palhetas', backstage: 'Bastidores', opened: 'Você achou as 12. Os bastidores estão abertos.' },
-  dog: {
-    call: 'Perguntar ao Cão', title: 'Pergunte ao Cão', hello: 'Oi, eu sou o Cão, a IA deste site. Pergunte algo sobre o Guilherme.', privacy: 'Esta IA roda no seu navegador. Nada do que você escreve sai daqui.', ask: 'Perguntar', field: 'Sua pergunta', thinking: 'Farejando…',
-    unknown: 'Isso eu não sei. Só respondo com o que está escrito e conferido neste site.', go: 'Me leva até lá', examples: ['Onde ele trabalha?', 'Ele tocou no Programa do Jô?', 'Que projetos usam Java?', 'Como falo com ele?'], failed: 'O Cão não conseguiu acordar. O conteúdo inteiro está nesta página.', free: 'Conversa livre', maybe: 'Talvez você queira saber sobre:', grade: (right: number, total: number) => `Em ${total} perguntas que ela nunca tinha visto, acertou o assunto de ${right}.`, freeNote: 'Resposta escrita pelo modelo do seu navegador. Pode errar: confira nas fontes.',
-  },
   vacancy: {
     title: 'Cole sua vaga', hint: 'Cole a descrição da vaga e veja o que bate com o meu perfil. A conta é feita aqui, no seu navegador, e nada é enviado.', field: 'Descrição da vaga', run: 'Comparar', met: 'Atendido', partial: 'Parcial', missing: 'Não encontrei no meu perfil', empty: 'Não reconheci nenhum requisito nesse texto. Tente colar a lista de requisitos.', evidence: 'Onde', none: 'Nada nesta lista.',
   },
@@ -100,7 +96,7 @@ const en: WordBook = {
   role: 'Tech Lead and software engineer for Pix at next, Bradesco',
   pitch: 'I lead a squad of nine and still write Java. Before that, I was the Gui in Gui e Rafa, a kid duo on Brazilian TV.',
   start: 'Start',
-  plugIt: 'Drag the plug to the book',
+  plugIt: 'Drag the plug to the socket',
   startNote: 'Plug in the cable and scroll',
   quick: 'I have 30 seconds',
   resume: 'Résumé',
@@ -132,8 +128,8 @@ const en: WordBook = {
   still: 'Still from',
   checkpoint: (n: number, all: number) => `Checkpoint ${n} of ${all}`,
   phases: {
-    titulo: ['Plug it in', 'A loose cable and a book as big as a house. The story starts in there.'],
-    violao: ['Childhood', 'Christmas night, 5 years old, and the first guitar.'],
+    titulo: ['Plug it in', 'A city that is almost dark waits for one cable. The story starts at the window at the end.'],
+    violao: ['Childhood', 'From the bedroom to the garden, and on to the first guitar.'],
     noar: ['Music Career', 'The duo Gui e Rafa, on stage and on Brazilian TV.'],
     conversor: ['From Music to Technology', 'Inside the cable, sound turns into data.'],
     cidade: ['Professional Career', 'Itaú Unibanco, a Brazilian bank, Mar 2021 to Sep 2025.'],
@@ -147,7 +143,7 @@ const en: WordBook = {
   groups: { linguagens: 'Languages', frameworks: 'Frameworks', aws: 'AWS', outras: 'Other technologies', observabilidade: 'Observability', ia: 'Artificial intelligence' },
   families: { mensageria: 'Messaging', bancos: 'Databases', containers: 'Containers', infra: 'Infrastructure as code' },
   skills: { level: 'Level', used: 'Where I used it', levels: ['Beginner', 'Intermediate', 'Advanced', 'Specialist'], certificate: 'AWS certification', itau: 'Itaú certifications', services: 'Services' },
-  crates: { search: 'Search the crates', all: 'All languages', none: 'No record matches that. Try another word.', found: (n) => (n === 1 ? '1 record' : `${n} records`), highlight: 'Start with this one' },
+  crates: { search: 'Search the projects', all: 'All languages', none: 'No project matches that. Try another word.', found: (n) => (n === 1 ? '1 project' : `${n} projects`), highlight: 'Start with this one' },
   incident: {
     note: 'A simulation with made-up services, inspired by a real flow that is right about 93% of the time in production.',
     alarm: 'The Pix broke right when the payment was going through. Where should the AI agents start?',
@@ -169,10 +165,6 @@ const en: WordBook = {
     opened: 'Your email app opened with the message ready: just confirm it. If nothing opened, use Gmail or write to', note: 'The message goes from your own email, to',
   },
   picks: { notes: ["Not one 3D model was downloaded: figures, instruments and city are formulas, sculpted in code.", "The light of the scenery is worked out beforehand, ray by ray, and stored in the points of the mesh. Only the figures are lit live.", "The figures change pose twelve times per cycle, as in stop motion. The camera runs smooth.", "The same position always shows the same scene. That is why you can go back, reload or share a link to any spot.", "There is one piece of music, in seven layers. Guitars and bass are simulated strings, and every step lands on a note of the chord.", "No server, no cookies, no trackers. The site costs nothing a month."], found: (n) => `Pick ${n} of 12`, count: 'Picks', backstage: 'Backstage', opened: 'You found all 12. The backstage door is open.' },
-  dog: {
-    call: 'Ask Cão', title: 'Ask Cão', hello: 'Hi, I am Cão, this site’s AI. My name means Dog. Ask me something about Guilherme.', privacy: 'This AI runs in your browser. Nothing you type leaves this page.', ask: 'Ask', field: 'Your question', thinking: 'Sniffing around…',
-    unknown: 'That I don’t know. I only answer with what is written and checked on this site.', go: 'Take me there', examples: ['Where does he work?', 'Was he really on TV?', 'Which projects use Java?', 'How do I reach him?'], failed: 'Cão could not wake up. All of the content is on this page.', free: 'Free chat', maybe: 'You may be asking about:', grade: (right: number, total: number) => `Given ${total} questions it had never seen, it got the subject of ${right} right.`, freeNote: 'Written by your browser’s own model. It can be wrong: check the sources.',
-  },
   vacancy: {
     title: 'Paste your job post', hint: 'Paste a job description and see what matches my profile. It is worked out right here in your browser, and nothing is sent.', field: 'Job description', run: 'Compare', met: 'Covered', partial: 'Partly', missing: 'Not found in my profile', empty: 'I did not recognise any requirement in that text. Try pasting the list of requirements.', evidence: 'Where', none: 'Nothing here.',
   },
@@ -192,7 +184,7 @@ const es: WordBook = {
   role: 'Tech Lead e ingeniero de software en Pix de next, Bradesco',
   pitch: 'Lidero un squad de nueve personas y sigo programando en Java. Antes fui el Gui de Gui e Rafa, un dúo infantil de la TV brasileña.',
   start: 'Empezar',
-  plugIt: 'Arrastra el conector hasta el libro',
+  plugIt: 'Arrastra el conector hasta la entrada',
   startNote: 'Enchufa el cable y desliza la página',
   quick: 'Tengo 30 segundos',
   resume: 'Currículum',
@@ -224,8 +216,8 @@ const es: WordBook = {
   still: 'Cuadro de la fase',
   checkpoint: (n: number, all: number) => `Checkpoint ${n} de ${all}`,
   phases: {
-    titulo: ['Enchufa el cable', 'Un cable suelto y un libro del tamaño de una casa. La historia empieza ahí dentro.'],
-    violao: ['Infancia', 'Nochebuena, 5 años y la primera guitarra.'],
+    titulo: ['Enchufa el cable', 'Una ciudad casi apagada espera un cable. La historia empieza en la ventana del fondo.'],
+    violao: ['Infancia', 'Del cuarto al jardín, y de ahí a la primera guitarra.'],
     noar: ['Carrera Artística', 'El dúo Gui e Rafa en los escenarios y en la TV.'],
     conversor: ['De Música a Tecnología', 'Dentro del cable, el sonido se vuelve dato.'],
     cidade: ['Carrera Profesional', 'Itaú Unibanco, un banco brasileño, de mar/2021 a sep/2025.'],
@@ -239,7 +231,7 @@ const es: WordBook = {
   groups: { linguagens: 'Lenguajes', frameworks: 'Frameworks', aws: 'AWS', outras: 'Otras tecnologías', observabilidade: 'Observabilidad', ia: 'Inteligencia artificial' },
   families: { mensageria: 'Mensajería', bancos: 'Bases de datos', containers: 'Contenedores', infra: 'Infra como código' },
   skills: { level: 'Nivel', used: 'Dónde lo usé', levels: ['Principiante', 'Intermedio', 'Avanzado', 'Especialista'], certificate: 'Certificación AWS', itau: 'Certificaciones Itaú', services: 'Servicios' },
-  crates: { search: 'Buscar en los discos', all: 'Todos los lenguajes', none: 'Ningún disco con eso. Prueba otra palabra.', found: (n) => (n === 1 ? '1 disco' : `${n} discos`), highlight: 'Empieza por este' },
+  crates: { search: 'Buscar en los proyectos', all: 'Todos los lenguajes', none: 'Ningún proyecto con eso. Prueba otra palabra.', found: (n) => (n === 1 ? '1 proyecto' : `${n} proyectos`), highlight: 'Empieza por este' },
   incident: {
     note: 'Simulación con servicios ficticios, inspirada en un flujo real que acierta cerca del 93% de las veces en producción.',
     alarm: 'El Pix se rompió justo al completar el pago. ¿Por dónde empiezan los agentes de IA?',
@@ -261,10 +253,6 @@ const es: WordBook = {
     opened: 'Tu correo se abrió con el mensaje listo: solo confirma el envío. Si no se abrió nada, usa Gmail o escribe a', note: 'El mensaje sale de tu propio correo, hacia',
   },
   picks: { notes: ["No se descargó ningún modelo 3D: muñecos, instrumentos y ciudad son fórmulas esculpidas con código.", "La luz del escenario se calcula antes, rayo por rayo, y se guarda en los puntos de la malla. Solo los muñecos se iluminan en vivo.", "Los muñecos cambian de pose doce veces por vuelta, como en stop motion. La cámara corre suave.", "La misma posición muestra siempre la misma escena. Por eso puedes volver, recargar o compartir el enlace de cualquier punto.", "La música es una sola, con siete capas. Guitarras y bajo son cuerdas simuladas, y cada paso cae en una nota del acorde.", "Sin servidor, sin cookies y sin rastreadores. El sitio cuesta cero al mes."], found: (n) => `Púa ${n} de 12`, count: 'Púas', backstage: 'Detrás del escenario', opened: 'Encontraste las 12. La puerta de atrás está abierta.' },
-  dog: {
-    call: 'Preguntar a Cão', title: 'Pregúntale a Cão', hello: 'Hola, soy Cão, la IA de este sitio. Mi nombre quiere decir Perro. Pregúntame algo sobre Guilherme.', privacy: 'Esta IA funciona en tu navegador. Nada de lo que escribes sale de aquí.', ask: 'Preguntar', field: 'Tu pregunta', thinking: 'Olfateando…',
-    unknown: 'Eso no lo sé. Solo respondo con lo que está escrito y revisado en este sitio.', go: 'Llévame hasta ahí', examples: ['¿Dónde trabaja?', '¿Es verdad que salió en la TV?', '¿Qué proyectos usan Java?', '¿Cómo lo contacto?'], failed: 'Cão no logró despertarse. Todo el contenido está en esta página.', free: 'Charla libre', maybe: 'Quizás quieras saber sobre:', grade: (right: number, total: number) => `De ${total} preguntas que nunca había visto, acertó el tema de ${right}.`, freeNote: 'Respuesta escrita por el modelo de tu navegador. Puede equivocarse: revisa las fuentes.',
-  },
   vacancy: {
     title: 'Pega tu vacante', hint: 'Pega la descripción del puesto y mira qué coincide con mi perfil. La cuenta se hace aquí, en tu navegador, y no se envía nada.', field: 'Descripción del puesto', run: 'Comparar', met: 'Cumplido', partial: 'Parcial', missing: 'No lo encontré en mi perfil', empty: 'No reconocí ningún requisito en ese texto. Prueba a pegar la lista de requisitos.', evidence: 'Dónde', none: 'Nada en esta lista.',
   },

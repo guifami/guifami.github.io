@@ -1,7 +1,7 @@
 :host { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.6rem 2.8rem; }
 section { break-inside: avoid; }
 section.away { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-h3 { margin: 0 0 0.55rem; font: 850 1.45rem/1.05 var(--sign); }
+h3 { margin: 0 0 0.55rem; font: 680 1.3rem/1.1 var(--sign); font-stretch: 106%; }
 h4 { margin: 0.9rem 0 0.4rem; font: 750 1rem/1.1 var(--sign); }
 ul { list-style: none; margin: 0; padding: 0; }
 .stack { display: grid; }
@@ -14,7 +14,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .meter { display: flex; gap: 0.18rem; }
 .meter i { width: 0.8rem; height: 0.5rem; border-radius: 0.14rem; background: color-mix(in srgb, currentColor 22%, transparent); }
 .meter .on { background: #d9480f; }
-.lit b { text-decoration: underline 0.16em #ff5a1f; text-underline-offset: 0.22em; }
+.lit b { text-decoration: underline 0.16em #0f8f86; text-underline-offset: 0.22em; }
 .lit .icon { transform: scale(1.18); }
 .used { margin: 0.7rem 0 0; padding-top: 0.7rem; border-top: 2px solid color-mix(in srgb, currentColor 13%, transparent); font-size: 0.98rem; line-height: 1.35; }
 .used a { color: inherit; font-weight: 650; text-underline-offset: 0.18em; }
@@ -58,7 +58,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 :host(.live) .stack li:not(.lit) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 :host(.live) .stack .lit { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.95rem; row-gap: 0.1rem; border: 0; padding: 0; min-height: 0; }
 :host(.live) .lit .icon { width: 3.6rem; height: 3.6rem; grid-row: 1 / span 2; transform: none; }
-:host(.live) .lit b { font: 850 1.75rem/1 var(--sign); text-decoration: none; align-self: end; }
+:host(.live) .lit b { font: 680 1.55rem/1.05 var(--sign); text-decoration: none; align-self: end; }
 :host(.live) .lit b:last-child { grid-row: 1 / span 2; align-self: center; }
 :host(.live) .lit .more { grid-area: 2 / 2; font-size: 1.05rem; font-weight: 600; }
 :host(.live) .lit .meter { grid-area: 2 / 2; justify-self: end; align-self: center; }

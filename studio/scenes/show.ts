@@ -16,7 +16,8 @@ import { strat, whiteStrat } from '../cast/strat.ts';
 import { GREEN, GUI } from '../cast/wardrobe.ts';
 import { Q, cable, cableOn, curtain, floor, lamp, metal, partition, truss, word } from '../kit.ts';
 import { microphone, peg } from '../props.ts';
-import { NAME_BOX, nameShapes } from '../lettering.ts';
+import { NAME } from '../lettering.ts';
+import { sign } from './titulo.ts';
 import type { P3 } from '../sculpt/sdf.ts';
 import { ball, block, fine, group, piece, pill, rod, slab } from '../sculpt/shapes.ts';
 
@@ -150,14 +151,10 @@ export default (): Set3D => {
   screen(wall.x, wall.y, wall.z, wall.w, wall.h, lamp('#FF9A4A', 0.32));
   screen(C - wing.x, wing.y, wing.z, wing.w, wing.h, lamp('#3FB866', 0.24)); screen(C + wing.x, wing.y, wing.z, wing.w, wing.h, lamp('#FF6A2A', 0.24));
   // The letters of the first page, now with every light on.
-  const [left, bottom, right, top] = NAME_BOX;
-  const k = 9.6 / (right - left);
-  for (const [out, depth, z, look] of [[0.07, 0.34, -7.74, plain('#8E1024', 0.4, { coat: 0.4 })], [0, 0.06, -7.52, lamp('#FFD68A', 1.25)]] as const) for (const letter of nameShapes(out, 0.004)) {
-    const it = slab(letter, depth / k, 0.012, 1, 1);
-    it.translate(-(left + right) / 2, -(bottom + top) / 2, 0);
-    it.scale(k, k, k);
-    world.add(piece(it, look, [C, 6.35, z]));
-  }
+  const k = 10.4 / NAME.width;
+  const name = sign(k, { depth: 0.12 });
+  const title = group([C - 5.2, 6.35 - (NAME.height * k) / 2, -7.7], name.body, ...name.lights.letters, name.lights.beam);
+  world.add(title);
   // Small lights that run under them.
   for (let i = 0; i <= 34; i++) { const t = (i / 34) * 2 - 1; world.add(piece(pill(0.045, 0.05, 0.8, 8), lamp('#FFF1C4', 4.5, { react: 'chase', phase: (i * 0.34) % 1 }), [C + t * 4.9, 4.02 + t * t * 0.34, -7.5], [Q, 0, 0])); }
 

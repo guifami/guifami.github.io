@@ -1,6 +1,6 @@
 import type { Group } from 'three';
 import type { Look } from '../../src/world/look.ts';
-import { Q, lamp, metal } from '../kit.ts';
+import { Q } from '../kit.ts';
 import { type P3, type Sdf, common, dented, inflate, mesh } from '../sculpt/sdf.ts';
 import { ball, block, fine, group, hoop, piece, pill, rod } from '../sculpt/shapes.ts';
 import { type Figure, makePerson, plain } from './people.ts';
@@ -66,27 +66,4 @@ export function graduate(name: string): Figure {
   roll.add(piece(rod(0.039, 0.03, 22), plain('#D3122A', 0.4), [0.12, 0, 0], [0, 0, Q]), ...[-1, 1].map((s) => piece(block(0.016, 0.07, 0.006, 0.002, 1), plain('#D3122A', 0.4), [0.12 + s * 0.013, -0.056, 0.026], [0, 0, s * 0.35])));
   arms[0].end.add(roll);
   return it;
-}
-
-/** A camera on its tripod, and the flash beside it. It looks to +Z. `glow` is the light of the click, a figure of its own. */
-export function photographer(): { set: Group; glow: Group } {
-  const set = group();
-  const dark = plain('#1C1F26', 0.4);
-  const steel = metal('#8D949F', 0.35);
-  for (const a of [0, 2.1, 4.2]) { const leg = group([0, 1.12, 0]); leg.rotation.y = a; leg.add(piece(rod(0.02, 1.2, 10), dark, [0, -0.56, 0.23], [-0.4, 0, 0]), piece(ball(0.032, 10), dark, [0, -1.1, 0.46])); set.add(leg); }
-  set.add(piece(rod(0.03, 0.3, 12), steel, [0, 1.2, 0]), piece(fine(block(0.4, 0.28, 0.17, 0.045, 4), 0.3), dark, [0, 1.48, 0]), piece(block(0.17, 0.09, 0.14, 0.03, 3), dark, [0, 1.645, 0]));
-  set.add(piece(rod(0.105, 0.2, 28, 0.115), dark, [0, 1.475, 0.17], [Q, 0, 0]), piece(hoop(0.105, 0.014, 32), steel, [0, 1.475, 0.27]), piece(rod(0.09, 0.012, 26), plain('#2A3F66', 0.08, { coat: 1 }), [0, 1.475, 0.27], [Q, 0, 0]));
-  set.add(piece(fine(block(0.26, 0.17, 0.01, 0.006, 1), 0.4), lamp('#9FC8FF', 1.0), [0, 1.48, -0.09]), piece(ball(0.02, 10), lamp('#FF3B30', 3, { react: 'led' }), [0.15, 1.6, -0.08]));
-  // The flash: a big white umbrella on a stand.
-  const soft = group([-1.05, 0, -0.1]);
-  for (const a of [0.5, 2.6, 4.7]) { const leg = group([0, 0.42, 0]); leg.rotation.y = a; leg.add(piece(rod(0.015, 0.5, 8), dark, [0, -0.2, 0.15], [-0.64, 0, 0])); soft.add(leg); }
-  soft.add(piece(rod(0.02, 1.8, 10), dark, [0, 1.12, 0]));
-  const dish = group([0, 2.1, 0]); dish.rotation.x = 0.22;
-  dish.add(piece(rod(0.12, 0.34, 28, 0.44), dark, [0, 0, 0.0], [-Q, 0, 0]), piece(rod(0.43, 0.02, 40), lamp('#FFF6E4', 0.9), [0, 0, 0.18], [Q, 0, 0]));
-  soft.add(dish); set.add(soft);
-  const glow = group();
-  const shine = group([-1.05, 2.1, -0.1]); shine.rotation.x = 0.22;
-  shine.add(piece(rod(0.44, 0.03, 40), lamp('#FFFFFF', 9), [0, 0, 0.2], [Q, 0, 0]));
-  glow.add(shine, piece(block(0.15, 0.06, 0.02, 0.01, 1), lamp('#FFFFFF', 9), [0, 1.65, 0.08]));
-  return { set, glow };
 }

@@ -1,0 +1,21 @@
+{
+  "id": "gemeo",
+  "kind": "music",
+  "place": {
+    "set": "infancia",
+    "x": 32.4
+  },
+  "title": {
+    "pt": "Rafael, meu irmão gêmeo",
+    "en": "Rafael, my twin brother",
+    "es": "Rafael, mi hermano gemelo"
+  },
+  "short": {
+    "pt": "Eu tenho um irmão gêmeo, o Rafael: o Rafa da dupla Gui e Rafa. A primeira parte desta história é de nós dois.",
+    "en": "I have a twin brother, Rafael: the Rafa in the duo Gui e Rafa. The first part of this story belongs to both of us.",
+    "es": "Tengo un hermano gemelo, Rafael: el Rafa del dúo Gui e Rafa. La primera parte de esta historia es de los dos."
+  },
+  "sources": [
+    "relato"
+  ]
+}

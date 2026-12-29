@@ -7,6 +7,7 @@ import { piano } from './acts/piano.ts';
 import { show } from './acts/show.ts';
 import { pix } from './acts/pix.ts';
 import { paineis } from './acts/paineis.ts';
+import { infancia } from './acts/infancia.ts';
 import { natal } from './acts/natal.ts';
 import { teatro } from './acts/teatro.ts';
 import { troca } from './acts/troca.ts';
@@ -14,7 +15,7 @@ import { titulo } from './acts/titulo.ts';
 import { programas, telas, tv } from './acts/tv.ts';
 import type { Act, Place } from './world.ts';
 
-const ACTS: Record<SetId, Act> = { titulo, natal, troca, teatro, tv, programas, telas, conversor, cidade, paineis, pix, formacao, loja, piano, show };
+const ACTS: Record<SetId, Act> = { titulo, infancia, natal, troca, teatro, tv, programas, telas, conversor, cidade, paineis, pix, formacao, loja, piano, show };
 
 let from = 0;
 let [x, y] = [0, 0];

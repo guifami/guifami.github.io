@@ -33,12 +33,12 @@ import { Book } from '../../state/book';
     </section>
   `,
   styles: `
-    h2 { margin: 0 0 0.4rem; font: 850 1.75rem/1 var(--sign); font-stretch: 88%; }
+    h2 { margin: 0 0 0.4rem; font: 660 1.4rem/1.1 var(--sign); font-stretch: 110%; }
     p { margin: 0 0 0.8rem; max-width: 60ch; }
     form { display: grid; gap: 0.5rem; justify-items: start; }
     label { font-weight: 650; }
-    textarea { width: 100%; padding: 0.7rem 0.8rem; border: 2px solid #57606c; border-radius: 0.55rem; background: #fff; color: #20242b; resize: vertical; }
-    button { min-height: 2.75rem; padding: 0 1.3rem; border: 0; border-radius: 0.55rem; background: #20242b; color: #f3f5f2; font-weight: 700; cursor: pointer; }
+    textarea { width: 100%; padding: 0.7rem 0.8rem; border: 2px solid #57606c; border-radius: 0.55rem; background: #fff; color: #10293a; resize: vertical; }
+    button { min-height: 2.75rem; padding: 0 1.3rem; border: 0; border-radius: 0.55rem; background: #10293a; color: #f4f8f9; font-weight: 700; cursor: pointer; }
     h3 { margin: 1.3rem 0 0.3rem; font: 800 1.2rem/1.1 var(--sign); } .met { color: #1d6b34; } .partial { color: #8a4b00; } .missing { color: #b3170c; }
     ul { margin: 0; padding-left: 1.1rem; } li + li { margin-top: 0.2rem; } .none { list-style: none; margin-left: -1.1rem; color: #4d5560; }
   `,

@@ -4,19 +4,11 @@
 
 @if (game.playing()) {<app-marks [started]="started()" (plugged)="start()" />}
 
-<button type="button" class="call" [hidden]="calling()" (click)="calling.set(true)">
-  <svg viewBox="0 0 48 34" aria-hidden="true"><ellipse cx="24" cy="23" rx="10" ry="8" /><ellipse cx="8" cy="15" rx="4.500" ry="5" /><ellipse cx="18" cy="7" rx="4.500" ry="5.500" /><ellipse cx="30" cy="7" rx="4.500" ry="5.500" /><ellipse cx="40" cy="15" rx="4.500" ry="5" /></svg>
-  <span>{{ book.words().dog.call }}</span>
-</button>
-@if (calling()) {
-  @defer (on immediate) {<app-dog (shut)="hush()" (run)="find($event)" />} @error {<p class="call" role="alert">{{ book.words().dog.failed }}</p>}
-}
-
 <p class="notice" role="status">{{ note() }}</p>
 
 <main id="conteudo" tabindex="-1">
   <section class="hero" id="titulo">
-    <h1><svg [attr.viewBox]="name.box" aria-hidden="true"><path [attr.d]="name.line" /></svg><span class="sr">{{ w.name }}</span></h1>
+    <h1><svg [attr.viewBox]="name.box" aria-hidden="true"><path [attr.d]="name.line" /><path class="beam" [attr.d]="name.beam" /></svg><span class="sr">{{ w.name }}</span></h1>
     <p class="role">{{ w.role }}</p>
     <p class="pitch">{{ w.pitch }}</p>
     <p class="ways">

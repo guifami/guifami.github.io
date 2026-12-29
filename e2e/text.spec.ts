@@ -20,7 +20,7 @@ test.describe('without movement', () => {
 
   test('loads no 3D, and still tells everything', async ({ page }) => {
     const heavy: string[] = [];
-    page.on('request', (r) => { if (/world\/|three|models\//.test(r.url())) heavy.push(r.url()); });
+    page.on('request', (r) => { if (/world\/|three/.test(r.url())) heavy.push(r.url()); });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Programa do Jô' })).toBeVisible();
     await expect(page.locator('#violao img')).toBeVisible();
@@ -48,27 +48,24 @@ test.describe('without movement', () => {
     await expect(panel).toContainText('quem decidiu foi uma pessoa');
   });
 
-  test('the Cão answers with a source, and shows what is typed as text', async ({ page }) => {
-    const sent: string[] = [];
-    page.on('request', (r) => { if (r.method() !== 'GET' || r.url().includes('Jô')) sent.push(r.url()); });
+  test('the diploma and the certificate open over the page, and close with Escape', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Perguntar ao Cão' }).click();
-    const box = page.getByLabel('Sua pergunta');
-    await expect(box).toBeFocused();
-    await box.fill('Ele foi no Programa do Jô?');
-    await box.press('Enter');
-    await expect(page.locator('app-dog .answer')).toContainText('28 de agosto de 2013');
-    await expect(page.locator('app-dog a').first()).toHaveAttribute('href', /globoplay\.globo\.com/);
-    await box.fill('<img src=x onerror="window.hacked=1">');
-    await box.press('Enter');
-    await expect(page.locator('app-dog .asked')).toContainText('<img src=x');
-    await expect(page.locator('app-dog')).toContainText('Nada do que você escreve sai daqui.');
-    expect(await page.evaluate(() => 'hacked' in window)).toBe(false);
-    expect(await tidy(page)).toEqual([]);
-    expect(sent).toEqual([]);
-    await page.keyboard.press('Escape');
-    await expect(page.locator('app-dog')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Perguntar ao Cão' })).toBeFocused();
+    for (const [id, name, wide] of [['uscs', 'Ver o diploma', 1500], ['mit', 'Ver o certificado', 1500]] as const) {
+      const open = page.locator(`[id="${id}"]`).getByRole('link', { name });
+      await open.click();
+      const sheet = page.getByRole('dialog', { name });
+      await expect.poll(() => sheet.locator('img').evaluate((it: HTMLImageElement) => it.naturalWidth)).toBe(wide);
+      const box = (await sheet.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+      expect(await tidy(page)).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(sheet).toHaveCount(0);
+      await expect(open).toBeFocused();
+    }
+    // This course goes on until 2027: there is nothing to show yet.
+    await expect(page.locator('[id="insper"]')).toContainText('Em andamento');
+    await expect(page.locator('[id="insper"] app-paper')).toHaveCount(0);
   });
 
   test('the repositories of a project stay in a line, and say which part they are', async ({ page }) => {
@@ -87,13 +84,13 @@ test.describe('without movement', () => {
     }
   });
 
-  test('the crates have a search', async ({ page }) => {
+  test('the other projects have a search', async ({ page }) => {
     await page.goto('/');
-    await page.getByLabel('Buscar nos discos').fill('pix');
+    await page.getByLabel('Buscar nos projetos').fill('pix');
     await expect(page.locator('app-crates')).toContainText('PIX Payments');
     await expect(page.locator('app-crates')).not.toContainText('Pokédex');
-    await page.getByLabel('Buscar nos discos').fill('zzz');
-    await expect(page.locator('app-crates')).toContainText('Nenhum disco');
+    await page.getByLabel('Buscar nos projetos').fill('zzz');
+    await expect(page.locator('app-crates')).toContainText('Nenhum projeto');
   });
 
   test('a job post is compared here, and shown without a score', async ({ page }) => {

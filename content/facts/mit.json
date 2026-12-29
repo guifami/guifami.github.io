@@ -1,7 +1,7 @@
 {
   "id": "mit",
   "kind": "education",
-  "date": "2026",
+  "date": "2026-03/2026-05",
   "place": {
     "set": "formacao",
     "x": 19.6
@@ -12,11 +12,27 @@
     "es": "MIT Professional Education"
   },
   "short": {
-    "pt": "Leadership & Innovation, em 2026.",
-    "en": "Leadership & Innovation, in 2026.",
-    "es": "Leadership & Innovation, en 2026."
+    "pt": "Liderança e Inovação: Cultivando uma Cultura de Impacto. Programa on-line de 68 horas.",
+    "en": "Leadership and Innovation, on building a culture of impact. A 68-hour online program.",
+    "es": "Liderazgo e Innovación, sobre cómo cultivar una cultura de impacto. Programa en línea de 68 horas."
   },
   "sources": [
+    "certificado-mit",
     "linkedin"
-  ]
+  ],
+  "certificate": {
+    "image": "images/certificado-mit.webp",
+    "width": 1500,
+    "height": 1060,
+    "label": {
+      "pt": "Ver o certificado",
+      "en": "See the certificate",
+      "es": "Ver el certificado"
+    },
+    "alt": {
+      "pt": "Certificado do MIT Professional Education para Guilherme Da Silva: programa on-line Liderança e Inovação: Cultivando uma Cultura de Impacto, 68 horas, de 24 de março a 19 de maio de 2026.",
+      "en": "MIT Professional Education certificate for Guilherme Da Silva: online program Liderança e Inovação: Cultivando uma Cultura de Impacto, 68 hours of effort, March 24 to May 19, 2026.",
+      "es": "Certificado de MIT Professional Education para Guilherme Da Silva: programa en línea Liderança e Inovação: Cultivando uma Cultura de Impacto, 68 horas, del 24 de marzo al 19 de mayo de 2026."
+    }
+  }
 }

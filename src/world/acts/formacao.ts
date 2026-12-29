@@ -4,7 +4,22 @@ import type { Act } from '../world.ts';
 import { clamp, hide, lerp, mixShots, ramp, side, travel, window } from './common.ts';
 
 const { track } = JOURNEY.find((s) => s.id === 'formacao')!;
-const CAPS = 7;
+export const CAPS = 5;
+/** The front of the stage at USCS: one byte, in tiles that turn. */
+export const BYTE = { wide: 4.9, step: 0.98, tile: 0.43 } as const;
+/** From the middle of the stage to the middle of each bit, the biggest one first. */
+export const bitAt = (i: number): number => (i < 4 ? -1 : 1) * (BYTE.step / 2 + 0.055 + (BYTE.wide - BYTE.step) / 8 * ((i < 4 ? 3 - i : i - 4) + 0.45));
+/** What the byte says at the end: the letter G. */
+const NAME = 'G'.charCodeAt(0);
+/** The five balls of MIT, from the middle of its gate. */
+export const CRADLE = { x: -0.95, z: -1.35, high: 1.78, wide: 2.5, deep: 0.8, long: 1.16 } as const;
+/** The sheets of Insper, and how high the chart goes in each column. */
+export const SHEETS = { cols: 7, rows: 5, cell: 0.29, x: -0.95, y: 1.13, z: -1.6, chart: [1, 2, 2, 3, 3, 4, 5] } as const;
+/** What came out of each gate, on its right. */
+export const FRAME = { x: 2.06, y: 1.5, z: -2.2, w: 2.5 } as const;
+/** From June 2026 to December 2027, in months, and how many of them have already started for who visits today. */
+export const COURSE = 19;
+const started = (now = new Date()): number => clamp((now.getFullYear() - 2026) * 12 + now.getMonth() - 5 + 1, 0, COURSE);
 
 /** Where he is on the way: he waits at the stage while the visitor sees the picture being taken, and then catches up. */
 export function place(x: number): number {
@@ -22,8 +37,8 @@ export const formacao: Act = {
     const walk = side(gx, 0, tall, { wide: 10.4, fov: 32, height: 1.85 });
     // In front of a gate the camera waits for the eyes to read the name.
     const gate = mixShots(walk, side(lerp(gx, at - 1.4, 0.55), 0, tall, { wide: 10.4, fov: 32, height: 1.9 }), window(gx, at - 3, at - 0.4, 1) * (1 - tall));
-    // For the picture it comes near, a little below his eyes.
-    const c = GRAD.x + lerp(-1.05, 0.22, tall);
+    // On the stage it comes near, a little below his eyes.
+    const c = GRAD.x + lerp(-0.25, 1.4, tall);
     const near = { at: [c, lerp(1.55, 2.55, tall), lerp(6.5, 8.6, tall)], look: [c, lerp(1.72, 2.75, tall), GRAD.z], fov: lerp(31, 36, tall), focus: [lerp(7.8, 9.9, tall), 4.2, 0.8] } as ReturnType<typeof side>;
     return mixShots(gate, near, window(x, GRAD.up + 0.2, GRAD.down + 0.7, 1.3));
   },
@@ -54,15 +69,11 @@ export const formacao: Act = {
         return mixRows(r, s, poses);
       } : undefined,
     });
-    // He turns around once, and comes back dressed for the day. After the picture he does it again.
+    // He turns around once, and comes back dressed for the day. After the caps he does it again.
     const spin = ramp(x, robe - 0.5, robe + 0.5) + ramp(x, plain - 0.5, plain + 0.5);
     const { rotation } = gui.root;
     rotation.y = lerp(rotation.y, 0.16, on) + spin * Math.PI * 2;
-    // The light of the click is seen on the umbrella and then on the whole picture, once.
-    const since = x - click;
-    set.rig('clarao').visible = since > -0.2 && since < 0.7;
-
-    // The degree is done: after the picture the caps go up, and stay in the air.
+    // The degree is done: the caps go up, and stay in the air.
     const air = ramp(x, click + 0.25, click + 1.5);
     for (let i = 0; i < CAPS; i++) {
       const it = set.rig(`capelo${i}`).root;
@@ -73,16 +84,31 @@ export const formacao: Act = {
       it.rotation.set(0.35 * a * air, air * (2 + i) + pulse.time * 0.12, 0.4 * b * air);
       it.scale.setScalar(Math.max(0.001, ramp(air, 0.02, 0.3)));
     }
-    // Rings that turn one inside the other: nothing here stands still.
-    const turn = x * 0.5 + pulse.time * 0.35;
-    set.rig('anel0').root.rotation.set(turn, 0.4, 0);
-    set.rig('anel1').root.rotation.set(0.5, turn * 1.3, 0.3);
-    set.rig('anel2').root.rotation.set(0.2, 0, -turn * 1.1);
-    // The last course is still going on: its last block is on the way.
-    const last = set.rig('bloco').root;
-    const near = ramp(x, GATES[2] - 4, GATES[2] - 1.2);
-    last.position.set(GATES[2] + 1.02, lerp(4.2, 2.32, near) + Math.sin(pulse.time * 1.3) * 0.07, -1.5);
-    last.rotation.set(0, lerp(1.4, 0.15, near), lerp(0.5, 0.08, near));
-    return { flash: since > -0.12 && since < 0.8 ? (since < 0 ? 1 + since / 0.12 : clamp(1 - since / 0.8) ** 2) * 0.6 : 0 };
+    // The byte counts with his steps. It stops at the first letter of his name.
+    const count = NAME * clamp((x - 4.6) / (click - 4.6));
+    const byte = set.rig('byte');
+    for (let i = 0; i < 8; i++) {
+      const bit = (n: number) => (Math.min(NAME, n) >> (7 - i)) & 1;
+      byte.get(`bit${i}`).rotation.x = Math.PI * lerp(bit(Math.floor(count)), bit(Math.floor(count) + 1), ramp(count % 1, 0.62, 1));
+    }
+
+    // He passes, and the first ball falls. What it does arrives at the last one.
+    const swing = Math.sin(pulse.time * 2.7) * 0.72 * ramp(gx, GATES[1] - 4.2, GATES[1] - 2.8);
+    const balls = set.rig('pendulo');
+    balls.get('bola0').rotation.z = -Math.max(0, swing);
+    balls.get('bola4').rotation.z = Math.max(0, -swing);
+
+    // One column after the other, the paper turns into the screen.
+    const sheets = set.rig('folhas');
+    const turned = clamp((gx - GATES[2] + 4.4) / 3.6) * (SHEETS.cols + 2.4);
+    for (let c = 0; c < SHEETS.cols; c++) for (let r = 0; r < SHEETS.rows; r++) sheets.get(`folha${c}-${r}`).rotation.y = Math.PI * ramp(turned, c + r * 0.22, c + r * 0.22 + 1.3);
+    // The months of the course that is still going on. The last one is the one of today.
+    const months = set.rig('meses');
+    const done = started();
+    for (let i = 0; i < COURSE; i++) {
+      const on = i < done ? ramp(gx, GATES[2] - 3.6 + i * 0.13, GATES[2] - 3.2 + i * 0.13) : 0;
+      months.get(`mes${i}`).scale.set(1, 1, Math.max(0.0001, on * (i === done - 1 && done < COURSE ? 1.5 + Math.sin(pulse.time * 3) : 1)));
+      months.get(`mes${i}`).position.z = on > 0 ? 0 : -0.06;
+    }
   },
 };

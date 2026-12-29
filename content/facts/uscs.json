@@ -4,7 +4,7 @@
   "date": "2023/2026-06",
   "place": {
     "set": "formacao",
-    "x": 9.5
+    "x": 12.2
   },
   "title": {
     "pt": "Ciência da Computação na USCS",
@@ -12,11 +12,32 @@
     "es": "Ciencias de la Computación en USCS"
   },
   "short": {
-    "pt": "Universidade Municipal de São Caetano do Sul, de 2023 a jun/2026.",
-    "en": "Municipal University of São Caetano do Sul, Brazil, 2023 to Jun 2026.",
-    "es": "Universidad Municipal de São Caetano do Sul, Brasil, de 2023 a jun/2026."
+    "pt": "Bacharelado na Universidade Municipal de São Caetano do Sul. Colação de grau em 23 de julho de 2026.",
+    "en": "Bachelor’s degree from the Municipal University of São Caetano do Sul, Brazil. Graduated on July 23, 2026.",
+    "es": "Grado en la Universidad Municipal de São Caetano do Sul, Brasil. Graduación el 23 de julio de 2026."
   },
   "sources": [
+    "diploma",
     "linkedin"
-  ]
+  ],
+  "certificate": {
+    "image": "images/diploma-uscs.webp",
+    "width": 1500,
+    "height": 1159,
+    "label": {
+      "pt": "Ver o diploma",
+      "en": "See the diploma",
+      "es": "Ver el diploma"
+    },
+    "alt": {
+      "pt": "Diploma da Universidade Municipal de São Caetano do Sul: conclusão do curso de Ciência da Computação e colação de grau em 23 de julho de 2026, com o título de Bacharel para Guilherme Ruiz da Silva.",
+      "en": "Diploma from the Municipal University of São Caetano do Sul, in Portuguese: Computer Science completed, degree conferred on July 23, 2026, with the title of Bachelor to Guilherme Ruiz da Silva.",
+      "es": "Diploma de la Universidad Municipal de São Caetano do Sul, en portugués: carrera de Ciencias de la Computación concluida y grado conferido el 23 de julio de 2026, con el título de Bacharel a Guilherme Ruiz da Silva."
+    },
+    "note": {
+      "pt": "Os dados pessoais e o código de verificação estão cobertos.",
+      "en": "Personal data and the verification code are covered.",
+      "es": "Los datos personales y el código de verificación están cubiertos."
+    }
+  }
 }

@@ -14,6 +14,7 @@
 @if (it.cover) {
   <img ngSrc="images/capa-rock-touche.png" width="236" height="213" [alt]="title()" class="cover" />
 }
+@if (paper(); as doc) {<app-paper [image]="doc.image" [width]="doc.width" [height]="doc.height" [label]="doc.label" [alt]="doc.alt" [note]="doc.note" />}
 @if (it.site) {
   <p class="doors">
     <a class="door" [href]="it.site" target="_blank" rel="noopener">{{ w.open }}<span class="sr"> {{ title() }}, {{ w.newTab }}</span></a>

@@ -1,6 +1,6 @@
 import { type Leg, type Track, makeTrack, slice } from './track.ts';
 
-export type SetId = 'titulo' | 'natal' | 'troca' | 'teatro' | 'tv' | 'programas' | 'telas' | 'conversor' | 'cidade' | 'paineis' | 'pix' | 'formacao' | 'loja' | 'piano' | 'show';
+export type SetId = 'titulo' | 'infancia' | 'natal' | 'troca' | 'teatro' | 'tv' | 'programas' | 'telas' | 'conversor' | 'cidade' | 'paineis' | 'pix' | 'formacao' | 'loja' | 'piano' | 'show';
 export type PhaseId = 'titulo' | 'violao' | 'noar' | 'conversor' | 'cidade' | 'habilidades' | 'pix' | 'formacao' | 'loja' | 'piano' | 'show';
 
 /** The landscape of sound inside the cable: waves, then steps, then blocks. */
@@ -85,19 +85,29 @@ export function pluggedIn({ at, size: [w, h, d], turn, socket = SOCKET }: Amp, k
   };
   return { at: spot(0.35 * k), turn: Math.PI / 2 + turn, tail: spot(1.08 * k) };
 }
-/** The giant open book through which one walks into the story: where its gutter stands, and the middle of its opening. */
-export const PORTAL = { x: 4.9, z: -1.62 } as const;
-/** The way in, cut through the pages: half of its width, where its arch starts, and how much higher that goes. */
-export const ARCH = { half: 2.12, spring: 1.75, rise: 2.05 } as const;
-/** Each half of the book, and the lock with a socket on the page on the left, seen from the front of the book. */
-export const BOOK = { w: 3.95, h: 5.6, lock: { x: -2.72, y: 0.66 } } as const;
-/** How far a point of the page comes out, `u` metres away from the gutter. Paper bends there. */
-export const sink = (u: number, k = 1): number => k * (0.26 * u + 0.5 * (1 - Math.exp(-2.4 * u)));
-/** The plug of the title, on the floor and in the lock. */
-const LOCK = { out: [PORTAL.x - sink(-BOOK.lock.x), BOOK.lock.y, PORTAL.z + BOOK.lock.x] as Point, turn: Math.atan(0.26) } as const;
-const lockAt = (away: number): Point => [LOCK.out[0] - Math.cos(LOCK.turn) * away, LOCK.out[1], LOCK.out[2] + Math.sin(LOCK.turn) * away];
-export const PLUG = { k: 0.42, loose: [-0.3, 0.09, -0.3], turn: 1.13, links: 44, in: { at: lockAt(0.1 + 0.35 * 0.42), turn: LOCK.turn, tail: lockAt(0.1 + 1.08 * 0.42) } } as const;
-const titulo = makeTrack(0, [{ to: 18, move: 'walk' }]);
+/**
+ * The plug of the title, on the ground and in its socket at the foot of the sign. A phone sees the square from further away,
+ * so there the plug waits in another place.
+ */
+export const PLUG = {
+  k: 0.8, turn: 0.42, links: 44, loose: [-6.3, 0.17, 1.55] as Point, looseTall: [-11.6, 0.17, 0.35] as Point,
+  socket: [-0.36, 0.86, 3.12] as Point, in: { at: [-0.62, 0.86, 3.12] as Point, turn: 0 },
+} as const;
+/** From 0 on a wide screen to 1 on a phone. */
+export const tallOf = (w: number, h: number): number => Math.max(0, Math.min(1, (1.25 - w / h) / 0.6));
+export const looseAt = (tall: number): Point => PLUG.loose.map((v, i) => v + (PLUG.looseTall[i] - v) * tall) as unknown as Point;
+/** The page only needs these metres to go along the whole avenue, that is longer. */
+const titulo = makeTrack(0, [{ to: 20, move: 'walk' }]);
+
+/**
+ * Before the music there is only Gui, on the mat of his room: he stays at `seat` until the camera is in, and then he goes out to the
+ * garden. At `x` he sits on one end of the seesaw, that needs two. The page goes on for `long` metres while his brother comes.
+ */
+export const HOME = { seat: 5, wall: 12.6, end: 31.5 } as const;
+export const TWIN = { x: 25.7, long: 9.5, z: -0.8, middle: 24, half: 1.7 } as const;
+/** From the metres of the page to the ones of the garden. */
+export const inYard = (x: number): number => (x <= TWIN.x ? x : Math.max(TWIN.x, x - TWIN.long));
+const infancia = makeTrack(0, [{ to: HOME.seat, move: 'play' }, { to: TWIN.x, move: 'walk' }, { to: TWIN.x + TWIN.long, move: 'play' }, { to: HOME.end + TWIN.long, move: 'walk' }]);
 
 /**
  * Santa Claus, on his throne: the two of them stop at `stop`, and while the path goes on until `to` they ask for their
@@ -122,7 +132,7 @@ export const SWAP = { picture: 4.0, gui: 9.4, rafa: 7.75, from: 8.6, half: 9.25,
 const troca = makeTrack(0, [{ to: 12.6, move: 'walk' }]);
 /**
  * The lift of the stage. The two of them stop on it at `x`, and while the path goes on from `from` to `to` they go straight up,
- * `high` metres, beside the ruler where a child is measured. The studio of television is built on top of it.
+ * `high` metres. The studio of television is built on top of it.
  */
 export const LIFT = { x: 13.6, from: 13.6, to: 24.6, high: 20 } as const;
 /** Its plate, and the hole that it needs in every floor: from left to right, and from the back to the front. */
@@ -168,7 +178,7 @@ const pix = makeTrack(0, [{ to: 62, move: 'walk' }]);
 /** The three gates of the campus, in the order of the years. */
 export const GATES = [9.7, 21.4, 29.4] as const;
 /**
- * At the first gate there is a small stage. He goes up at `from`, turns around once at `robe` and is in the gown, the picture is taken at `click`,
+ * At the first gate there is a small stage. He goes up at `from`, turns around once at `robe` and is in the gown, the caps go up at `click`,
  * he turns again at `plain`, and from `down` to `back` he catches up with the way.
  */
 export const GRAD = { x: 9.7, z: -1.3, high: 0.36, from: 7.5, up: 9.0, robe: 9.5, click: 11.3, plain: 14.3, down: 14.8, back: 19.6 } as const;
@@ -203,7 +213,8 @@ export interface Stretch {
 }
 
 export const JOURNEY: readonly Stretch[] = [
-  { id: 'titulo', phase: 'titulo', track: titulo, pace: 80 },
+  { id: 'titulo', phase: 'titulo', track: titulo, pace: 80, turn: [16, 0] },
+  { id: 'infancia', phase: 'violao', track: infancia, pace: 88, turn: [-TWIN.long, 0] },
   { id: 'natal', phase: 'violao', track: natal, pace: 95 },
   { id: 'troca', phase: 'violao', track: troca, pace: 115 },
   { id: 'teatro', phase: 'violao', track: teatro, pace: 100, turn: [LIFT.x - LIFT.to, LIFT.high] },

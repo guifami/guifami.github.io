@@ -1,7 +1,6 @@
 // node studio/content.ts: reads every fact, reviews it, and writes what the page imports.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { type Crate, type Fact, type Pick, type Skill, type Source, LANGUAGES, countUses, review } from '../src/app/domain/content.ts';
-import type { Saying } from '../src/app/domain/dog.ts';
+import { type Crate, type Fact, type Pick, type Skill, type Source, countUses, review } from '../src/app/domain/content.ts';
 import { JOURNEY } from '../src/app/domain/journey.ts';
 import { ICONS, sheet } from './icons.ts';
 import { namePath } from './lettering.ts';
@@ -33,15 +32,6 @@ const say = (name: string, type: string, it: unknown) => `export const ${name}: 
 writeFileSync(new URL('../src/app/generated/content.ts', import.meta.url), `// Written by studio/content.ts from content/. Do not edit.
 import type { Crate, Fact, Pick, Skill, Source } from '../domain/content.ts';
 ${say('FACTS', 'readonly Fact[]', facts)}${say('SOURCES', 'Readonly<Record<string, Source>>', sources)}${say('CRATES', 'readonly Crate[]', crates)}${say('SKILLS', 'readonly Skill[]', skills)}${say('PICKS', 'readonly Pick[]', picks)}`);
-const sayings = read<Saying[]>('dog.json');
-for (const it of sayings) {
-  for (const language of LANGUAGES) if (!it.answer[language]?.trim()) wrong.push(`dog ${it.id}: missing in ${language}`);
-  if (it.fact && !facts.some((f) => f.id === it.fact)) wrong.push(`dog ${it.id}: unknown fact ${it.fact}`);
-  for (const source of it.sources) if (!sources[source]) wrong.push(`dog ${it.id}: unknown source ${source}`);
-}
-if (wrong.length) { console.error(wrong.join('\n')); process.exit(1); }
-writeFileSync(new URL('../src/app/generated/dog.ts', import.meta.url), `// Written by studio/content.ts from content/dog.json. Do not edit.\nimport type { Saying } from '../domain/dog.ts';\n${say('SAYINGS', 'readonly Saying[]', sayings)}`);
-console.log(`${facts.length} fatos, ${crates.length} discos e ${skills.length} habilidades revisados`);
-const { box, line } = namePath();
-writeFileSync(new URL('../src/app/generated/name.ts', import.meta.url), `// Written by studio/content.ts from studio/lettering.ts. Do not edit.\n${say('NAME', '{ readonly box: string; readonly line: string }', { box, line })}`);
+console.log(`${facts.length} fatos, ${crates.length} repositórios e ${skills.length} habilidades revisados`);
+writeFileSync(new URL('../src/app/generated/name.ts', import.meta.url), `// Written by studio/content.ts from studio/lettering.ts. Do not edit.\n${say('NAME', '{ readonly box: string; readonly line: string; readonly beam: string }', namePath())}`);
 writeFileSync(new URL('../public/images/tech.svg', import.meta.url), sheet());

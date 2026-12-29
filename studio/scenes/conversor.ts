@@ -1,6 +1,6 @@
 import { Group, Shape, Vector2 } from 'three';
 import { BYE, ROAD } from '../../src/app/domain/journey.ts';
-import { HILL, LETTERS, POST, hills } from '../../src/world/acts/conversor.ts';
+import { HILL, POST, hills } from '../../src/world/acts/conversor.ts';
 import type { Set3D } from '../build.ts';
 import { performer } from '../cast/guests.ts';
 import { plain } from '../cast/people.ts';
@@ -21,7 +21,7 @@ function board(text: string, color: string, way: 1 | -1): Group {
   return it;
 }
 
-/** Inside the cable. The landscape is made on the page, from the wave itself; the cast, the post of the goodbye and his letters are sculpted. */
+/** Inside the cable. The landscape is made on the page, from the wave itself; the cast and the post of the goodbye are sculpted. */
 export default (): Set3D => {
   const world = new Group();
   const L = ROAD.length;
@@ -45,20 +45,6 @@ export default (): Set3D => {
   stage.add(piece(rod(0.62, 0.05, 40), plain('#12361F', 0.3, { coat: 0.8 }), [0, 0.0, 0]), piece(hoop(0.64, 0.028, 48), lamp('#46F07E', 3.2), [0, 0.03, 0], [Q, 0, 0]), piece(hoop(0.86, 0.014, 48), lamp('#46F07E', 1.8), [0, 0.015, 0], [Q, 0, 0]));
   for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; stage.add(piece(rod(0.008, 0.5 + (i % 3) * 0.28, 5), lamp('#46F07E', 1.1), [Math.cos(a) * 0.75, 0.3 + (i % 3) * 0.14, Math.sin(a) * 0.75])); }
   world.add(stage);
-  // G, U, I: as tall as two of him, with an edge of light.
-  for (const { id } of LETTERS) {
-    const it = group();
-    it.name = id;
-    it.userData.live = true;
-    const t = id.at(-1)!.toUpperCase();
-    const face = word(t, 2.15, lamp('#FF5A1F', 0.3, { rough: 0.3, coat: 0.6 }), { wdth: 92, depth: 0.1, gap: 0 });
-    const body = word(t, 2.15, plain('#8E2408', 0.4, { coat: 0.4 }), { wdth: 92, depth: 0.5, gap: 0 });
-    face.position.z = 0.3;
-    // A column of its own, like the ones around it, with a line of the cable at its edge.
-    const w = (face.userData['width'] as number) + 0.16;
-    it.add(body, face, piece(block(w, 4, 0.8, 0.06, 2), plain('#5B2A6E', 0.4), [0, -2.02, 0]), piece(block(w + 0.03, 0.07, 0.83, 0.03, 2), lamp('#FFD21A', 0.9), [0, -0.06, 0]));
-    world.add(it);
-  }
   const y = hills(BYE.x, 0);
   return {
     world, lamps: [{ at: [8, 7, 3], color: '#FF9A4A', power: 8, radius: 1 }, { at: [40, 7, 3], color: '#8FC4FF', power: 8, radius: 1 }, { at: [BYE.x - 1.2, y + 2.6, 2.6], color: '#FFE0B8', power: 3.4, radius: 0.5 }, { at: [HILL.x + 0.3, hills(HILL.x, HILL.z) + 2.4, HILL.z + 1.8], color: '#9CFFB8', power: 2.6, radius: 0.4 }],

@@ -3,17 +3,17 @@
   "kind": "music",
   "place": {
     "set": "loja",
-    "x": 44.7
+    "x": 43.8
   },
   "title": {
-    "pt": "Este disco não é de código",
-    "en": "This record has no code in it",
-    "es": "Este disco no tiene código"
+    "pt": "Este projeto não é de código",
+    "en": "This project has no code in it",
+    "es": "Este proyecto no tiene código"
   },
   "short": {
-    "pt": "Gui e Rafa, Rock Touché, 2013. Estava na mochila desde o flash.",
-    "en": "Gui e Rafa, Rock Touché, 2013. It has been in the backpack since the flash.",
-    "es": "Gui e Rafa, Rock Touché, 2013. Estaba en la mochila desde el flash."
+    "pt": "Gui e Rafa, Rock Touché, 2013. É a única peça desta sala que não está no GitHub.",
+    "en": "Gui e Rafa, Rock Touché, 2013. The only piece in this room that is not on GitHub.",
+    "es": "Gui e Rafa, Rock Touché, 2013. Es la única pieza de esta sala que no está en GitHub."
   },
   "detail": {
     "pt": [

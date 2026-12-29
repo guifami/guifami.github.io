@@ -68,5 +68,15 @@
     "en": "The film’s page on AdoroCinema",
     "es": "Ficha de la película en AdoroCinema",
     "url": "https://www.adorocinema.com/filmes/filme-220557/"
+  },
+  "diploma": {
+    "pt": "Diploma da USCS",
+    "en": "USCS diploma",
+    "es": "Diploma de la USCS"
+  },
+  "certificado-mit": {
+    "pt": "Certificado do MIT Professional Education",
+    "en": "MIT Professional Education certificate",
+    "es": "Certificado de MIT Professional Education"
   }
 }

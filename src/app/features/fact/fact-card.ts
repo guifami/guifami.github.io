@@ -7,13 +7,14 @@ import { FACTS, SOURCES } from '../../generated/content';
 import { Book } from '../../state/book';
 import { Brand } from '../brand/brand';
 import { Repos } from '../repos/repos';
+import { Paper } from './paper';
 import { Video } from './video';
 
 /** One fact, as a tag that hangs in the world. The same HTML is the document that everybody else reads. */
 @Component({
   selector: 'app-fact',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Brand, Video, NgOptimizedImage, RouterLink, Repos],
+  imports: [Brand, Video, NgOptimizedImage, RouterLink, Repos, Paper],
   templateUrl: './fact-card.html',
   styleUrl: './fact-card.css',
   host: { '[class.small]': 'fact().small', '[class.mine]': 'mine()', '[class.deed]': "fact().kind === 'career' || fact().kind === 'education'", '[style.--own]': 'fact().color ?? own()' },
@@ -29,6 +30,7 @@ export class FactCard {
   protected readonly detail = computed(() => { const it = this.fact().detail; return it ? this.book.say(it) : []; });
   /** The repository of this very site: its card is a sign, and the code is the only door. */
   protected readonly mine = computed(() => { const { site, repos } = this.fact(); return site ? null : (repos?.[0].name ?? null); });
+  protected readonly paper = computed(() => { const it = this.fact().certificate; return it ? { ...it, label: this.book.say(it.label), alt: this.book.say(it.alt), note: it.note ? this.book.say(it.note) : '' } : null; });
   protected readonly date = computed(() => { const it = this.fact().date; return it ? writeDate(it, this.book.language()) : ''; });
   protected readonly videos = computed(() => (this.fact().videos ?? []).map((v) => ({ id: v.id, url: v.url, title: this.book.say(v.title) })));
   protected readonly sources = computed(() => this.fact().sources.map((id) => ({ name: this.book.say(SOURCES[id]), url: SOURCES[id].url })));

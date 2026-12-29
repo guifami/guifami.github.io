@@ -37,8 +37,6 @@ export function branch(u: number): { x: number; y: number; z: number } {
 }
 /** The post with the two names. */
 export const POST = { x: 16.25, z: -1.25 } as const;
-/** The three letters of the world that is only his: where each one stands, and when it comes up. */
-export const LETTERS = [{ id: 'letra-g', x: 25.9, y: 1.85, z: -1.95, up: 24 }, { id: 'letra-u', x: 28.0, y: 2.0, z: -1.95, up: 25.4 }, { id: 'letra-i', x: 29.55, y: 2.15, z: -1.95, up: 26.8 }] as const;
 
 const DIGITAL: Partial<SceneInfo> = {
   key: { from: [6, 9, 8], to: [0, 0.5, -1.5], color: '#D8EBFF', power: 1.15, reach: 8.5, soft: 3 },
@@ -86,8 +84,6 @@ export const conversor: Act = {
     const apart: Shot = tall > 0.5
       ? { at: [BYE.x + 0.1, here + 2.5, 11.8], look: [BYE.x - 0.05, here + 2.5, -1.8], fov: 37, focus: [12.6, 7.5, 0.45] }
       : { at: [BYE.x + 0.2, here + 2.2, 8.8], look: [BYE.x - 0.45, here + 1.75, -1.8], fov: 35, focus: [10.6, 7, 0.45] };
-    // On a phone it goes back at the three letters, so that they are read in one piece.
-    if (tall > 0.5) own = mixShots(own, { at: [27.6, 3.1, 14.4], look: [27.6, 3.0, 0], fov: 37, focus: [15, 7, 0.45] }, window(x, 25.4, 30.4, 1.3));
     own = mixShots(own, hug, ramp(s, -0.9, 1.6) * (1 - ramp(s, 4.4, 6.2)));
     return mixShots(own, apart, ramp(s, 4.4, 6.6) * (1 - ramp(s, BYE.long + 0.4, BYE.long + 4.2)));
   },
@@ -105,7 +101,8 @@ export const conversor: Act = {
     const [gui, rafa, teen] = ['gui', 'rafa', 'gui-aprendiz'].map((n) => set.rig(n));
     set.loose['walker'].value = x;
     set.loose['sun'].visible = x < 15.1;
-    hide(gui, rafa, teen);
+    // Seen from the studio of television, through the socket, nobody is in here yet, and nothing of the goodbye is ready.
+    hide(gui, rafa, teen, set.rig('palco-rafa'));
     // He grows in steps, like everything else in here: three measures of the same person.
     const pop = (at: number) => Math.exp(-Math.max(0, x - at) * 5) * (x >= at ? 1 : 0);
     if (page < 0 || page >= length) return {};
@@ -117,18 +114,6 @@ export const conversor: Act = {
       const size = 1.065 + (x >= 27.2 ? 0.065 : 0);
       gui.root.scale.setScalar(size * (1 + 0.07 * (pop(24) + pop(27.2))));
     }
-    // His own world comes up in front of him, one letter after the other.
-    for (const [i, { id, x: at, y: high, z, up }] of LETTERS.entries()) {
-      const it = set.rig(id);
-      const t = clamp((x - up) / 1.5);
-      it.visible = t > 0 && x < 40;
-      if (!it.visible) continue;
-      it.reset();
-      const spring = 1 - Math.exp(-5.2 * t) * Math.cos(t * 9.5);
-      it.root.position.set(at, lerp(-3.6, high, spring) + Math.abs(Math.sin(moment.pulse.tick * Math.PI * 0.25 + i)) * 0.03, z);
-      it.root.rotation.set(0, (1 - spring) * -0.7, Math.sin(moment.pulse.time * 0.9 + i * 1.7) * 0.012);
-    }
-
     const spark = pop(24) + pop(27.2) + pop(31.2);
     return { exposure: 1 + spark * 0.35 + burst(x) * 0.7, contrast: lerp(lerp(1.15, 1.35, ramp(x, 20, 36)), 1, ramp(x, DAY[0], DAY[1])), colour: lerp(1.08, 1, ramp(x, DAY[0], DAY[1])) };
   },

@@ -3,7 +3,7 @@
   "kind": "project",
   "place": {
     "set": "loja",
-    "x": 7.2
+    "x": 5.2
   },
   "title": {
     "pt": "Este portfólio",
@@ -18,15 +18,15 @@
   "detail": {
     "pt": [
       "Angular e Three.js, com WebGPU e volta para WebGL 2. Cada boneco, instrumento e cenário é esculpido por código, e a música é calculada na hora, no seu aparelho.",
-      "O Cão, a IA que responde perguntas aqui, roda inteiro no navegador: ele só escolhe entre respostas já escritas e revisadas."
+      "A capa é uma cidade que acende quando você pluga o cabo. Tudo o que está no jogo também pode ser lido em texto, em três línguas."
     ],
     "en": [
       "Angular and Three.js, with WebGPU and a fallback to WebGL 2. Every character, instrument and set is sculpted in code, and the music is worked out live on your device.",
-      "The Dog, the AI that answers questions here, runs entirely in the browser: it only picks among answers already written and reviewed."
+      "The cover is a city that lights up when you plug in the cable. Everything in the game can also be read as text, in three languages."
     ],
     "es": [
       "Angular y Three.js, con WebGPU y respaldo en WebGL 2. Cada personaje, instrumento y escenario está esculpido con código, y la música se calcula al momento en tu dispositivo.",
-      "El Perro, la IA que responde preguntas aquí, funciona entero en el navegador: solo elige entre respuestas ya escritas y revisadas."
+      "La portada es una ciudad que se enciende cuando enchufas el cable. Todo lo que está en el juego también se puede leer en texto, en tres idiomas."
     ]
   },
   "tech": [
@@ -34,7 +34,6 @@
     "typescript",
     "threejs",
     "webgpu",
-    "ia",
     "acessibilidade"
   ],
   "sources": [
@@ -46,6 +45,6 @@
       "side": "front"
     }
   ],
-  "color": "#F2A81D",
+  "color": "#27A89D",
   "featured": true
 }

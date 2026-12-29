@@ -33,6 +33,8 @@ export interface Fact {
   color?: string;
   featured?: boolean;
   cover?: boolean;
+  /** The paper itself, as a picture that opens over the page. `note` says what is covered in it. */
+  certificate?: { image: string; width: number; height: number; label: Words; alt: Words; note?: Words };
   related?: string;
   action?: 'crates' | 'contact';
 }

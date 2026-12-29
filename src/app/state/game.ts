@@ -8,7 +8,7 @@ import { Keeper } from '../ports/keeper';
 import { Sound, type Voice } from '../ports/sound';
 import type { Frame } from '../ports/theater';
 
-const VOICES: Record<SetId, Voice> = { titulo: 'nylon', natal: 'nylon', troca: 'nylon', teatro: 'nylon', tv: 'lead', programas: 'lead', telas: 'lead', conversor: 'chip', cidade: 'synth', paineis: 'chip', pix: 'synth', formacao: 'piano', loja: 'nylon', piano: 'piano', show: 'piano' };
+const VOICES: Record<SetId, Voice> = { titulo: 'nylon', infancia: 'nylon', natal: 'nylon', troca: 'nylon', teatro: 'nylon', tv: 'lead', programas: 'lead', telas: 'lead', conversor: 'chip', cidade: 'synth', paineis: 'chip', pix: 'synth', formacao: 'piano', loja: 'nylon', piano: 'piano', show: 'piano' };
 /** How far, in metres, a card is still read. */
 const REACH = 3.6;
 const REACH_SMALL = 1.05;

@@ -42,4 +42,4 @@ jobs:
             echo
             echo 'Escreva o texto em português, inglês e espanhol e as tecnologias em `content/crates.json`. Enquanto houver "(a confirmar)", a revisão do conteúdo recusa a publicação.'
           } > "$RUNNER_TEMP/body.md"
-          gh pr create --head "$BRANCH" --title 'Projetos novos para a loja de discos' --body-file "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --title 'Projetos novos para a galeria' --body-file "$RUNNER_TEMP/body.md"

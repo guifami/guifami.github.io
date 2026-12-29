@@ -42,7 +42,7 @@ test.describe('the game opens @gpu', () => {
     const next = await context.newPage();
     await next.goto('/');
     await drawn(next);
-    // The same tab, after a reload: still to read, and the yellow button opens the game with sound.
+    // The same tab, after a reload: still to read, and the button opens the game with sound.
     await page.reload();
     expect(await reading(page)).toBe(true);
     await start(page).click();
@@ -67,7 +67,7 @@ test.describe('the game opens @gpu', () => {
 
   test('when a set does not come at once', async ({ page }) => {
     const title = await breaks(page, /world\/titulo\.bin/, 2);
-    const other = await breaks(page, /world\/natal\.bin/, 4);
+    const other = await breaks(page, /world\/infancia\.bin/, 4);
     await page.goto('/');
     await drawn(page);
     await expect.poll(() => other.asked, { timeout: 20_000 }).toBeGreaterThan(4);

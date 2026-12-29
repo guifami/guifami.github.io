@@ -2,9 +2,8 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { HOUSE } from '../../world/acts/common';
 import { CRATES, FACTS, PICKS, SKILLS, SOURCES } from '../generated/content';
-import { SAYINGS } from '../generated/dog';
 import { LANGUAGES, countUses, review, writeDate } from './content';
-import { JOURNEY, PARTS, PLAYERS, SCREENS, SWAP, WALL } from './journey';
+import { JOURNEY, PARTS, PLAYERS, SCREENS, SWAP, TWIN, WALL } from './journey';
 import { CERTIFICATES, GROUPS, PANEL, layPanels, tileAt } from './panels';
 import { exportResume } from './resume';
 import { WORDS } from './words';
@@ -21,7 +20,7 @@ describe('content', () => {
     expect(PICKS).toHaveLength(12);
   });
   it('never points to the old site of the duo, that is gone', () => {
-    const all = JSON.stringify([FACTS, PICKS, SOURCES, SAYINGS]);
+    const all = JSON.stringify([FACTS, PICKS, SOURCES]);
     for (const gone of ['guierafa', 'web.archive.org', 'arquivado', 'archived']) expect(all).not.toContain(gone);
   });
   it('links the show of Jô to the page of who made it', () => {
@@ -34,8 +33,6 @@ describe('content', () => {
     expect(proof.sources.map((s) => SOURCES[s].url)).toEqual(itau.map((c) => c.url));
     for (const { badge } of CERTIFICATES) expect(readFileSync(`public/${badge}`).subarray(0, 12).toString('latin1')).toMatch(/PNG|WEBP$/);
     for (const l of LANGUAGES) {
-      const answer = SAYINGS.find((s) => s.id === 'certificates')!.answer[l];
-      for (const { name } of CERTIFICATES) expect(answer).toContain(name[l]);
       for (const { name, date } of itau) { expect(proof.short[l]).toContain(name[l]); expect(proof.short[l]).toContain(date!.slice(0, 4)); }
       expect((exportResume(l, FACTS, SKILLS, CRATES) as { certificates: unknown[] }).certificates).toHaveLength(5);
     }
@@ -69,8 +66,20 @@ describe('content', () => {
   it('gives the bass and the electric guitar only after the violões, and before the first festival', () => {
     const order = JOURNEY.map((s) => s.id);
     const place = (id: string) => FACTS.find((f) => f.id === id)!.place!;
-    expect(['violoes', 'avo', 'dupla', 'festivais'].map((id) => order.indexOf(place(id).set))).toEqual([1, 1, 2, 3]);
+    expect(['violoes', 'avo', 'dupla', 'festivais'].map((id) => order.indexOf(place(id).set))).toEqual([2, 2, 3, 4]);
     expect(place('dupla').x).toBeLessThan(SWAP.half);
+  });
+  it('begins with Gui alone, and tells of his twin only when he comes', () => {
+    expect(JOURNEY.slice(0, 3).map((s) => s.id)).toEqual(['titulo', 'infancia', 'natal']);
+    const { set, x } = FACTS.find((f) => f.id === 'gemeo')!.place!;
+    expect([set, x > TWIN.x]).toEqual(['infancia', true]);
+    for (const l of LANGUAGES) expect(JSON.stringify([WORDS[l].phases.titulo, WORDS[l].phases.violao])).not.toMatch(/Rafa|gêmeo|twin|gemelo/);
+  });
+  it('shows the papers of who already finished, and says that the other course goes on', () => {
+    const papers = FACTS.filter((f) => f.certificate);
+    expect(papers.map((f) => f.id).toSorted()).toEqual(['mit', 'uscs']);
+    for (const { certificate } of papers) expect(readFileSync(`public/${certificate!.image}`).subarray(8, 12).toString('latin1')).toBe('WEBP');
+    expect(FACTS.find((f) => f.id === 'insper')!.short.pt).toMatch(/andamento/);
   });
   it('writes dates in each language', () => {
     expect(writeDate('2013-08-28', 'pt')).toBe('28 ago 2013');
@@ -107,7 +116,9 @@ describe('content', () => {
   });
   it('puts this very site first among his projects, with a door to its code', () => {
     const shop = FACTS.filter((f) => f.place?.set === 'loja' && f.featured);
-    expect(shop.map((f) => f.place!.x)).toEqual([...PLAYERS]);
+    // He stops a little before each work, so that he does not stand in front of it.
+    expect(shop).toHaveLength(PLAYERS.length);
+    for (const [i, { place }] of shop.entries()) expect(Math.round((PLAYERS[i] - place!.x) * 10) / 10).toBe(i ? 1.8 : 2);
     expect(shop[0]).toMatchObject({ id: 'portfolio', repos: [{ name: 'guifami.github.io', side: 'front' }] });
     for (const l of LANGUAGES) expect(JSON.stringify(exportResume(l, FACTS, SKILLS, CRATES))).toContain(shop[0].title[l]);
   });

@@ -17,7 +17,7 @@ const data = (path: string, type: string) => `data:${type};base64,${readFileSync
 const kb = (path: string) => `${path} ${Math.round(statSync(ROOT + path).size / 1000)} kB`;
 
 /** Where each phase poses for its picture. */
-const STILLS: Record<string, string> = { violao: 'natal-7.4', noar: 'programas-32.8', conversor: 'conversor-9', cidade: 'cidade-21.5', habilidades: 'paineis-8', pix: 'pix-5.5', formacao: 'formacao-12', loja: 'loja-7.4', piano: 'piano-16.5', show: 'show-32.4' };
+const STILLS: Record<string, string> = { violao: 'infancia-32.4', noar: 'programas-32.8', conversor: 'conversor-9', cidade: 'cidade-21.5', habilidades: 'paineis-8', pix: 'pix-5.5', formacao: 'formacao-12', loja: 'loja-7.4', piano: 'piano-16.5', show: 'show-32.4' };
 
 /** Turns a picture into WebP or JPEG inside the browser, which already knows how. */
 async function pack(browser: Browser, from: string, to: string, type: string, quality: number): Promise<void> {
@@ -69,8 +69,8 @@ if (wish('share')) {
     for (const kind of ['jogo', 'resumo'] as const) {
       const [picture, title, text] = kind === 'jogo' ? ['studio/out/titulo-0-wide-still.png', '', w.meta.title.split(':')[1].trim()] : ['studio/out/pix-5.5-wide-still.png', w.page.title, w.name];
       await page.setContent(`<style>${fonts}body{margin:0;width:1200px;height:630px;background:url(${data(picture, 'image/png')}) ${kind === 'jogo' ? 'top/100% auto no-repeat' : 'center/cover'};position:relative;overflow:hidden}
-        div{position:absolute;left:0;right:0;bottom:0;padding:36px 56px 44px;background:#20242b;color:#f3f5f2;border-top:14px solid #ffd21a}
-        b{font:900 62px/1 Sign;font-stretch:85%;display:block}b::first-letter{text-transform:uppercase}p{font:600 31px/1.25 Text;margin:12px 0 0}</style>
+        div{position:absolute;left:0;right:0;bottom:0;padding:36px 56px 44px;background:#071826;color:#f4f8f9;border-top:6px solid #5fe0d2}
+        b{font:640 54px/1.05 Sign;font-stretch:118%;display:block}b::first-letter{text-transform:uppercase}p{font:600 31px/1.25 Text;margin:12px 0 0}</style>
         <div><b>${kind === 'jogo' ? text : `${title}: ${text}`}</b><p>${w.role}</p></div>`);
       await page.evaluate(() => document.fonts.ready);
       const path = `public/share/${kind}-${l}.jpg`;

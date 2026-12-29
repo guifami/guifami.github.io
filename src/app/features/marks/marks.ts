@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
 import type { SetId } from '../../domain/journey';
-import { PLUG } from '../../domain/journey';
+import { PLUG, looseAt, tallOf } from '../../domain/journey';
 import { PICKS, SOURCES } from '../../generated/content';
 import type { Theater } from '../../ports/theater';
 import { Book } from '../../state/book';
@@ -32,7 +32,7 @@ export class Marks {
   protected readonly toldSource = computed(() => { const it = this.told(); return it ? SOURCES[it.source] : null; });
   private hush?: ReturnType<typeof setTimeout>;
   private drag: { x: number; y: number; to: readonly [number, number] } | null = null;
-  /** From the plug to the amplifier, on the screen. */
+  /** From the plug to its socket, on the screen. */
   private way: readonly [number, number] = [80, 0];
 
   /** Called after each drawing. It only writes positions, and reads nothing from the page. */
@@ -48,7 +48,7 @@ export class Marks {
     const jack = this.jack()?.nativeElement;
     if (!jack || place > 3) return;
     const pull = this.game.did('titulo', 'pull');
-    const from = theater.point('titulo', PLUG.loose);
+    const from = theater.point('titulo', looseAt(tallOf(innerWidth, innerHeight)));
     const to = theater.point('titulo', PLUG.in.at);
     if (!from || !to) return;
     this.way = [to.x - from.x, to.y - from.y];
@@ -64,7 +64,7 @@ export class Marks {
   }
   protected pull(event: PointerEvent): void {
     if (!this.drag) return;
-    // How far along the way to the amplifier the finger went. On a phone the amplifier is almost out of the picture, so a short pull is enough.
+    // How far along the way to the socket the finger went. A short pull is enough.
     const { x, y, to: [dx, dy] } = this.drag;
     const far = Math.max(1, Math.hypot(dx, dy));
     const pull = Math.max(0, Math.min(1, ((event.clientX - x) * dx + (event.clientY - y) * dy) / far / Math.max(40, Math.min(HAUL, far))));

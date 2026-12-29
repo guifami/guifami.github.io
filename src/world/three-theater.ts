@@ -1,3 +1,4 @@
+import { tallOf } from '../app/domain/journey.ts';
 import type { Frame } from '../app/ports/theater.ts';
 import { PLACES } from './places.ts';
 import { TIERS } from './print.ts';
@@ -57,7 +58,7 @@ export class ThreeTheater {
   private fit(): void {
     const { clientWidth: w, clientHeight: h } = this.canvas;
     if (!w || !h) return;
-    this.tall = Math.max(0, Math.min(1, (1.25 - w / h) / 0.6));
+    this.tall = tallOf(w, h);
     // Never more points than a good screen of a computer.
     const ratio = Math.min(RATIOS[this.step], Math.sqrt(3_400_000 / (w * h)));
     this.world?.resize(w, h, ratio);

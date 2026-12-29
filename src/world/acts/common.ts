@@ -73,7 +73,7 @@ export function travel(rig: Rig, track: Track, x: number, m: Moment, { z = 0, as
 /** In the clothes of work he looks a little more to who is watching, above all when he stops: the red mark on the chest can be seen. */
 export const office = (m: Moment): Pick<Walk, 'aside' | 'chest'> => ({ aside: lerp(0.66, 0.4, m.rest), chest: 0.42 });
 
-/** In the childhood, the Cão runs this far ahead of the two brothers. After it, he only comes back for the show. */
+/** The first dog runs this far ahead of the two brothers. */
 export const LEAD = 1.15;
 /** The house from where the dogs come out, on the screen of “O Meu Cão”. */
 export const HOUSE = { x: 50.85, z: -1.35, opens: 49.5 } as const;

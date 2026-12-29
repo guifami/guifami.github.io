@@ -19,19 +19,18 @@ import { FactCard } from '../fact/fact-card';
 import { IncidentPanel } from '../incident/incident-panel';
 import { Skills } from '../skills/skills';
 import { Hud } from '../hud/hud';
-import { Dog } from '../dog/dog';
 import { Marks } from '../marks/marks';
 import { Controls } from './controls';
 
 const ORDER: readonly { id: PhaseId; sets: readonly SetId[] }[] = [
-  { id: 'violao', sets: ['natal', 'troca', 'teatro'] }, { id: 'noar', sets: ['tv', 'programas', 'telas'] }, { id: 'conversor', sets: ['conversor'] }, { id: 'cidade', sets: ['cidade'] },
+  { id: 'violao', sets: ['infancia', 'natal', 'troca', 'teatro'] }, { id: 'noar', sets: ['tv', 'programas', 'telas'] }, { id: 'conversor', sets: ['conversor'] }, { id: 'cidade', sets: ['cidade'] },
   { id: 'habilidades', sets: ['paineis'] }, { id: 'pix', sets: ['pix'] }, { id: 'formacao', sets: ['formacao'] }, { id: 'loja', sets: ['loja'] }, { id: 'piano', sets: ['piano'] }, { id: 'show', sets: ['show'] },
 ];
 
 @Component({
   selector: 'app-game',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, NgOptimizedImage, Brand, FactCard, Skills, Crates, IncidentPanel, Contact, Hud, Marks, Dog],
+  imports: [RouterLink, NgOptimizedImage, Brand, FactCard, Skills, Crates, IncidentPanel, Contact, Hud, Marks],
   providers: [Controls],
   templateUrl: './game-page.html',
   styleUrl: './game-page.css',
@@ -140,7 +139,7 @@ export class GamePage {
     if (this.game.sounding()) void this.game.setSound(false).then(() => this.keeper.write('sound', 'on'));
   }
 
-  /** From a link, or from the Cão: a fact, a phase, or a skill. */
+  /** From a link: a fact, a phase, or a skill. */
   protected find(id: string): void {
     const fact = this.game.facts.find((f) => f.id === id && f.place);
     const phase = this.game.road.legs.find((l) => l.phase === id);
@@ -158,19 +157,14 @@ export class GamePage {
     if (id === 'act') this.document.querySelector<HTMLElement>('app-fact.near summary, app-fact.near button')?.click();
   }
 
-  protected readonly calling = signal(false);
-  protected hush(): void {
-    this.calling.set(false);
-    setTimeout(() => this.document.querySelector<HTMLElement>('.call')?.focus());
-  }
   protected async start(): Promise<void> {
     // From the page to read, the same button opens the game. Only where there is no 3D it goes to the text.
     if (this.reading() === 'unable') return this.document.getElementById('violao')?.scrollIntoView({ behavior: 'smooth' });
     if (!this.game.playing() && !this.play()) return;
     if (this.started()) return;
     void this.game.plug();
-    // First the lights come on behind the name. Then the walk begins, unless the visitor is already walking.
-    setTimeout(() => this.game.place() < 1.2 && this.controls.glide(9), 1900);
+    // First the lights of the city come on. Then the camera goes along the avenue and in through the window, unless the visitor is already moving.
+    setTimeout(() => this.game.place() < 1.2 && this.controls.glide(this.game.road.startOf('violao') + 5), 1900);
   }
   /** To read is for this visit only, so that nobody is left without the game on the next one. */
   protected read(): void {

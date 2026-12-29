@@ -8,8 +8,8 @@ svg { display: block; }
 .spot button:hover svg { fill: #ff7d3d; }
 .jack { width: 9rem; height: 7rem; margin: -3.5rem 0 0 -4.5rem; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .jack:active { cursor: grabbing; }
-.jack i { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem; border-radius: 50%; border: 0.22rem solid #ffd21a; animation: call 1.8s ease-out infinite; }
-.told { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 1rem; margin: 0; width: min(34rem, calc(100vw - 2rem)); padding: 0.8rem 1.1rem; border-radius: 0.8rem; background: #ff5a1f; color: #1a0d06; font-weight: 600; opacity: 0; transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.jack i { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem; border-radius: 50%; border: 0.22rem solid #5fe0d2; animation: call 1.8s ease-out infinite; }
+.told { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 1rem; margin: 0; width: min(34rem, calc(100vw - 2rem)); padding: 0.8rem 1.1rem; border-radius: 0.8rem; background: #0b2536; color: #f4f8f9; box-shadow: inset 0 0.22rem #5fe0d2; font-weight: 600; opacity: 0; transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .told.on { opacity: 1; translate: -50% 0; }
 .told small { display: block; margin-top: 0.2rem; font-size: 0.875rem; font-weight: 600; }
 @media (max-width: 700px) { .told { bottom: 5rem; } }

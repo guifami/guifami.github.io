@@ -1,153 +1,171 @@
-import { type BufferGeometry, Group, type Mesh, PlaneGeometry, Shape, ShapeGeometry, Vector2 } from 'three';
-import { ARCH, JOURNEY, PLUG, PORTAL } from '../../src/app/domain/journey.ts';
-import { LAST } from '../../src/world/acts/titulo.ts';
-import { PALETTE } from '../../src/world/look.ts';
+import { type BufferGeometry, ExtrudeGeometry, Group, type Mesh, PlaneGeometry, Shape, Vector2 } from 'three';
+import { PLUG } from '../../src/app/domain/journey.ts';
+import { AVENUE, PANE, SIGN, TOWERS } from '../../src/world/acts/avenida.ts';
+import type { Look } from '../../src/world/look.ts';
 import type { Set3D } from '../build.ts';
-import { book, burning, vine } from '../cast/book.ts';
 import { plug } from '../cast/instruments.ts';
 import { plain } from '../cast/people.ts';
-import { DUO, dressed } from '../cast/wardrobe.ts';
-import { CABLE, Q, cable, cableOn, curtain, floor, lamp, metal, partition } from '../kit.ts';
-import { NAME_BOX, ink, nameShapes } from '../lettering.ts';
-import { fine, group, piece, rod, slab } from '../sculpt/shapes.ts';
+import { Q, lamp, metal } from '../kit.ts';
+import { LETTERS, NAME } from '../lettering.ts';
+import { ball, block, dice, fine, group, hoop, piece, rod, slab } from '../sculpt/shapes.ts';
 
-/** What is drawn on the last two pages: a frame of gold, and the same plant as on the first ones. */
-function ornaments(s: number, w: number): Mesh[] {
-  const gold = { kind: 'metal', color: '#E6B450', rough: 0.35, metal: 0.6, glow: 0.05 } as const;
-  const [x0, x1, y] = [0.3, 4.2, 3.35];
-  const bar = (u: number, v: number, a: number, b: number) => piece(slab(new Shape([new Vector2(-a / 2, -b / 2), new Vector2(a / 2, -b / 2), new Vector2(a / 2, b / 2), new Vector2(-a / 2, b / 2)]), 0.02, 0.004, 1), gold, [s * (u - w / 2), v, 0.3 * Math.exp(-1.5 * u) + 0.075]);
-  const plant = slab(ink(vine(), 0.025, 0.006), 0.024, 0.008, 1);
-  plant.scale(1.5, 1.72, 1);
-  return [bar(x0, 0, 0.05, y * 2), bar(x1, 0, 0.05, y * 2), bar((x0 + x1) / 2, y, x1 - x0, 0.05), bar((x0 + x1) / 2, -y, x1 - x0, 0.05),
-    piece(plant, plain('#1F6E63', 0.5, { coat: 0.3 }), [s * (1.35 - w / 2), -2.7, 0.14]),
-    ...[[-2.2, 0.3, 0], [-1.1, -0.72, 1], [0.4, 0.42, 0], [1.6, -0.6, 1]].map(([v, u, k]) => piece(rod(0.12, 0.05, 20), plain(k ? '#F39A1F' : '#E8452C', 0.4, { coat: 0.5 }), [s * (1.35 - w / 2) + u, v, 0.15], [Q, 0, 0]))];
+/** The colours of the first page: the blue of an evening, and the green of clear water. */
+export const TONES = { night: '#071826', deep: '#0C2536', steel: '#1B3A4F', aqua: '#3ED6C4', foam: '#EAF6F6' } as const;
+const AQUA = lamp('#3FD9CB', 1.15);
+/** The cable of the first page is of the colour of its light. */
+export const AQUA_CABLE: Look = { ...plain('#27A89D', 0.36), coat: 0.5 };
+
+/** A letter with its edge pushed out, for the light behind it. */
+const wider = (shapes: Shape[], out: number, depth: number): BufferGeometry => {
+  const it = new ExtrudeGeometry(shapes, { depth, bevelEnabled: true, bevelThickness: 0.004, bevelSize: out, bevelOffset: 0, bevelSegments: 2, curveSegments: 6 });
+  it.deleteAttribute('uv');
+  return it;
+};
+
+/** The sign with the name, seen from its front: its zero is at the foot of its left side. */
+export function sign(k: number, { depth = 0.15 } = {}): { body: Group; lights: { letters: Mesh[]; beam: Mesh } } {
+  const body = new Group();
+  const foam = { ...plain(TONES.foam, 0.32), coat: 0.5 };
+  const side = metal('#8FA6B2', 0.32);
+  const lights: Mesh[] = [];
+  const beamY = (NAME.beam.y + NAME.beam.h / 2) * k;
+  for (const { shapes, x, y } of LETTERS) {
+    const face = slab(shapes, depth / k, 0.02, 2, 8);
+    face.scale(k, k, k);
+    body.add(piece(face, foam, [x * k, y * k, depth / 2]));
+    const back = wider(shapes, 0.032, 0.02);
+    back.scale(k, k, k);
+    lights.push(piece(back, AQUA, [x * k, y * k, -0.035 * k]));
+  }
+  // The beam that carries the first line.
+  body.add(piece(fine(block(NAME.width * k + 0.3, NAME.beam.h * k, depth * 1.3, 0.012, 2), 0.5), side, [(NAME.width * k) / 2 - 0.1, beamY, depth / 2]));
+  const beam = piece(fine(block(NAME.width * k, 0.018, 0.02, 0.006, 1), 0.6), AQUA, [(NAME.width * k) / 2, beamY - (NAME.beam.h * k) / 2 - 0.012, depth * 1.1]);
+  return { body, lights: { letters: lights, beam } };
 }
 
-/** The cover: at night, in front of an open book as tall as a house, with the way into the story cut through its pages. What is beyond stays a secret. */
+/** A tower of dark glass between thin fins. Its windows are lit by the page. */
+function tower(w: number, h: number, d: number, seed: number, near: boolean): Group {
+  const it = group();
+  const glass: Look = { ...plain(['#255670', '#204C66', '#2A5C76'][Math.floor(seed * 3)], 0.34), coat: 0.35 };
+  const fin = plain('#2B4C60', 0.4);
+  const cell = near ? 0.9 : 2.4;
+  it.add(piece(fine(block(w, h, d, 0.04, 1), cell), glass, [0, h / 2, 0]), piece(fine(block(w + 0.1, 0.16, d + 0.1, 0.03, 1), 1.6), fin, [0, h + 0.06, 0]));
+  if (!near) return it;
+  it.add(piece(fine(block(w + 0.06, 0.34, d + 0.06, 0.03, 1), 1.2), plain('#1D3C4F', 0.5), [0, 0.17, 0]));
+  // Fins on the front of the avenue and on the one that looks to who comes.
+  const n = Math.round(w / 0.84);
+  for (let i = 0; i <= n; i++) for (const s of [-1, 1]) it.add(piece(fine(block(0.045, h, 0.08, 0.01, 1), 2.4), fin, [-w / 2 + 0.03 + ((w - 0.06) * i) / n, h / 2, s * (d / 2 + 0.03)]));
+  const m = Math.round(d / 0.84);
+  for (let i = 0; i <= m; i++) it.add(piece(fine(block(0.08, h, 0.045, 0.01, 1), 2.4), fin, [-w / 2 - 0.03, h / 2, -d / 2 + 0.03 + ((d - 0.06) * i) / m]));
+  // Something thin on the roof of the tallest ones.
+  if (h > 11) it.add(piece(rod(0.03, 2.2, 8, 0.012), metal('#8FA6B2'), [w * 0.2, h + 1.1, 0]), piece(ball(0.05, 10), lamp('#46E3D2', 4, { react: 'kick' }), [w * 0.2, h + 2.2, 0]));
+  return it;
+}
+
+/** The cover: a square at the blue hour, the name as the sign of an office, and an avenue of towers that ends at one small house. */
 export default (): Set3D => {
   const world = new Group();
-  const { track } = JOURNEY.find((s) => s.id === 'titulo')!;
-  const L = track.length;
-  const { x: px, z: pz } = PORTAL;
-  world.add(floor(-13, L, { kind: 'wood', color: '#8E5430', color2: '#5F3319', rough: 0.36, scale: 1.7, axis: 'x', coat: 0.4 }, { cell: 0.3, near: 6 }));
+  const L = AVENUE;
+  const rnd = dice(5);
+  // Dark stone, polished: fine near the sign, and with bigger faces far away.
+  const stone: Look = { ...plain('#0E2838', 0.24), coat: 0.9 };
+  const ground = (x0: number, x1: number, z0: number, z1: number, cell: number) => world.add(piece(fine(new PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Q), cell), stone, [(x0 + x1) / 2, 0, (z0 + z1) / 2]));
+  ground(-14, 3, -9, 7, 0.32); ground(3, L + 0.5, -5.6, 5.6, 0.5);
+  ground(-34, -14, -26, 26, 1.6); ground(-14, 3, -26, -9, 1.2); ground(-14, 3, 7, 26, 1.2); ground(3, L + 0.5, -26, -5.6, 1.6); ground(3, L + 0.5, 5.6, 26, 1.6);
 
-  // Outside: a curtain of night, and nothing on it.
-  const night = plain('#131A40', 0.9);
-  const velvet = curtain(px + 15, 12, { kind: 'cloth', color: '#182252', color2: '#10183A', rough: 0.92 }, 1.5);
-  velvet.position.set((px - 15) / 2, 0, -6.2); world.add(velvet);
-  // What is above and beside the book, so that nobody sees what is behind it.
-  const way = Array.from({ length: 41 }, (_, i) => { const a = (i / 40) * Math.PI; return new Vector2(Math.cos(a) * (ARCH.half + 0.3), ARCH.spring + Math.sin(a) * (ARCH.rise + 0.3)); });
-  const hide = new Shape([new Vector2(4.7, 0), new Vector2(4.7, 12), new Vector2(-4.7, 12), new Vector2(-4.7, 0), new Vector2(-ARCH.half - 0.3, 0), ...way.reverse(), new Vector2(ARCH.half + 0.3, 0)]);
-  world.add(piece(fine(slab(hide, 0.08, 0.01, 1), 0.7), night, [px + 0.72, 0, pz], [0, -Q, 0]));
+  // The city.
+  for (const { x, z, w, d, h, seed, near } of TOWERS) { const it = tower(w, h, d, seed, near); it.position.set(x, 0, z); world.add(it); }
 
-  // The way in.
-  const tale = book(); tale.position.set(px, 0, pz); tale.rotation.y = -Q; world.add(tale);
+  // The sign, on a low base with a step, and a post on its right with the socket.
+  const { left, width, foot } = SIGN;
+  const k = width / NAME.width;
+  const { body, lights } = sign(k);
+  const turned = (it: Group) => { it.position.set(0.13, foot, left); it.rotation.y = -Q; return it; };
+  world.add(turned(body));
+  const base = plain('#16384B', 0.34, { coat: 0.6 });
+  const steel = metal('#8FA6B2', 0.32);
+  // Under the second line there is a base. Beside it the avenue goes through.
+  const second = NAME.second * k;
+  world.add(piece(fine(block(0.95, foot, second + 0.55, 0.04, 2), 0.3), base, [0, foot / 2, left + second / 2]), piece(fine(block(0.03, 0.025, second + 0.4, 0.006, 1), 0.5), lamp('#46E3D2', 1.5), [-0.49, foot * 0.4, left + second / 2]));
+  const beam = foot + (NAME.beam.y + NAME.beam.h / 2) * k;
+  world.add(piece(rod(0.055, beam - 0.02, 20), steel, [0.05, beam / 2, left - 0.13]));
+  const [, , postZ] = PLUG.socket;
+  world.add(piece(fine(block(0.72, beam + 0.12, 0.92, 0.05, 3), 0.2), base, [0, (beam + 0.12) / 2, postZ]), piece(fine(block(0.025, beam - 0.3, 0.025, 0.006, 1), 0.5), lamp('#46E3D2', 1.2), [-0.35, beam / 2, postZ - 0.45]));
+  // The beam goes from the first letter to the post.
+  const gap = postZ - 0.4 - (left + width);
+  if (gap > 0) world.add(piece(fine(block(0.33, NAME.beam.h * k, gap + 0.1, 0.012, 2), 0.4), steel, [0, beam, left + width + gap / 2]));
+  const [sx, sy, sz] = PLUG.socket;
+  const washer = new Shape(); washer.absarc(0, 0, 0.3, 0, Math.PI * 2); const hole = new Shape(); hole.absarc(0, 0, 0.11, 0, Math.PI * 2); washer.holes.push(hole);
+  const socket = group([sx, sy, sz]); socket.rotation.y = -Q;
+  socket.add(piece(slab(washer, 0.07, 0.02, 3, 32), metal('#C9D6DC', 0.2), [0, 0, 0.02]), piece(hoop(0.36, 0.018, 60), lamp('#46E3D2', 3.4, { react: 'kick' }), [0, 0, 0.02]), piece(rod(0.12, 0.02, 24), plain('#03090E', 0.8), [0, 0, 0.0], [Q, 0, 0]));
+  world.add(socket);
+  // The lights of the letters wait for the plug.
+  const glow = group([0.13, foot, left]); glow.name = 'brilho'; glow.userData.live = true; glow.rotation.y = -Q;
+  lights.letters.forEach((it, i) => { const one = group([it.position.x, it.position.y, it.position.z]); it.position.set(0, 0, 0); one.name = `letra${i}`; one.userData.joint = true; one.add(it); glow.add(one); });
+  const strip = group([lights.beam.position.x, lights.beam.position.y, lights.beam.position.z]); lights.beam.position.set(0, 0, 0); strip.name = 'viga'; strip.userData.joint = true; strip.add(lights.beam); glow.add(strip);
+  world.add(glow);
 
-  // The name, drawn by hand: gold that burns, on a dark edge. Each letter is loose, because all of them go into the book.
-  const text = group([0, 0, 0]);
-  text.name = 'nome'; text.userData.live = true;
-  const [left, low, , high] = NAME_BOX;
-  const layers = [nameShapes(0.15, 0.004), nameShapes(0.045, 0.004), nameShapes(0, 0.0022)];
-  const shift = (g: BufferGeometry, x: number, y: number) => g.translate(-x, -y, 0);
-  layers[2].forEach((shapes, i) => {
-    const all = shapes.flatMap((s) => s.getPoints(1));
-    const [x, y] = [0, 1].map((k) => { const v = all.map((p) => (k ? p.y : p.x)); return (Math.min(...v) + Math.max(...v)) / 2; });
-    const one = group([x - left, y - low, 0]);
-    one.name = `letra${i}`; one.userData.joint = true;
-    one.add(piece(shift(slab(layers[0][i], 0.1, 0.03, 2), x, y), plain('#2A0A2B', 0.5), [0, 0, -0.16]));
-    one.add(piece(shift(slab(layers[1][i], 0.2, 0.04, 2), x, y), plain('#8C1F2E', 0.35, { coat: 0.6 }), [0, 0, 0]));
-    one.add(piece(burning(shift(slab(shapes, 0.09, 0.03, 3), x, y), low - y, high - y), lamp('#FFC93C', 0.55, { rough: 0.25, coat: 0.7 }), [0, 0, 0.13]));
-    text.add(one);
-  });
-  world.add(text);
+  // Low hedges and a few round trees, dark in the evening, on both sides of the avenue.
+  const leaf = plain('#1F5A58', 0.95, { soft: 0.9 });
+  for (let x = 6.5; x < L - 5; x += 5.6) for (const s of [-1, 1]) {
+    const z = s * (3.35 + rnd() * 0.15);
+    world.add(piece(fine(block(1.0, 0.32, 1.0, 0.05, 2), 0.5), plain('#24485B', 0.5), [x, 0.16, z]), piece(rod(0.04, 1.0, 8), plain('#2C3E44', 0.8), [x, 0.75, z]), piece(ball(0.52, 18), leaf, [x, 1.5, z], [0, Math.PI, 0]), piece(ball(0.36, 14), leaf, [x + 0.2, 1.95, z + 0.05], [0, Math.PI, 0]));
+  }
 
-  // The cable comes along the floor. Its last stretch is a chain of short links, so that it goes with the plug to the book.
-  world.add(cable([[-9, 0.05, 3.3], [-4, 0.05, 3.2], [-1.9, 0.05, 2.7], [-1.15, 0.05, 2.2], [-1.0, 0.05, 1.75]], 0.05));
+  // The house where the avenue ends: small, low, and the only one with a warm light.
+  const wallLook = plain('#2F5468', 0.7);
+  const white = plain('#DCE9EC', 0.5);
+  const [hw, hh, peak] = [3.1, 3.5, 5.4];
+  const { y, w, h } = PANE;
+  const gable = new Shape([new Vector2(-hw, 0), new Vector2(hw, 0), new Vector2(hw, hh), new Vector2(0, peak), new Vector2(-hw, hh)]);
+  gable.holes.push(new Shape([new Vector2(-w / 2, y - h / 2), new Vector2(w / 2, y - h / 2), new Vector2(w / 2, y + h / 2), new Vector2(-w / 2, y + h / 2)]));
+  const house = group([L - 0.32, 0, 0]); house.rotation.y = -Q;
+  house.add(piece(fine(slab(gable, 0.24, 0.015, 1), 0.3), wallLook));
+  for (let v = 0.35; v < hh; v += 0.32) house.add(piece(block(hw * 2 + 0.02, 0.018, 0.02, 0.004, 1), plain('#25485B', 0.8), [0, v, 0.12]));
+  // The boards must not cross the window.
+  house.children.slice(1).forEach((it) => { const v = it.position.y; if (Math.abs(v - y) < h / 2) { it.scale.x = (hw - w / 2) / (2 * hw); it.position.x = -(hw + w / 2) / 2; const twin = (it as Mesh).clone(); twin.userData = { ...it.userData }; twin.position.x *= -1; house.add(twin); } });
+  for (const [px, py, a, b] of [[0, y + h / 2 + 0.05, w + 0.3, 0.12], [0, y - h / 2 - 0.05, w + 0.44, 0.12], [-w / 2 - 0.05, y, 0.12, h], [w / 2 + 0.05, y, 0.12, h]] as const) house.add(piece(block(a, b, 0.32, 0.015, 2), white, [px, py, 0.04]));
+  // The roof comes out over the front.
+  const slope = Math.atan2(peak - hh, hw);
+  for (const s of [-1, 1]) house.add(piece(fine(block(Math.hypot(hw, peak - hh) + 0.5, 0.12, 0.75, 0.03, 2), 0.4), plain('#17384A', 0.6), [s * (hw / 2 + 0.08), (hh + peak) / 2 + 0.04, 0.16], [0, 0, -s * slope]));
+  house.add(piece(fine(block(0.5, 1.5, 0.5, 0.03, 2), 0.4), plain('#3A6074', 0.8), [1.7, peak - 0.1, -0.3]));
+  for (const s of [-1, 1]) house.add(piece(fine(block(1.7, 0.5, 0.5, 0.16, 4), 0.25), leaf, [s * 2.0, 0.25, 0.55]));
+  world.add(house);
+  // The blind, with the light of the room on it.
+  const blind = group([L - 0.36, y + h / 2, 0]); blind.name = 'persiana'; blind.userData.live = true; blind.rotation.y = -Q;
+  const cloth = group([0, 0, 0], piece(new PlaneGeometry(w, h + 0.06).translate(0, -(h + 0.06) / 2, 0), lamp('#FFC98A', 1.25))); cloth.name = 'pano'; cloth.userData.joint = true;
+  const bar = group([0, -h - 0.06, 0], piece(rod(0.022, w, 10), white, [0, 0, 0], [0, 0, Q])); bar.name = 'vara'; bar.userData.joint = true;
+  blind.add(cloth, bar);
+  world.add(blind);
+  // The plug and its cable, a chain of short links that follows it.
   const loose = group([0, 0, 0]);
-  loose.name = 'plug';
-  loose.userData.live = true;
+  loose.name = 'plug'; loose.userData.live = true;
   const joint = (name: string, ...parts: (Mesh | Group)[]) => { const it = group([0, 0, 0], ...parts); it.name = name; it.userData.joint = true; loose.add(it); };
-  joint('jack', plug(PLUG.k, plain(PALETTE.cable, 0.4)));
-  for (let i = 0; i < PLUG.links; i++) joint(`link${i}`, piece(rod(0.05, 1, 10), CABLE, [0, 0, 0], [0, 0, -Q]));
+  joint('jack', plug(PLUG.k, plain('#27A89D', 0.4)));
+  for (let i = 0; i < PLUG.links; i++) joint(`link${i}`, piece(rod(0.075, 1, 12), AQUA_CABLE, [0, 0, 0], [0, 0, -Q]));
   world.add(loose);
-  // It comes out of the pages on the other side, and it is what one follows inside the book.
-  world.add(cable([[px + 0.5, 0.5, pz - 2.5], [px + 0.9, 0.16, pz - 1.9], [px + 1.5, 0.05, pz - 1.0], [px + 2.3, 0.05, pz + 0.5], ...cableOn(track, px + 3.4, L, 0.5)]));
-
-  // Inside, one is between the sheets: each one with its own way cut out, from the colour of fire to the colour of night.
-  // Nothing of the story is told here. At the end there are two last pages, with a light behind them.
-  const SHEETS = ['#FFDCA0', '#FFB45E', '#F5803A', '#E0503A', '#B5305A', '#74267A', '#40258A', '#252A78'];
-  SHEETS.forEach((tone, i) => {
-    const x = px + 1.55 + i * 1.32;
-    const open = 2.0 - i * 0.055;
-    const top = 3.75 - i * 0.1;
-    // The side of who walks beside them stays open after the first ones, because the camera passes there.
-    const both = i < 2;
-    const wider = i ? 2.4 : 1.1;
-    const cut: Vector2[] = [];
-    const bumps = 5 + (i % 3);
-    const n = 64;
-    for (let k = 0; k <= n; k++) {
-      const a = Math.PI * (1 - k / n);
-      const wave = i % 2 ? Math.abs(Math.sin(a * bumps)) * 0.3 : (Math.sin(a * bumps * 1.5 + i) * 0.5 + 0.5) * 0.26;
-      cut.push(new Vector2(Math.cos(a) * (open + 0.16 - wave * 0.8) + (both ? wider * (k / n) ** 2 : 0), 1.55 + Math.sin(a) * (top - 1.55 + 0.2 - wave)));
-    }
-    const shape = both
-      ? new Shape([new Vector2(-4.4, 0), new Vector2(cut[0].x, 0), ...cut, new Vector2(cut[n].x, 0), new Vector2(4.8, 0), new Vector2(4.8, 9), new Vector2(-4.4, 9)])
-      : new Shape([new Vector2(-4.4, 0), new Vector2(cut[0].x, 0), ...cut.slice(0, 40), ...Array.from({ length: 30 }, (_, k) => { const u = (k + 1) / 30; const from = cut[39]; return new Vector2(from.x + (5.4 - from.x) * u, from.y + 1.7 * u + Math.abs(Math.sin(u * 9.5 + i)) * 0.26 * Math.min(1, u * 5)); }), new Vector2(5.4, 9), new Vector2(-4.4, 9)]);
-    world.add(piece(fine(slab(shape, 0.07, 0.02, 2), 0.32), plain(tone, 0.85, { soft: 0.5 }), [x, 0, pz], [0, -Q, 0]));
-  });
-  // Behind them, hills of paper, one in front of the other.
-  world.add(piece(fine(new PlaneGeometry(L - px, 11), 0.6), plain('#1A1C52', 0.95), [(px + L) / 2, 5.5, -6.2]));
-  for (const [i, [tone, base, z]] of ([['#3A2A86', 3.6, -5.9], ['#5B2C88', 2.5, -5.55], ['#8C3377', 1.5, -5.2]] as const).entries()) {
-    const line = Array.from({ length: 60 }, (_, k) => { const x = px + 0.8 + ((L - px - 0.8) * k) / 59; return new Vector2(x, base + Math.sin(x * (0.8 + i * 0.3) + i * 2) * 0.42 + Math.sin(x * 2.1 + i) * 0.14); });
-    world.add(piece(fine(slab(new Shape([new Vector2(px + 0.8, 0), new Vector2(L, 0), ...line.reverse()]), 0.06, 0.02, 1), 0.4), plain(tone, 0.9, { soft: 0.4 }), [0, 0, z]));
-  }
-  // The last two pages, that open for the two of them.
-  for (const [name, s] of [['cortina-longe', -1], ['cortina-perto', 1]] as const) {
-    const half = group([L - 0.5, 0, pz + s * LAST.gap]);
-    half.name = name; half.userData.live = true;
-    const w = s > 0 ? 7.2 : 4.6;
-    const page = new PlaneGeometry(w, 7.4, 40, 8);
-    const p = page.attributes['position'];
-    for (let i = 0; i < p.count; i++) { const u = s * p.getX(i) + w / 2; p.setZ(i, 0.34 * Math.exp(-1.5 * u) + 0.05 * Math.sin(u * 1.3)); }
-    page.computeVertexNormals();
-    const sheet = group([0, 3.7, 0], piece(page, { ...plain('#F6E3BC', 0.85, { soft: 0.6 }), glow: 0.14 }), ...ornaments(s, w));
-    // It looks to who comes, with its gutter in the middle.
-    const turned = group([0, 0, s * (w / 2)], sheet); sheet.rotation.y = -Q;
-    half.add(turned);
-    world.add(half);
-  }
-  const light = group([L - 0.28, 0, pz]);
-  light.name = 'luz'; light.userData.live = true;
-  light.add(piece(new PlaneGeometry(1.5, 7.2).rotateY(-Q), lamp('#FFD08A', 2.6), [0, 3.6, 0]));
-  world.add(light);
-  // What gets through the gap: a blade on the floor.
-  const blade = new Shape(); blade.moveTo(0, -0.1); blade.lineTo(-7.6, -0.34); blade.lineTo(-7.6, 0.34); blade.lineTo(0, 0.1); blade.closePath();
-  world.add(piece(fine(new ShapeGeometry(blade).rotateX(-Q), 0.3), { kind: 'beam', color: '#FFC27A', glow: 0.55, scale: 1 / 7.6 }, [L - 0.5, 0.012, pz]));
-  world.add(partition(L, -1, plain('#241046', 0.9)));
-
-  world.add(dressed('gui-natal', DUO.natal.gui).root, dressed('rafa-natal', DUO.natal.rafa).root);
   return {
     world,
     lamps: [
-      // What comes out of the book, over the pages, the floor and the backs of the two of them.
-      { at: [px + 1.1, 3.4, pz], color: '#FFB45E', power: 13, radius: 0.9 }, { at: [px - 2.3, 3.4, pz], color: '#FFDCA6', power: 12, radius: 1.0 },
-      { at: [px - 2.6, 5.0, pz - 3.0], color: '#FFE0AC', power: 7, radius: 1.0 }, { at: [px - 2.6, 5.0, pz + 3.4], color: '#FFE0AC', power: 7, radius: 1.0 },
-      { at: [-3.2, 3.6, 2.6], color: '#FFEBD6', power: 16, radius: 0.9 }, { at: [-1.6, 4.6, -3.0], color: '#6F8CE0', power: 8, radius: 1.2 },
-      // Between the sheets, each light has the colour of the one in front of it.
-      { at: [px + 2.2, 3.0, pz - 0.3], color: '#FFC27A', power: 7, radius: 0.6 }, { at: [px + 3.6, 3.0, pz - 0.6], color: '#FF9A50', power: 7, radius: 0.6 },
-      { at: [px + 5.0, 3.0, pz - 0.6], color: '#FF7048', power: 7, radius: 0.6 }, { at: [px + 6.3, 3.0, pz - 0.6], color: '#FF5C70', power: 7, radius: 0.6 },
-      { at: [px + 7.7, 3.0, pz - 0.4], color: '#E0609A', power: 7, radius: 0.6 }, { at: [px + 9.2, 3.2, 0], color: '#A070E8', power: 8, radius: 0.8 }, { at: [px + 11, 4.6, 1.2], color: '#8A84F0', power: 8, radius: 1.0 },
-      { at: [L - 1.0, 1.5, pz], color: '#FFB868', power: 5, radius: 0.35 }, { at: [L - 1.0, 3.2, pz], color: '#FFB868', power: 4, radius: 0.35 }, { at: [L - 2.4, 4.4, 2.2], color: '#FFCF9A', power: 7, radius: 0.8 },
+      // The light behind the letters, on the stone in front of the sign and behind it.
+      { at: [0.9, 1.4, -4.6], color: '#8FEFE4', power: 5, radius: 0.7 }, { at: [0.9, 1.6, 1.0], color: '#8FEFE4', power: 4, radius: 0.7 },
+      { at: [-1.8, 1.4, 3.1], color: '#DFF6F6', power: 3, radius: 0.4 },
+      // Cold light from above, for the letters themselves.
+      { at: [-6.5, 5.6, -3.4], color: '#F1F8FF', power: 40, radius: 1.6 }, { at: [-7.5, 5, 3], color: '#E4F1FF', power: 26, radius: 1.6 },
+      // Along the avenue.
+      ...[7, 13.5, 20, 26.5].flatMap((x) => [{ at: [x, 3.2, 0] as [number, number, number], color: '#BFE6F2', power: 9, radius: 0.9 }]),
+      ...[4, 12, 21, 30].flatMap((x) => [-1, 1].map((s) => ({ at: [x, 9, s * 4.4] as [number, number, number], color: '#86B7DC', power: 18, radius: 1.8 }))),
+      // The house.
+      { at: [L - 1.3, 1.7, 0], color: '#FFC98A', power: 7, radius: 0.5 }, { at: [L - 3.2, 4.6, 0], color: '#CFE8FF', power: 7, radius: 0.8 },
     ],
-    probes: { from: [-1.4, 0.2, -1.2], to: [L, 3, 1.2], step: 1.0 },
+    probes: { from: [-13, 0.1, -7], to: [2, 3.1, 8], step: 1.5 },
     info: {
       name: 'titulo',
-      key: { from: [-7, 6.5, 7], to: [0, 0.8, -1.2], color: '#FFE4C4', power: 0.95, reach: 8.5, soft: 4 },
-      rim: { from: [0.9, 0.45, -0.35], color: '#FFB648', power: 2.8 },
-      sky: { top: '#2A3052', horizon: '#3B3A5C', ground: '#1A1626', power: 0.4 },
-      fog: { color: '#1A1B34', from: 24, to: 66 },
-      exposure: 1, bloom: 0.15, mirror: [-1, 2, 2.5], shots: {},
+      key: { from: [-9, 7, 7], to: [0, 0.8, -1.5], color: '#D6ECFF', power: 0.5, reach: 9, soft: 5 },
+      rim: { from: [0.8, 0.5, -0.3], color: '#BFF3EC', power: 1.2 },
+      sky: { top: '#0B2440', horizon: '#6FA9BE', ground: '#12283A', power: 0.5, seen: 0.5 },
+      fog: { color: '#2C5C78', from: 24, to: 130 },
+      exposure: 1, bloom: 0.09, mirror: [-6, 1.6, 0], shots: {},
     },
   };
 };
