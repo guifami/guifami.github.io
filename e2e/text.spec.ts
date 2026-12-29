@@ -27,9 +27,9 @@ test.describe('without movement', () => {
     expect(heavy).toEqual([]);
   });
 
-  test('YouTube only enters after a click', async ({ page }) => {
+  test('YouTube only enters after a click', async ({ page, baseURL }) => {
     const outside: string[] = [];
-    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1') && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
+    page.on('request', (r) => { if (!r.url().startsWith(new URL(baseURL!).origin) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
     await page.route(/youtube/, (route) => route.fulfill({ body: 'video' }));
     await page.goto('/');
     await page.locator('[id="o-meu-cao"] summary').click();
@@ -108,9 +108,9 @@ test.describe('without movement', () => {
   });
 });
 
-test('works without JavaScript', async ({ browser }) => {
+test('works without JavaScript', async ({ browser, baseURL }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
-  await page.goto('http://127.0.0.1:4300/en/');
+  await page.goto(new URL('/en/', baseURL).href);
   await expect(page.locator('h1')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Raul Gil' })).toBeVisible();
 });
