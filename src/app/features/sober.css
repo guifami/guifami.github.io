@@ -1,0 +1,14 @@
+/* The pages to read share this: white paper, one dark ink, thin lines, and colour only where it says something. */
+:host { display: block; min-height: 100svh; background: #fff; color: var(--pen); color-scheme: light; --pen: #0b1f2c; --soft: #465967; --line: #d6dee3; --deep: #0a5866; --night: #071826; }
+main { display: block; outline: none; }
+.wide { max-width: 82rem; margin: 0 auto; padding-inline: clamp(1.2rem, 4vw, 3rem); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font: 600 clamp(2.05rem, 4.4vw, 3.7rem) / 1.06 var(--sign); font-stretch: 102%; letter-spacing: -0.022em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 0.24em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+.doors { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.5rem; }
+.doors a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+.doors .main { min-height: 3.1rem; padding: 0 1.35rem; border-radius: 0.35rem; background: var(--pen); color: #fff; font-weight: 650; text-decoration: none; }
+.doors .main:hover { background: #1b3a4d; }
+.legal { padding: 1.6rem 0 2.6rem; font-size: 0.88rem; line-height: 1.5; color: var(--soft); max-width: 78ch; }

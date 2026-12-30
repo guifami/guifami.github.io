@@ -3,17 +3,17 @@
   "kind": "music",
   "place": {
     "set": "show",
-    "x": 3.7
+    "x": 4.6
   },
   "title": {
-    "pt": "Meu pai e minha mãe",
-    "en": "My dad and my mom",
-    "es": "Mi papá y mi mamá"
+    "pt": "Meus pais e minha avó",
+    "en": "My parents and my grandmother",
+    "es": "Mis papás y mi abuela"
   },
   "short": {
-    "pt": "Eles nos apoiaram a vida inteira. Por isso estão aqui, no caminho até o palco.",
-    "en": "They have supported us our whole lives. That is why they are here, on the way to the stage.",
-    "es": "Nos apoyaron toda la vida. Por eso están aquí, camino al escenario."
+    "pt": "Meus pais nos apoiaram a vida inteira. Minha avó também está aqui, no caminho até o palco.",
+    "en": "My parents have supported us our whole lives. My grandmother is here too, on the way to the stage.",
+    "es": "Mis papás nos apoyaron toda la vida. Mi abuela también está aquí, camino al escenario."
   },
   "sources": [
     "relato"

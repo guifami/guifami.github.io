@@ -18,7 +18,6 @@ export class Hud {
   protected readonly book = inject(Book);
   protected readonly game = inject(Game);
   readonly playing = input.required<boolean>();
-  readonly read = output<void>();
   readonly play = output<void>();
   private readonly list = viewChild.required<ElementRef<HTMLDialogElement>>('list');
   protected readonly phases = computed(() => (this.playing() ? this.game.road.phases() : (Object.keys(this.book.words().phases) as PhaseId[]).filter((p) => p !== 'titulo')));

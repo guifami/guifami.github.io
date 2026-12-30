@@ -43,6 +43,18 @@ export function mother(): Figure {
   strike(it, { hips: { at: [0, it.build.leg * 0.985, 0], turn: [0, 0, 0] }, spine: [0.0, 0, -0.03], neck: [-0.03, 0, 0.1], legs: feet(it, 0.11, 0.25) });
   return it;
 }
+/** The grandmother: shorter than all of them, with her large glasses, two gold hoops and the lighter strands in her hair. */
+export function grandmother(): Figure {
+  const it = makePerson({
+    age: 'adult', face: 'smile', earrings: { hoop: '#E2AE4C' }, lips: '#C4636B', skin: '#E3AD88', full: 0.36, wide: 1.05,
+    hair: { cut: 'layered', color: '#7B5232', light: '#BD9160', brows: '#7B563A' }, glasses: { color: '#241C22', shape: 'large', fleck: '#8A6E78' }, hands: ['open', 'relaxed'],
+    build: { head: 0.264, leg: 0.5, thigh: 0.235, torso: 0.45, shoulder: 0.21, depth: 0.176, belly: 0.03, arm: 0.212, fore: 0.195, limb: 0.064, hand: 0.061, foot: 0.09, hipW: 0.106, neck: 0.04 },
+    outfit: { top: cloth('#F0E3A6', '#E7D891'), sleeves: 'short', loose: true, bottom: cloth('#22242B', '#1A1C22'), shoes: '#B98D68', sole: '#B98D68', boots: true },
+  });
+  it.root.name = 'vo';
+  strike(it, { hips: { at: [0, it.build.leg * 0.985, 0], turn: [0, 0, 0] }, spine: [0, 0, 0.02], neck: [-0.03, 0, -0.06], legs: feet(it, 0.11, 0.25) });
+  return it;
+}
 /** The grandfather, with the twelve strings that everybody knew him by. */
 export function grandfather(): Figure {
   const it = makePerson({

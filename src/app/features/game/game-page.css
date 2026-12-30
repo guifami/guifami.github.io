@@ -1,5 +1,5 @@
 :host { display: block; }
-.world { display: none; }
+.world, .photo { display: none; }
 main { outline: none; }
 
 /* To read: a page with one picture for each phase. */
@@ -37,6 +37,13 @@ footer { padding: 2rem clamp(1.2rem, 6vw, 6rem) 4rem; font-size: 0.95rem; max-wi
 /* To play. The same words, now hanging in the world. The class comes from the first script of the page, before anything is painted. */
 :host-context(html.game) .world { display: block; position: fixed; inset: 0; width: 100vw; height: 100lvh; opacity: 0; transition: opacity 0.9s; }
 :host-context(html.game).drawn .world { opacity: 1; }
+/* The first frame of the game as a photograph, from the same place as the camera. It is there at once, and the game takes over behind it. */
+:host-context(html.game) .photo { display: block; position: fixed; inset: 0; width: 100vw; height: 100lvh; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:host-context(html.game.pictured) .photo { opacity: 1; }
+:host-context(html.game.pictured) h1, :host-context(html.game.pictured) .world { transition: none; }
+:host-context(html.game.pictured) h1 { opacity: 0; }
+:host-context(html.game.pictured).drawn .photo { opacity: 0; visibility: hidden; transition: opacity 0.9s, visibility 0.9s; }
 .world ::ng-deep canvas { display: block; width: 100%; height: 100%; }
 :host-context(html.game) .road { display: block; height: calc(var(--road, 30000px) + 100vh); }
 :host-context(html.game) main { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
@@ -44,6 +51,8 @@ footer { padding: 2rem clamp(1.2rem, 6vw, 6rem) 4rem; font-size: 0.95rem; max-wi
 :host-context(html.game) .hero { position: absolute; inset: 0; transition: opacity 0.35s, visibility 0.35s; }
 :host-context(html.game).started .hero { opacity: 0; visibility: hidden; }
 :host-context(html.game) .hero > * { pointer-events: auto; }
+/* With the game on, this way is in the menu. The page knows it before the first paint, so nothing moves when it wakes up. */
+:host-context(html.game) .read { display: none; }
 /* On a phone the plug lies under these two. */
 :host-context(html.game) .hero h1, :host-context(html.game) .hero .role { pointer-events: none; }
 :host-context(html.game) .phase { display: block; padding: 0; }

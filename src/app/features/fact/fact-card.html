@@ -13,9 +13,6 @@
 
 @if (points().length) {<ul class="points">@for (line of points(); track $index) {<li>{{ line }}</li>}</ul>}
 @if (it.featured && it.kind === 'project') {<img [ngSrc]="'images/projetos/' + it.id + '.webp'" width="800" height="500" class="shot" [alt]="w.shot + ': ' + title()" />}
-@if (it.cover) {
-  <img ngSrc="images/capa-rock-touche.png" width="236" height="213" [alt]="title()" class="cover" />
-}
 @if (paper(); as doc) {<app-paper [image]="doc.image" [width]="doc.width" [height]="doc.height" [label]="doc.label" [alt]="doc.alt" [note]="doc.note" />}
 @if (it.site) {
   <p class="doors">

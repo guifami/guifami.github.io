@@ -1,0 +1,29 @@
+@let w = book.words();
+<app-bar page="brief" />
+<main id="conteudo" tabindex="-1" class="wide">
+  <header>
+    <h1>{{ name }}</h1>
+    <p>{{ book.say(brief.role) }}</p>
+  </header>
+
+  <section aria-labelledby="results">
+    <h2 id="results" class="sr">{{ w.page.results }}</h2>
+    <ul>
+      @for (it of brief.results; track it.value.pt) {
+        <li><p class="value"><span>{{ book.say(it.about) }}</span> <strong>{{ book.say(it.value) }}</strong></p> <p>{{ book.say(it.text) }}</p></li>
+      }
+    </ul>
+  </section>
+
+  <dl>
+    @for (it of brief.rows; track it.label.pt) {<div><dt>{{ book.say(it.label) }}</dt><dd>{{ book.say(it.text) }}</dd></div>}
+  </dl>
+
+  <p class="doors">
+    <a class="main" [href]="pdf()" download>{{ w.page.download }}</a>
+    <a [routerLink]="book.profile()">{{ w.page.full }}</a>
+    <a [href]="to.linkedin" rel="me">LinkedIn</a>
+    <a [href]="to.github" rel="me">GitHub</a>
+    <a [href]="'mailto:' + to.email">{{ w.page.email }}</a>
+  </p>
+</main>

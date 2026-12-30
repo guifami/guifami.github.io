@@ -2,10 +2,12 @@ import {
   BufferAttribute, BufferGeometry, Color, DataTexture, DataUtils, DirectionalLight, FloatType, Group, type Material, Matrix4, Mesh, NearestFilter, NeutralToneMapping, Object3D, PCFShadowMap, PMREMGenerator,
   PerspectiveCamera, RGBAFormat, Scene, Sphere, type Texture, TextureLoader, Vector3, WebGPURenderer,
 } from 'three/webgpu';
+import { uniform } from 'three/tsl';
 import { addressOf } from '../app/domain/address.ts';
 import { type Chunk, type SetFile, unpack16, unpack8 } from './format.ts';
 import type { SceneInfo, Shot } from './look.ts';
-import { Air, JOINT_WIDTH, Paint, photoTexture } from './paint.ts';
+import { Air, JOINT_WIDTH, Paint, penumbra, photoTexture } from './paint.ts';
+import type { Pond } from './pond.ts';
 import { Print, type Tier } from './print.ts';
 import type { Build, Limb, Person } from './puppet.ts';
 import { haze, sky } from './sky.ts';
@@ -46,6 +48,8 @@ export interface Mood {
   /** What is left of the key light out of the pools of the follow spots, each one with its x, z, radius and floor. */
   dim?: number;
   pools?: readonly [Pool, Pool];
+  /** The sets around this one do not stop its light, while they only wait for their turn. */
+  alone?: boolean;
 }
 export type Pool = readonly [x: number, z: number, radius: number, floor: number];
 
@@ -55,7 +59,7 @@ export interface Act {
   camera(m: Moment): Shot;
   play(set: LiveSet, m: Moment): Mood | void;
   /** Things that are not sculpted, but made on the page. */
-  dress?(set: LiveSet, air: Air, fine: boolean): void;
+  dress?(set: LiveSet, air: Air, fine: boolean, tier: Tier['name']): void;
   /** For places where the light changes along the way. */
   light?(m: Moment, info: SceneInfo): SceneInfo;
 }
@@ -114,6 +118,9 @@ export class LiveSet {
   private probes?: { from: number[]; to: number[]; count: number[]; light: Float32Array };
   paint?: Paint;
   readonly figures: Mesh[] = [];
+  readonly stills: Mesh[] = [];
+  /** What its floor shows, when it is wet. */
+  pond?: Pond;
 
   /** `from` is where the zero of the set is in the world, from left to right. */
   constructor(readonly id: string, readonly act: Act, readonly from: number) {
@@ -146,6 +153,7 @@ export class LiveSet {
       } else {
         mesh.scale.setScalar(chunk.k);
         mesh.position.set(...chunk.o);
+        if (chunk.family !== 'beam') this.stills.push(mesh);
       }
       mesh.castShadow = chunk.shadow;
       mesh.receiveShadow = chunk.family !== 'beam';
@@ -193,11 +201,20 @@ export class LiveSet {
     return this.sides;
   }
 
+  /** Whether its things stop the light. */
+  shade(on: boolean): void {
+    if (this.shades === on) return;
+    this.shades = on;
+    this.group.traverse((it) => { if (it instanceof Mesh) { it.userData['shade'] ??= it.castShadow; it.castShadow = on && it.userData['shade']; } });
+  }
+  private shades = true;
+
   dispose(): void {
     this.group.removeFromParent();
     this.group.traverse((it) => it instanceof Mesh && it.geometry.dispose());
     this.paint?.dispose();
     this.joints?.dispose();
+    this.pond?.dispose();
     this.loose['dispose']?.();
   }
 }
@@ -260,6 +277,7 @@ export class World {
   readonly sets = new Map<string, LiveSet>();
   private readonly loading = new Map<string, Promise<void>>();
   private readonly sun = new DirectionalLight(0xffffff, 1);
+  private readonly spread = uniform(0);
   private readonly pmrem: PMREMGenerator;
   private readonly blank: Texture;
   private readonly photos: Record<string, Texture> = {};
@@ -282,6 +300,7 @@ export class World {
     sun.shadow.mapSize.setScalar(tier.shadow);
     sun.shadow.normalBias = 0.025;
     sun.shadow.bias = -0.0005;
+    if (tier.name === 'high') sun.shadow.filterNode = penumbra(this.spread, 14);
     this.scene.add(sun, sun.target);
     this.print = new Print(renderer, this.scene, this.camera, tier);
   }
@@ -323,7 +342,7 @@ export class World {
       if (!this.loading.has(id)) return;
       set.fill(file, bytes, 4 + head, this.air, this.photos, this.blank, this.tier.fine);
     }
-    place.act.dress?.(set, this.air, this.tier.fine);
+    place.act.dress?.(set, this.air, this.tier.fine, this.tier.name);
     set.settle();
     set.group.visible = false;
     this.scene.add(set.group);
@@ -371,6 +390,7 @@ export class World {
     set.group.visible = false;
     try {
       await within(15_000, work, set.id);
+      await set.pond?.compile(this.renderer, this.camera);
     } catch { /* The first frame will do it. */ }
   }
 
@@ -418,6 +438,8 @@ export class World {
       if (w > 0) infos.set(it, p.act.light?.(m, it.info) ?? it.info);
       if (w > 0) { moods.push([it, mood, w]); shots.push([p.act.camera(m), spot, w]); }
     }
+    const alone = moods.some(([, m]) => m.alone);
+    for (const it of this.sets.values()) if (it.group.visible) it.shade(!alone || infos.has(it));
     const [a, b] = (other ? (before ? [other, set] : [set, other]) : [set, set]).map((it) => infos.get(it) ?? it.info);
     const { exposure, bloom } = this.air.mix(a, b, other ? t : 0);
     const sum = (key: 'flash' | 'fault' | 'shake', none = 0) => moods.reduce((n, [, m, w]) => n + (m[key] ?? none) * w, 0);
@@ -466,8 +488,10 @@ export class World {
     sun.color.copy(air.keyRgb.value as Color);
     sun.intensity = Math.PI;
     sun.shadow.radius = ka.soft + (kb.soft - ka.soft) * k;
+    this.spread.value = (ka.spread ?? 0) * (1 - k) + (kb.spread ?? 0) * k;
     Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 90 });
     sun.shadow.camera.updateProjectionMatrix();
+    for (const it of this.sets.values()) if (it.group.visible && it.pond?.awake) it.pond.draw(this.renderer, camera, it.group.position);
     this.print.render();
     this.clock++;
     return true;

@@ -126,13 +126,14 @@ export const show: Act = {
     travel(old, track, grandpa, { ...m, rest: Math.max(m.rest, stay, come) }, { size: 1.06, z: lerp(lerp(-0.62, -1.0, ramp(grandpa, 13, 15)), GRANDPA[1], ramp(grandpa, 18.2, 19.9)), aside: lerp(lerp(0.6, -0.1, stay), 0.12, come), arms: false, shift: 0.4 });
     turnFrom(old, 'foreRight', Math.sin(pulse.tick * Math.PI * 0.5) * 0.09);
 
-    // Father and mother stay by the way, and cheer until he is up there.
-    for (const [name, at, z, turn, time] of [['pai', 2.68, -1.28, 0.1, 0], ['mae', 1.98, -1.1, 0.24, 1.9]] as const) {
+    // Father and mother stay by the way, and cheer until he is up there. The grandmother is there too, one step from them.
+    for (const [name, at, z, turn, time] of [['pai', 2.68, -1.28, 0.1, 0], ['mae', 1.98, -1.1, 0.24, 1.9], ['vo', 3.72, -1.2, 0, 0.8]] as const) {
       const it = set.rig(name);
       it.visible = x < 15;
       const b = it.person.build;
       const hop = Math.abs(Math.sin((Math.floor(pulse.tick * 2) / 2) * (Math.PI / 8) + time));
       it.root.position.set(at, name === 'mae' ? hop * 0.05 : 0, z);
+      if (name === 'vo') it.root.position.x += Math.sin(pulse.tick * (Math.PI / 8)) * 0.012;
       it.root.rotation.y = lerp(turn - 0.55, turn + 0.62, ramp(x, at - 1.2, at + 1.5));
       const r = stand(b, Math.sin(pulse.time * 2.2 + time));
       const y = b.leg + b.torso;
@@ -140,11 +141,19 @@ export const show: Act = {
         // One arm is around her, and the other one up, with the hand open.
         put(r, PART.ARM0, b.shoulder + 0.24, y + 0.26 + hop * 0.07, 0.12); put(r, PART.ARM0 + 1, 1, -0.6, -0.4);
         put(r, PART.ARM1, -0.5, y - 0.24, 0.02); put(r, PART.ARM1 + 1, -0.6, -0.6, -0.7);
+      } else if (name === 'vo') {
+        // Both hands on her heart. When he gets near, one of them waves.
+        const near = ramp(x, at - 1.5, at - 0.8) * (1 - ramp(x, at + 1.6, at + 2.4));
+        const wave = Math.sin((Math.floor(pulse.tick * 2) / 2) * (Math.PI / 4));
+        const to = (part: number, i: number, close: number, far: number) => (r[part * 3 + i] = lerp(close, far, near));
+        [0.03, y - 0.11, 0.3].forEach((v, i) => to(PART.ARM0, i, v, [b.shoulder + 0.15 + wave * 0.05, y + 0.08, 0.2][i]));
+        [1, -0.8, -0.2].forEach((v, i) => to(PART.ARM0 + 1, i, v, [0.4, -1, -0.1][i]));
+        put(r, PART.ARM1, lerp(-0.03, -0.085, near), y - 0.12, lerp(0.3, 0.245, near)); put(r, PART.ARM1 + 1, -1, -0.8, -0.2);
       } else {
         const clap = 0.035 + 0.1 * Math.abs(Math.sin(pulse.tick * (Math.PI / 4)));
         for (const s of [1, -1]) { put(r, s > 0 ? PART.ARM0 : PART.ARM1, s * clap, y - 0.06, 0.3); put(r, (s > 0 ? PART.ARM0 : PART.ARM1) + 1, s, -0.8, -0.2); }
       }
-      r[PART.NECK * 3 + 2] += name === 'mae' ? 0.1 : -0.05;
+      r[PART.NECK * 3 + 2] += name === 'mae' ? 0.1 : name === 'vo' ? -0.08 : -0.05;
       wear(it.person, r);
     }
 

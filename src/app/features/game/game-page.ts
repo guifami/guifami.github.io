@@ -75,6 +75,10 @@ export class GamePage {
     const why = this.reading();
     return why ? notes[why] : this.game.playing() && this.waiting() ? notes.waiting : '';
   });
+  /** The photograph of the first frame, for who arrives at the beginning of the story. */
+  protected readonly door = signal(true);
+  /** What waits for the first picture. */
+  private then?: () => void;
   private wheel = 0;
   private last = 0;
   private still = 0;
@@ -105,6 +109,7 @@ export class GamePage {
     this.document.documentElement.style.setProperty('--road', `${this.game.road.height}px`);
     const hash = window.location.hash.slice(1);
     if (hash) this.find(hash);
+    if (this.game.road.placeAt(window.scrollY) > 1) this.shut();
     if (!this.listening) this.controls.listen((id) => this.touch(id));
     this.listening = true;
     this.zone.runOutsideAngular(() => (this.wheel = window.requestAnimationFrame((t) => this.turn(t))));
@@ -116,7 +121,7 @@ export class GamePage {
   }
   private fail(error: unknown): void {
     console.warn('The world could not be drawn. The page goes on as text.', error);
-    this.stop('failed');
+    this.stop();
   }
   private turn(now: number): void {
     const window = this.document.defaultView!;
@@ -124,15 +129,24 @@ export class GamePage {
     const dt = Math.min(0.1, (now - (this.last || now)) / 1000);
     this.last = now;
     this.controls.push(dt);
-    const frame = this.game.turn(window.scrollY, dt);
+    const frame = this.game.turn(window.scrollY, dt, this.drawn());
     const drew = this.theater.draw(frame);
     this.still = drew ? 0 : this.still + dt;
     if (this.waiting() !== this.still > 0.7) this.waiting.set(this.still > 0.7);
     if (!drew) return;
-    if (!this.drawn()) this.drawn.set(true);
+    if (!this.drawn()) {
+      this.drawn.set(true);
+      this.then?.();
+    }
     this.marks()?.follow(this.theater, frame.place);
   }
+  /** Without the photograph, that is only of the beginning. */
+  private shut(): void {
+    this.door.set(false);
+    this.document.documentElement.classList.remove('pictured');
+  }
   private leave(): void {
+    this.shut();
     this.document.defaultView?.cancelAnimationFrame(this.wheel);
     this.theater.close();
     this.game.playing.set(false);
@@ -163,27 +177,25 @@ export class GamePage {
     if (!this.game.playing() && !this.play()) return;
     if (this.started()) return;
     void this.game.plug();
-    // First the lights of the city come on. Then the camera goes along the avenue and in through the window, unless the visitor is already moving.
-    setTimeout(() => this.game.place() < 1.2 && this.controls.glide(this.game.road.startOf('violao') + 5), 1900);
+    // First the lights of the city come on, once there is something to see. Then the camera goes along the avenue and in through the window,
+    // unless the visitor is already moving.
+    const go = () => void setTimeout(() => this.game.place() < 1.2 && this.controls.glide(this.game.road.startOf('violao') + 5), 1900);
+    if (this.drawn()) go();
+    else this.then = go;
   }
-  /** To read is for this visit only, so that nobody is left without the game on the next one. */
-  protected read(): void {
-    this.keeper.jot('mode', 'read');
-    this.stop('wish');
-  }
-  private stop(why: 'wish' | 'failed'): void {
+  /** The world went away: the page goes on as text. */
+  private stop(): void {
     this.leave();
     this.document.documentElement.classList.remove('game');
     this.drawn.set(false);
     this.waiting.set(false);
-    this.reading.set(why);
+    this.reading.set('failed');
     this.document.defaultView?.scrollTo({ top: 0, behavior: 'instant' });
   }
   /** Opens the game from the page to read. False when the page has to come again for that. */
   protected play(): boolean {
     const window = this.document.defaultView!;
     this.keeper.write('mode', 'play');
-    this.keeper.jot('mode', 'play');
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (this.reading() === 'wish') return void this.open(), true;
     window.location.reload();

@@ -1,6 +1,12 @@
 @let w = book.words();
 <div #world class="world" role="img" [attr.aria-label]="w.world"></div>
-<app-hud [playing]="game.playing()" (read)="read()" (play)="play()" />
+@if (door()) {
+  <picture class="photo" aria-hidden="true">
+    <source media="(max-aspect-ratio: 19/20)" srcset="images/noite-832.webp" />
+    <img id="foto" src="images/noite-1680.webp" srcset="images/noite-1680.webp 1680w, images/noite-3024.webp 3024w" sizes="max(100vw, 210vh)" alt="" loading="lazy" decoding="async" fetchpriority="high" />
+  </picture>
+}
+<app-hud [playing]="game.playing()" (play)="play()" />
 
 @if (game.playing()) {<app-marks [started]="started()" (plugged)="start()" />}
 
@@ -13,7 +19,8 @@
     <p class="pitch">{{ w.pitch }}</p>
     <p class="ways">
       <button type="button" class="go" (click)="start()">{{ w.start }}</button>
-      <a class="fast" [routerLink]="book.resume()">{{ w.quick }}</a>
+      <a class="fast" [routerLink]="book.brief()">{{ w.quick }}</a>
+      <a class="fast read" [routerLink]="book.profile()">{{ w.reading }}</a>
     </p>
   </section>
 
@@ -25,7 +32,7 @@
         <p class="line">{{ w.phases[phase.id][1] }}</p>
         @if (phase.brands.length) {<p class="brands">@for (id of phase.brands; track id) {<app-brand [id]="id" [size]="phase.brands.length > 1 ? 3 : 6" />}</p>}
         @if (!game.playing()) {
-          <img [ngSrc]="'stills/' + phase.id + '.webp'" width="1200" height="675" [alt]="w.still + ': ' + w.phases[phase.id][0]" />
+          <img [ngSrc]="'stills/' + phase.id + '.webp'" width="1600" height="900" [alt]="w.still + ': ' + w.phases[phase.id][0]" />
         }
       </div>
       @for (fact of phase.facts; track fact.id) {

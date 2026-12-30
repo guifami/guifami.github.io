@@ -8,6 +8,7 @@ import {
 } from 'three/tsl';
 import { STAGE } from '../../app/domain/journey.ts';
 import type { Air } from '../paint.ts';
+import { UNSHAPED } from '../shaped.ts';
 import type { LiveSet } from '../world.ts';
 
 type N = any;
@@ -125,7 +126,7 @@ export function arena(set: LiveSet, air: Air, fine: boolean): Lights {
   const [warm, cool]: N[] = [it.warm, it.cool];
   const beat = (sixteenths: number, shift: N = 0): N => sin(air.tick.mul((Math.PI * 2) / sixteenths).add(shift));
   const local: N = vec3(positionWorld.x.sub(set.from), positionWorld.y, positionWorld.z);
-  const glowing = (): MeshBasicNodeMaterial => new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, fog: false });
+  const glowing = (): MeshBasicNodeMaterial => new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, fog: false, mrtNode: UNSHAPED });
   const show = (g: BufferGeometry, material: MeshBasicNodeMaterial, where: Group = extra, order = 0): Mesh => {
     const mesh = new Mesh(g, material as any);
     mesh.frustumCulled = false;

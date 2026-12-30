@@ -1,31 +1,29 @@
+import { CONTACT } from './contact.ts';
 import { type Crate, type Fact, type Language, type Skill, others } from './content.ts';
+import { type ResumeBook, jobsOf } from './cv.ts';
 import { PATHS, SITE } from './head.ts';
 import { CERTIFICATES } from './panels.ts';
 import { WORDS } from './words.ts';
 
-/** Results that belong to a job but have a place of their own in the game. */
-export const BELONGS: Readonly<Record<string, string>> = { 'hacka-dov': 'aprendiz', workshops: 'junior', observabilidade: 'pleno', 'pix-automatico': 'squad', med: 'squad', limites: 'squad', apostas: 'squad', incidente: 'squad' };
-export const PROJECTS = ['portfolio', 'quebre-minha-producao', 'desmonte-uma-ia', 'banco-plenilunio'] as const;
-
 /** The résumé in the open format of jsonresume.org, for programs. */
-export function exportResume(l: Language, facts: readonly Fact[], skills: readonly Skill[], crates: readonly Crate[]): object {
+export function exportResume(l: Language, book: ResumeBook, facts: readonly Fact[], skills: readonly Skill[], crates: readonly Crate[]): object {
   const words = WORDS[l];
-  const span = (date = '') => {
+  const [main] = book.focuses;
+  const span = (date: string) => {
     const [startDate, endDate] = date.split('/');
-    return { ...(startDate ? { startDate } : {}), ...(endDate ? { endDate } : {}) };
+    return { startDate, ...(endDate ? { endDate } : {}) };
   };
   const one = (id: string) => facts.find((f) => f.id === id)!;
-  const jobs = facts.filter((f) => f.kind === 'career' && f.date && !BELONGS[f.id]).sort((a, b) => b.date!.localeCompare(a.date!));
-  const say = (f: Fact) => `${f.title[l]}. ${f.short[l]}`;
+  const lines = jobsOf(book, main.id, l);
   return {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     basics: {
-      name: 'Guilherme Ruiz da Silva', label: words.role, summary: words.pitch, url: SITE,
+      name: book.contact.name, label: main.headline[l], summary: main.summary[l], url: SITE,
       location: { city: 'São Caetano do Sul', region: 'SP', countryCode: 'BR' },
-      profiles: [{ network: 'LinkedIn', username: 'guilherme-ruiz-da-silva-007005228', url: 'https://www.linkedin.com/in/guilherme-ruiz-da-silva-007005228/' }, { network: 'GitHub', username: 'guifami', url: 'https://github.com/guifami' }],
+      profiles: [{ network: 'LinkedIn', username: 'guilherme-ruiz-da-silva-007005228', url: CONTACT.linkedin }, { network: 'GitHub', username: 'guifami', url: CONTACT.github }],
     },
-    work: jobs.map((job) => ({ name: job.company, position: job.title[l], ...span(job.date), summary: job.short[l], highlights: [...(job.detail?.[l] ?? []), ...facts.filter((f) => BELONGS[f.id] === job.id).map(say)] })),
-    education: ['insper', 'mit', 'uscs'].map(one).map((f) => ({ institution: { insper: 'Insper', mit: 'MIT Professional Education', uscs: 'Universidade Municipal de São Caetano do Sul' }[f.id], area: f.id === 'uscs' ? { pt: 'Ciência da Computação', en: 'Computer Science', es: 'Ciencias de la Computación' }[l] : f.id === 'mit' ? 'Leadership & Innovation' : { pt: 'Transformação Digital', en: 'Digital Transformation', es: 'Transformación Digital' }[l], ...span(f.date) })),
+    work: book.jobs.map((job, i) => ({ name: job.company, position: job.title[l], location: job.place[l], ...span(job.date), highlights: lines[i].lines })),
+    education: book.studies.map((it) => ({ institution: it.school[l], area: it.title[l], ...span(it.date) })),
     awards: [{ title: one('hacka-dov').title[l], awarder: one('hacka-dov').company, summary: one('hacka-dov').short[l] }],
     certificates: [
       ...['AWS Certified Solutions Architect – Associate', 'AWS Certified Cloud Practitioner'].map((name) => ({ name, issuer: 'Amazon Web Services' })),
@@ -41,6 +39,6 @@ export function exportResume(l: Language, facts: readonly Fact[], skills: readon
       ...others(facts, crates).map((c) => ({ name: c.name, description: c.about[l], keywords: [c.language, ...c.tech], url: `https://github.com/guifami/${c.repo}` })),
     ],
     interests: [{ name: words.page.music, summary: words.page.musicText }],
-    meta: { canonical: `${SITE}${l === 'pt' ? '' : `${l}/`}resume.json`, human: SITE + PATHS.resume[l] },
+    meta: { canonical: `${SITE}${l === 'pt' ? '' : `${l}/`}resume.json`, human: SITE + PATHS.cv[l], lastModified: book.updated },
   };
 }

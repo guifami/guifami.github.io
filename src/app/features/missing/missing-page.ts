@@ -12,7 +12,7 @@ import { Book } from '../../state/book';
       <svg viewBox="0 0 600 160" aria-hidden="true"><path d="M-10 120C90 120 110 30 200 40s90 90 180 70" /><rect x="378" y="94" width="58" height="26" rx="6" /><rect x="436" y="102" width="44" height="10" rx="5" class="tip" /></svg>
       <h1>{{ w.missing.title }}</h1>
       <p>{{ w.missing.text }}</p>
-      <p><a routerLink="/">{{ w.missing.back }}</a> <a routerLink="/resumo">{{ w.resume }}</a></p>
+      <p><a routerLink="/">{{ w.missing.back }}</a> <a routerLink="/perfil">{{ w.page.nav.profile }}</a> <a routerLink="/curriculo">{{ w.page.nav.cv }}</a></p>
       <p lang="en"><a routerLink="/en">Back to the start, in English</a> <a routerLink="/es" lang="es">Volver al principio, en español</a></p>
     </main>
   `,

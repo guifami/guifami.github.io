@@ -90,7 +90,7 @@ export function pluggedIn({ at, size: [w, h, d], turn, socket = SOCKET }: Amp, k
  * so there the plug waits in another place.
  */
 export const PLUG = {
-  k: 0.8, turn: 0.42, links: 44, loose: [-6.3, 0.17, 1.55] as Point, looseTall: [-11.6, 0.17, 0.35] as Point,
+  k: 0.8, turn: 0.42, loose: [-6.3, 0.17, 1.55] as Point, looseTall: [-11.6, 0.17, 0.35] as Point,
   socket: [-0.36, 0.86, 3.12] as Point, in: { at: [-0.62, 0.86, 3.12] as Point, turn: 0 },
 } as const;
 /** From 0 on a wide screen to 1 on a phone. */

@@ -34,7 +34,6 @@ export interface Fact {
   repos?: readonly Repo[];
   color?: string;
   featured?: boolean;
-  cover?: boolean;
   /** The paper itself, as a picture that opens over the page. `note` says what is covered in it. */
   certificate?: { image: string; width: number; height: number; label: Words; alt: Words; note?: Words };
   related?: string;
@@ -61,7 +60,7 @@ export type Family = 'mensageria' | 'bancos' | 'containers' | 'infra';
 export interface Skill {
   id: string;
   name: Words;
-  /** The section where it is shown. Without one, it only helps the search and the comparison with a job post. */
+  /** The section where it is shown. Without one, it only helps the search. */
   group?: SkillGroup;
   /** From 1, beginner, to 4, specialist. Given by Guilherme. */
   level?: 1 | 2 | 3 | 4;
@@ -71,6 +70,9 @@ export interface Skill {
   /** Jobs, deliveries and projects in which it shows up. Counted by the build, never written by hand. */
   uses: readonly { name: Words; fact?: string; url?: string }[];
 }
+
+/** For searches: no accents and no capitals. */
+export const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const MONTHS: Words<readonly string[]> = {
   pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],

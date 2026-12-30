@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { HOUSE } from '../../world/acts/common';
 import { CRATES, FACTS, SKILLS, SOURCES } from '../generated/content';
+import { RESUME } from '../generated/resume';
 import { LANGUAGES, countUses, others, review, writeDate } from './content';
 import { JOURNEY, PARTS, TABLES, SCREENS, SWAP, TWIN, WALL } from './journey';
 import { CERTIFICATES, GROUPS, PANEL, layPanels, tileAt } from './panels';
@@ -34,7 +35,7 @@ describe('content', () => {
     for (const { badge } of CERTIFICATES) expect(readFileSync(`public/${badge}`).subarray(0, 12).toString('latin1')).toMatch(/PNG|WEBP$/);
     for (const l of LANGUAGES) {
       for (const { name, date } of itau) { expect(proof.short[l]).toContain(name[l]); expect(proof.short[l]).toContain(date!.slice(0, 4)); }
-      expect((exportResume(l, FACTS, SKILLS, CRATES) as { certificates: unknown[] }).certificates).toHaveLength(5);
+      expect((exportResume(l, RESUME, FACTS, SKILLS, CRATES) as { certificates: unknown[] }).certificates).toHaveLength(5);
     }
   });
   it('says which part of a project each repository is, with the screen before the server', () => {
@@ -120,7 +121,7 @@ describe('content', () => {
     expect(shop).toHaveLength(TABLES.length);
     for (const [i, { place }] of shop.entries()) expect(Math.round((TABLES[i] - place!.x) * 10) / 10).toBe(i ? 1.8 : 2);
     expect(shop[0]).toMatchObject({ id: 'portfolio', repos: [{ name: 'guifami.github.io', side: 'front' }] });
-    for (const l of LANGUAGES) expect(JSON.stringify(exportResume(l, FACTS, SKILLS, CRATES))).toContain(shop[0].title[l]);
+    for (const l of LANGUAGES) expect(JSON.stringify(exportResume(l, RESUME, FACTS, SKILLS, CRATES))).toContain(shop[0].title[l]);
   });
   it('says the same things in the three languages', () => {
     const shape = (it: unknown): unknown => (Array.isArray(it) ? it.map(shape) : it && typeof it === 'object' ? Object.fromEntries(Object.entries(it).map(([k, v]) => [k, shape(v)])) : typeof it);
@@ -128,7 +129,9 @@ describe('content', () => {
   });
   it('writes the cards of every phase in colours that can be read', () => {
     for (const [phase, t] of Object.entries(THEMES)) {
-      const pairs = { ink: [t.ink, t.paper], soft: [t.soft, t.paper], door: [t.doorInk, t.door], over: [t.doorInk, t.doorOn], box: [t.ink, t.box], number: [t.mark, t.box], sign: [t.boardInk, t.board], button: ['#071826', t.beam] };
+      const pairs = { ink: [t.ink, t.paper], soft: [t.soft, t.paper], door: [t.doorInk, t.door], over: [t.doorInk, t.doorOn], box: [t.ink, t.box], number: [t.mark, t.box], sign: [t.boardInk, t.board],
+        // Only here is the beam also the colour of a button.
+        ...(phase === 'loja' || phase === 'show' ? { button: ['#071826', t.beam] } : {}) };
       for (const [name, [a, b]] of Object.entries(pairs)) expect(contrast(a, b), `${phase}, ${name}`).toBeGreaterThanOrEqual(4.5);
     }
     for (const mark of Object.values(MARKS)) for (const t of [THEMES.cidade, THEMES.pix]) expect(contrast(mark, t.box)).toBeGreaterThanOrEqual(4.5);
@@ -142,7 +145,7 @@ describe('content', () => {
   });
   it('exports a résumé without private data', () => {
     for (const l of LANGUAGES) {
-      const text = JSON.stringify(exportResume(l, FACTS, SKILLS, CRATES));
+      const text = JSON.stringify(exportResume(l, RESUME, FACTS, SKILLS, CRATES));
       expect(text).not.toMatch(/"(phone|email|birth\w*|postalCode)"/);
       expect(text).toContain('Bradesco');
     }

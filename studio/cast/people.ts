@@ -42,6 +42,8 @@ export interface Outfit {
   leaves?: readonly string[];
   /** A wide neck, that shows the collarbones. */
   low?: boolean;
+  /** It falls over the hips. */
+  loose?: boolean;
   braces?: Look;
   strap?: Look;
   /** A vest without sleeves, open in front, over everything else. */
@@ -66,9 +68,10 @@ export interface Recipe {
   /** One of the two brothers as a child, with his own face. */
   likeness?: 'gui' | 'rafa';
   face: Face;
-  hair: { cut: 'left' | 'right' | 'short' | 'swept' | 'grey' | 'mop' | 'combed' | 'slick' | 'cropped' | 'long' | 'tied'; color: string; brows?: string };
-  /** A rectangular frame, unless it says another shape. */
-  glasses?: string | { color: string; shape: 'round' | 'slim' };
+  /** `light` is the colour of the lighter strands. */
+  hair: { cut: 'left' | 'right' | 'short' | 'swept' | 'grey' | 'mop' | 'combed' | 'slick' | 'cropped' | 'long' | 'tied' | 'layered'; color: string; light?: string; brows?: string };
+  /** A rectangular frame, unless it says another shape. `fleck` makes it tortoiseshell. */
+  glasses?: string | { color: string; shape: 'round' | 'slim' | 'large'; fleck?: string };
   /** Changes to the body of that age, and how round the face is, from 0 to 1. */
   build?: Partial<Build>;
   full?: number;
@@ -77,8 +80,8 @@ export interface Recipe {
   moustache?: string;
   /** The two front teeth show more when they smile. */
   teeth?: boolean;
-  /** Two small pearls. */
-  earrings?: string;
+  /** Two small pearls, or hoops. */
+  earrings?: string | { hoop: string };
   /** Eyelashes, and lips of this colour. */
   lips?: string;
   /** How wide the head is, for its height. */
@@ -161,12 +164,24 @@ function makeHead(recipe: Recipe): Group {
     }
   } else {
     const line: P3[] = [];
+    const smile = (t: number): [number, number] => [t * 0.335, 0.445 + t * t * 0.13];
     for (let i = -5; i <= 5; i++) {
       const t = i / 5;
-      const [x, y] = face === 'smile' ? [t * 0.29, 0.455 + t * t * 0.1 + t * 0.012] : [t * 0.23, 0.44 + t * t * 0.075];
+      const [x, y] = face === 'smile' ? recipe.lips ? smile(t) : [t * 0.29, 0.455 + t * t * 0.1 + t * 0.012] : [t * 0.23, 0.44 + t * t * 0.075];
       line.push([x, y, touch(bare, x, y) + 0.004]);
     }
-    head.add(piece(hose(line, face === 'smile' ? 0.026 : 0.021, 40, 8), plain(face === 'smile' ? '#B9574E' : '#8E3B33', 0.6)));
+    head.add(piece(hose(line, recipe.lips ? 0.0105 : face === 'smile' ? 0.026 : 0.021, 40, 8), plain(recipe.lips ? '#7C2F33' : face === 'smile' ? '#B9574E' : '#8E3B33', 0.6)));
+    if (recipe.lips) {
+      // Two lips that meet on that line and end at its corners. The lower one is fuller.
+      const along = (up: number, thick: readonly number[]): Sdf => roll(thick.map((r, i): P3 => {
+        const t = (i / (thick.length - 1)) * 2 - 1;
+        const [x, on] = smile(t);
+        const y = on + up * (1 - t * t);
+        return [x, y, touch(bare, x, y) - r * 0.35];
+      }), [...thick], 0.012);
+      const both = join(along(0.022, [0.008, 0.016, 0.023, 0.026, 0.024, 0.026, 0.023, 0.016, 0.008]), along(-0.028, [0.008, 0.018, 0.027, 0.033, 0.035, 0.033, 0.027, 0.018, 0.008]));
+      head.add(piece(mesh(both, { from: [-0.42, 0.32, 0.4], to: [0.42, 0.66, 1.1] }, 0.0085), plain(recipe.lips, 0.4)));
+    }
   }
 
   if (recipe.lips && face === 'grin') {
@@ -249,36 +264,47 @@ function makeHead(recipe: Recipe): Group {
 
   if (recipe.glasses) {
     // Rectangular frames, with soft corners. No lenses: at this size they would only hide the eyes.
-    const { color: tint, shape } = typeof recipe.glasses === 'string' ? { color: recipe.glasses, shape: 'square' } : recipe.glasses;
+    const { color: tint, shape, fleck } = typeof recipe.glasses === 'string' ? { color: recipe.glasses, shape: 'square', fleck: undefined } : recipe.glasses;
     const frame = plain(tint, 0.18, { coat: 1 });
-    const [soft, bar] = [shape === 'round' ? 2.1 : 5, shape === 'slim' ? 0.017 : 0.027];
+    const large = shape === 'large';
+    const [soft, bar] = [shape === 'round' ? 2.1 : large ? 2.7 : 5, shape === 'slim' ? 0.017 : large ? 0.034 : 0.027];
+    /** Tortoiseshell: pale marks of any shape on the dark frame. */
+    const shell = (g: ReturnType<typeof hose>) => {
+      if (!fleck) return g;
+      const [deep, pale] = [tint, fleck].map((c) => new Color().setStyle(c, ''));
+      return painted(g, (x, y, z, _i, out) => out.copy(deep).lerp(pale, Math.max(0, Math.min(1, (Math.sin(x * 19 + 1.3 * Math.sin(y * 23)) * Math.sin(y * 21 + z * 9 + 0.7) - 0.18) * 3.2))));
+    };
     const front = Math.max(touch(bare, 0.34, 0.93), touch(bare, 0, 0.86) - 0.14) + 0.075;
-    const [cx, cy, hw, hh] = shape === 'round' ? [0.35, 0.9, 0.225, 0.215] : shape === 'slim' ? [0.36, 0.89, 0.255, 0.155] : [0.36, 0.9, 0.275, 0.2];
+    const [cx, cy, hw, hh] = shape === 'round' ? [0.35, 0.9, 0.225, 0.215] : shape === 'slim' ? [0.36, 0.89, 0.255, 0.155] : large ? [0.395, 0.885, 0.318, 0.258] : [0.36, 0.9, 0.275, 0.2];
     const depth = (x: number) => front - 0.42 * Math.max(0, Math.abs(x) - 0.12) ** 1.8;
     for (const s of [-1, 1]) {
       const rim: P3[] = [];
-      for (let i = 0; i <= 48; i++) {
+      // One step more than the whole turn, so that the ends meet inside each other.
+      for (let i = 0; i <= 49; i++) {
         const a = (i / 48) * Math.PI * 2;
         const [c, n] = [Math.cos(a), Math.sin(a)];
         const k = (Math.abs(c) ** soft + Math.abs(n) ** soft) ** (-1 / soft);
-        const x = s * (cx + c * k * hw * (n < 0 ? 0.95 : 1));
-        rim.push([x, cy + n * k * hh, depth(x)]);
+        const x = s * (cx + c * k * hw * (large ? 1 - 0.05 * Math.min(1, Math.max(0, -n) * 2) : n < 0 ? 0.95 : 1));
+        // The large ones go up a little at the temples.
+        rim.push([x, cy + n * k * hh + (large ? 0.05 * c * Math.max(0, n) : 0), depth(x)]);
       }
-      head.add(piece(hose(rim, bar, 72, 8), frame));
+      head.add(piece(shell(hose(rim, bar, 72, 8)), frame));
       const out = s * (cx + hw);
-      head.add(piece(hose([[out, cy + 0.13, depth(out)], [out + s * 0.1, cy + 0.13, depth(out) - 0.1], [s * 0.93, cy + 0.1, 0.3], [s * 0.99, cy + 0.06, -0.08]], bar * 0.9, 30, 8), frame));
+      head.add(piece(shell(hose([[out, cy + 0.13, depth(out)], [out + s * 0.1, cy + 0.13, depth(out) - 0.1], [s * 0.93, cy + 0.1, 0.3], [s * 0.99, cy + 0.06, -0.08]], bar * 0.9, 30, 8)), frame));
     }
     const inner = cx - hw;
-    head.add(piece(hose([[-inner, cy + 0.07, depth(inner)], [0, cy + 0.11, depth(0) + 0.01], [inner, cy + 0.07, depth(inner)]], bar, 16, 8), frame));
+    head.add(piece(shell(hose([[-inner, cy + 0.07, depth(inner)], [0, cy + 0.11, depth(0) + 0.01], [inner, cy + 0.07, depth(inner)]], bar, 16, 8)), frame));
   }
 
-  if (recipe.earrings) for (const s of [-1, 1]) head.add(piece(mesh(sphere([0, 0, 0], 0.055), { from: [-0.1, -0.1, -0.1], to: [0.1, 0.1, 0.1] }, 0.014), plain(recipe.earrings, 0.15, { coat: 1 }), [s * 0.97, 0.6, 0.0]));
+  if (recipe.earrings) for (const s of [-1, 1]) head.add(typeof recipe.earrings === 'string'
+    ? piece(mesh(sphere([0, 0, 0], 0.055), { from: [-0.1, -0.1, -0.1], to: [0.1, 0.1, 0.1] }, 0.014), plain(recipe.earrings, 0.15, { coat: 1 }), [s * 0.97, 0.6, 0.0])
+    : piece(hoop(0.075, 0.021, 28), plain(recipe.earrings.hoop, 0.18, { coat: 1 }), [s * 1.0, 0.55, 0.0], [0, Math.PI / 2 - s * 0.5, 0]));
   head.add(...makeHair(hair, outfit.hat));
   if (outfit.hat && outfit.hat.shape !== 'none') head.add(makeHat(outfit.hat));
   return head;
 }
 
-function makeHair({ cut, color }: Recipe['hair'], hat: Outfit['hat']) {
+function makeHair({ cut, color, light }: Recipe['hair'], hat: Outfit['hat']) {
   const look = plain(color, cut === 'swept' ? 0.5 : cut === 'cropped' ? 0.8 : cut === 'slick' ? 0.34 : 0.42, { soft: 0.2 });
   const locks: Sdf[] = [];
   const s = cut === 'right' ? -1 : 1;
@@ -336,6 +362,32 @@ function makeHair({ cut, color }: Recipe['hair'], hat: Outfit['hat']) {
     for (let i = 0; i < 7; i++) { const a = Math.PI + ((i - 3) / 3) * 1.3; const [dx, dz] = [Math.sin(a), Math.cos(a)]; locks.push(roll([[dx * 0.84, 1.35, dz * 0.84 - 0.1], [dx * 0.97, 0.7, dz * 0.95 - 0.1], [dx * 0.9, -0.1, dz * 0.92 - 0.1], [dx * 0.74, -0.95, dz * 0.82 - 0.08]], [0.22, 0.22, 0.2, 0.08], 0.14)); }
     const all = melt(0.09, shell, ...locks);
     return [piece(mesh(dented(all, (x, y, z) => -strands(x, y, z)), { from: [-1.35, -1.25, -1.4], to: [1.35, 2.4, 1.35] }, 0.032), look)];
+  } else if (cut === 'layered') {
+    // Short and in layers, parted on one side: a fringe that crosses the forehead, the ears almost covered, and tips that turn out at the neck.
+    const flow = (x: number, y: number, z: number) => Math.atan2(x - 0.2, z + 0.2) + 0.1 * Math.sin(y * 2.6 + x * 1.4);
+    const strands = (x: number, y: number, z: number) => 0.016 * Math.abs(Math.sin(flow(x, y, z) * 15)) ** 0.8;
+    shell = carve(0.06, ellipsoid([0, 1.1, -0.14], [0.995, 1.01, 1.01]), ellipsoid([0.09, 0.6, 0.98], [0.86, 1.0, 0.84]), below(0.42));
+    locks.push(
+      // The fringe, from the parting to the other temple.
+      roll([[0.42, 1.94, 0.34], [0.12, 1.88, 0.68], [-0.28, 1.63, 0.86], [-0.64, 1.31, 0.72], [-0.92, 1.0, 0.36]], [0.1, 0.16, 0.17, 0.15, 0.05], 0.14),
+      roll([[0.4, 1.98, 0.24], [-0.14, 1.97, 0.5], [-0.62, 1.69, 0.6], [-0.91, 1.24, 0.38], [-1.02, 0.86, 0.2]], [0.12, 0.18, 0.19, 0.15, 0.045], 0.14),
+      roll([[0.36, 2.02, 0.06], [-0.38, 1.99, 0.2], [-0.85, 1.6, 0.2], [-1.0, 1.1, 0.08], [-1.05, 0.76, 0.08]], [0.12, 0.19, 0.2, 0.16, 0.045], 0.14),
+      roll([[0.44, 1.94, 0.32], [0.72, 1.76, 0.5], [0.9, 1.4, 0.42], [0.96, 1.06, 0.28], [1.03, 0.86, 0.18]], [0.1, 0.13, 0.12, 0.11, 0.04], 0.14),
+      roll([[0.42, 1.99, 0.08], [0.78, 1.8, 0.24], [0.97, 1.4, 0.2], [1.01, 1.04, 0.1], [1.05, 0.76, 0.08]], [0.12, 0.17, 0.17, 0.15, 0.045], 0.14));
+    for (const e of [-1, 1]) locks.push(roll([[e * 0.9, 1.3, -0.26], [e * 0.99, 0.84, -0.32], [e * 0.92, 0.46, -0.32], [e * 1.0, 0.22, -0.22]], [0.21, 0.21, 0.16, 0.05], 0.14));
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI + ((i - 3) / 3) * 1.12;
+      const [dx, dz] = [Math.sin(a), Math.cos(a)];
+      locks.push(roll([[dx * 0.86, 1.42, dz * 0.86 - 0.12], [dx * 1.0, 0.92, dz * 0.98 - 0.12], [dx * 0.9, 0.44, dz * 0.84 - 0.1], [dx * 0.98, 0.14 + (i % 2) * 0.05, dz * 0.94 - 0.1]], [0.24, 0.24, 0.18, 0.05], 0.16));
+    }
+    const all = mesh(dented(melt(0.13, shell, ...locks), (x, y, z) => -strands(x, y, z)), { from: [-1.35, -0.05, -1.45], to: [1.35, 2.45, 1.35] }, 0.028);
+    // Many thin lighter strands, more of them in front.
+    const [deep, pale] = [color, light ?? color].map((c) => new Color().setStyle(c, ''));
+    return [piece(painted(all, (x, y, z, _i, out) => {
+      const t = flow(x, y, z);
+      const some = 0.5 + 0.3 * Math.sin(t * 15 + 0.6) + 0.22 * Math.sin(t * 34 + y * 1.7) + 0.16 * Math.sin(t * 7 + 2);
+      return out.copy(deep).lerp(pale, Math.max(0, Math.min(1, some * (0.62 + 0.3 * Math.max(0, z)) - 0.14 * Math.min(1, Math.max(0, (y - 1.75) * 3.2)))));
+    }), look)];
   } else if (cut === 'mop') {
     // A bowl of straight hair: over the brows, over the ears, and down to the collar.
     const strands = (x: number, y: number, z: number) => 0.022 * Math.abs(Math.sin(Math.atan2(x, z + 0.1) * 13 + Math.sin(y * 3) * 0.4)) ** 0.8 * Math.max(0, Math.min(1, (2.0 - y) * 1.6));
@@ -577,8 +629,9 @@ export function makePerson(recipe: Recipe): Figure {
     ellipsoid([0, T * 0.12, b.belly * 0.5], [b.shoulder * 0.82, T * 0.3, b.depth + b.belly]),
     ellipsoid([0, T * 0.6, 0], [b.shoulder * 0.9, T * 0.36, b.depth * 1.02]),
     stick([-b.shoulder * 0.72, T * 0.82, 0], [b.shoulder * 0.72, T * 0.82, 0], b.limb * 1.12));
-  const body = suit ? melt(0.05, trunk, ellipsoid([0, -0.02, b.belly * 0.4], [b.shoulder * 0.84, T * 0.4, b.depth * 1.06 + b.belly * 0.8])) : trunk;
-  const hem = suit ? -0.115 : -0.045;
+  const body = suit ? melt(0.05, trunk, ellipsoid([0, -0.02, b.belly * 0.4], [b.shoulder * 0.84, T * 0.4, b.depth * 1.06 + b.belly * 0.8]))
+    : outfit.loose ? melt(0.07, trunk, stick([0, T * 0.34, b.belly * 0.5], [0, -0.02, b.belly * 0.45], b.depth * 1.0, b.depth * 1.03), ellipsoid([0, T * 0.1, b.belly * 0.4], [b.shoulder * 0.98, T * 0.5, b.depth * 1.04 + b.belly * 0.6])) : trunk;
+  const hem = suit ? -0.115 : outfit.loose ? -0.1 : -0.045;
   // Ribs go up the jumper, as in a cable knit, and the hem holds it a little tighter.
   const ribs: Sdf = (x, y, z) => 0.0042 * Math.abs(Math.cos(Math.atan2(x, z) * 13)) - (y < hem + 0.055 ? 0.006 : 0);
   const shirt = dented(inflate(body, zip ? 0.02 : 0.014), zip ? ribs : folds(0.0032, 34));
@@ -719,7 +772,7 @@ export function makePerson(recipe: Recipe): Figure {
     top_.add(piece(mesh(stick([0, 0, 0], [0, -b.arm, 0], l * 0.86, l * 0.78), span, 0.0105), skin));
     if (outfit.sleeves !== 'none') {
     const sleeve = outfit.sleeves === 'short'
-      ? carve(0.008, dented(stick([0, 0, 0], [0, -b.arm * 0.8, 0], l * 1.2, l * 1.36), folds(0.003, 40)), below(-b.arm * cover), stick([0, -b.arm * 0.5, 0], [0, -b.arm * 1.2, 0], l * (l < 0.05 ? 0.98 : 1.12), l * (l < 0.05 ? 1.06 : 1.2)))
+      ? carve(0.008, dented(stick([0, 0, 0], [0, -b.arm * 0.8, 0], l * 1.2, l * 1.36), folds(0.003, 40)), below(-b.arm * cover), stick([0, -b.arm * 0.5, 0], [0, -b.arm * 1.2, 0], l * 0.98, l * 1.06))
       : dented(stick([0, 0, 0], [0, -b.arm, 0], l * 1.18, l * 1.06), knit ?? folds(0.0045, 46));
     const cloth = mesh(sleeve, span, 0.0085);
     top_.add(piece(outfit.leaves ? leafy(cloth, outfit.leaves, 0.075, 11 + i) : cloth, outfit.top));

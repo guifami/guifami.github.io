@@ -85,6 +85,11 @@ test.describe('the game @gpu', () => {
     }
   });
 
+  test('meets his family on the way to the stage', async ({ page }) => {
+    await open(page, '/#pais');
+    await expect(page.locator('app-fact.near').getByRole('heading')).toHaveText('Meus pais e minha avó');
+  });
+
   test('has nothing hidden to collect', async ({ page }) => {
     await open(page, '/#dupla');
     await expect(page.locator('app-marks button')).toHaveCount(0);

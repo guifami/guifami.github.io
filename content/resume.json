@@ -1,0 +1,1026 @@
+{
+  "updated": "2026-12-30",
+  "contact": {
+    "name": "Guilherme Ruiz da Silva",
+    "place": {
+      "pt": "São Caetano do Sul, SP, Brasil",
+      "en": "São Caetano do Sul, Brazil",
+      "es": "São Caetano do Sul, SP, Brasil"
+    },
+    "email": "gutu.ruiz.silva@gmail.com",
+    "links": [
+      "https://www.linkedin.com/in/guilherme-ruiz-da-silva-007005228",
+      "https://github.com/guifami",
+      "https://guifami.github.io"
+    ]
+  },
+  "files": {
+    "pt": "guilherme-ruiz-curriculo",
+    "en": "guilherme-ruiz-resume",
+    "es": "guilherme-ruiz-curriculum"
+  },
+  "titles": {
+    "summary": {
+      "pt": "Resumo profissional",
+      "en": "Professional Summary",
+      "es": "Resumen profesional"
+    },
+    "jobs": {
+      "pt": "Experiência profissional",
+      "en": "Professional Experience",
+      "es": "Experiencia profesional"
+    },
+    "skills": {
+      "pt": "Habilidades técnicas",
+      "en": "Technical Skills",
+      "es": "Habilidades técnicas"
+    },
+    "projects": {
+      "pt": "Projetos",
+      "en": "Projects",
+      "es": "Proyectos"
+    },
+    "studies": {
+      "pt": "Formação acadêmica",
+      "en": "Education",
+      "es": "Formación académica"
+    },
+    "certificates": {
+      "pt": "Certificações",
+      "en": "Certifications",
+      "es": "Certificaciones"
+    },
+    "languages": {
+      "pt": "Idiomas",
+      "en": "Languages",
+      "es": "Idiomas"
+    }
+  },
+  "most": {
+    "en": {
+      "squad": 4,
+      "pleno": 3,
+      "junior": 3,
+      "estagio": 1,
+      "aprendiz": 1,
+      "skills": 6,
+      "certificates": 2
+    }
+  },
+  "focuses": [
+    {
+      "id": "tech-lead",
+      "file": {
+        "pt": "",
+        "en": "",
+        "es": ""
+      },
+      "name": {
+        "pt": "Tech Lead",
+        "en": "Tech Lead",
+        "es": "Tech Lead"
+      },
+      "about": {
+        "pt": "Liderança técnica, entregas regulatórias do Pix e responsabilidade de ponta a ponta.",
+        "en": "Technical leadership, regulatory Pix deliveries and end-to-end ownership.",
+        "es": "Liderazgo técnico, entregas regulatorias de Pix y responsabilidad de punta a punta."
+      },
+      "headline": {
+        "pt": "Tech Lead e Engenheiro de Software | Java, Microsserviços, AWS e Pix",
+        "en": "Tech Lead and Software Engineer | Java, Microservices, AWS, Instant Payments",
+        "es": "Tech Lead e Ingeniero de Software | Java, Microservicios, AWS y Pagos Instantáneos"
+      },
+      "summary": {
+        "pt": "Engenheiro de software full stack e Tech Lead, com mais de 5 anos de experiência em tecnologia em bancos (Bradesco e Itaú Unibanco). Lidero um squad de nove pessoas no Pix do next, banco digital do Bradesco, e continuo programando o core em Java. Criei um fluxo de IA com tracing distribuído que aponta a causa raiz de incidentes com cerca de 93% de assertividade em produção. Atuo da descoberta com o negócio à operação, com microsserviços, Kafka, AWS e observabilidade.",
+        "en": "Full-stack software engineer and Tech Lead with 5+ years of technology experience at two major Brazilian banks. Lead a nine-person squad for Pix, Brazil’s instant payment system, and still write its core in Java. Built an AI workflow that points to the root cause of incidents with about 93% accuracy in production.",
+        "es": "Ingeniero de software full stack y Tech Lead, con más de 5 años de experiencia en tecnología en dos grandes bancos brasileños (Bradesco e Itaú Unibanco). Lidero un squad de nueve personas en Pix, el sistema de pagos instantáneos de Brasil, y sigo programando su core en Java. Creé un flujo de IA con trazabilidad distribuida que señala la causa raíz de los incidentes con cerca del 93% de aciertos en producción. Trabajo desde el descubrimiento con el negocio hasta la operación, con microservicios, Kafka, AWS y observabilidad."
+      },
+      "jobs": {
+        "squad": [
+          "lidera",
+          "fluxo",
+          "entregas",
+          "ponta",
+          "ritos",
+          "core"
+        ],
+        "pleno": [
+          "stackspot",
+          "datadog",
+          "testes",
+          "acessibilidade"
+        ],
+        "junior": [
+          "micros",
+          "conta",
+          "workshops",
+          "governanca",
+          "sonar"
+        ],
+        "estagio": [
+          "robo",
+          "legados"
+        ],
+        "aprendiz": [
+          "inicio"
+        ]
+      },
+      "skills": {
+        "lideranca": [
+          "lideranca",
+          "desenho",
+          "refinamento",
+          "agil",
+          "jira",
+          "incidentes",
+          "workshops"
+        ],
+        "linguagens": [
+          "java",
+          "spring",
+          "quarkus",
+          "typescript",
+          "angular",
+          "python",
+          "go"
+        ],
+        "arquitetura": [
+          "microsservicos",
+          "distribuidos",
+          "hexagonal",
+          "eventos",
+          "rest",
+          "microfrontends"
+        ],
+        "nuvem": [
+          "aws",
+          "docker",
+          "kubernetes",
+          "terraform",
+          "cicd"
+        ],
+        "dados": [
+          "kafka",
+          "postgresql",
+          "dynamodb"
+        ],
+        "observabilidade": [
+          "datadog",
+          "grafana",
+          "splunk",
+          "tracing",
+          "sonar",
+          "testes"
+        ],
+        "ia": [
+          "agentes",
+          "rag",
+          "mcp",
+          "spring-ai",
+          "langchain4j",
+          "stackspot"
+        ],
+        "dominio": [
+          "pix",
+          "regulacao",
+          "fraude"
+        ]
+      },
+      "projects": [
+        "quebre-minha-producao",
+        "pix-payments-api"
+      ]
+    },
+    {
+      "id": "backend-java",
+      "file": {
+        "pt": "-backend-java",
+        "en": "-java-backend",
+        "es": "-backend-java"
+      },
+      "name": {
+        "pt": "Backend Java",
+        "en": "Java Backend",
+        "es": "Backend Java"
+      },
+      "about": {
+        "pt": "Core em Java, microsserviços, eventos, qualidade de código e pagamentos.",
+        "en": "Java core, microservices, events, code quality and payments.",
+        "es": "Core en Java, microservicios, eventos, calidad de código y pagos."
+      },
+      "headline": {
+        "pt": "Engenheiro de Software Backend | Java, Spring Boot, Microsserviços, Kafka e AWS",
+        "en": "Backend Software Engineer | Java, Spring Boot, Microservices, Kafka, AWS",
+        "es": "Ingeniero de Software Backend | Java, Spring Boot, Microservicios, Kafka y AWS"
+      },
+      "summary": {
+        "pt": "Engenheiro de software com foco em backend Java e sistemas distribuídos, com mais de 5 anos de experiência em tecnologia em bancos (Bradesco e Itaú Unibanco). Desenvolvo o core em Java do Pix do next, banco digital do Bradesco, onde também lidero tecnicamente um squad de nove pessoas. Experiência com Spring Boot, microsserviços, Kafka e AWS, arquitetura hexagonal e orientada a eventos, testes automatizados e observabilidade com Datadog.",
+        "en": "Software engineer focused on Java backend and distributed systems, with 5+ years of technology experience at two major Brazilian banks. Build the Java core of Pix, Brazil’s instant payment system, and lead its nine-person squad. Experienced with Spring Boot, Kafka, AWS, hexagonal and event-driven architecture.",
+        "es": "Ingeniero de software enfocado en backend Java y sistemas distribuidos, con más de 5 años de experiencia en tecnología en dos grandes bancos brasileños (Bradesco e Itaú Unibanco). Desarrollo el core en Java de Pix, el sistema de pagos instantáneos de Brasil, en next, el banco digital de Bradesco, donde también lidero técnicamente un squad de nueve personas. Experiencia con Spring Boot, microservicios, Kafka y AWS, arquitectura hexagonal y orientada a eventos, pruebas automatizadas y observabilidad con Datadog."
+      },
+      "jobs": {
+        "squad": [
+          "core",
+          "entregas",
+          "fluxo",
+          "lidera",
+          "ponta"
+        ],
+        "pleno": [
+          "testes",
+          "datadog",
+          "stackspot",
+          "repetitivos"
+        ],
+        "junior": [
+          "micros",
+          "sonar",
+          "conta",
+          "workshops",
+          "governanca"
+        ],
+        "estagio": [
+          "robo",
+          "legados"
+        ],
+        "aprendiz": [
+          "inicio"
+        ]
+      },
+      "skills": {
+        "linguagens": [
+          "java",
+          "spring",
+          "quarkus",
+          "go",
+          "gin",
+          "python",
+          "csharp",
+          "dotnet",
+          "typescript",
+          "angular"
+        ],
+        "arquitetura": [
+          "microsservicos",
+          "distribuidos",
+          "hexagonal",
+          "eventos",
+          "ddd",
+          "rest",
+          "serverless"
+        ],
+        "dados": [
+          "kafka",
+          "postgresql",
+          "dynamodb"
+        ],
+        "nuvem": [
+          "aws",
+          "docker",
+          "kubernetes",
+          "terraform",
+          "cicd"
+        ],
+        "observabilidade": [
+          "datadog",
+          "grafana",
+          "prometheus",
+          "splunk",
+          "tracing",
+          "testes"
+        ],
+        "ia": [
+          "agentes",
+          "spring-ai",
+          "langchain4j",
+          "rag",
+          "mcp"
+        ],
+        "dominio": [
+          "pix",
+          "regulacao",
+          "fraude"
+        ]
+      },
+      "projects": [
+        "pix-payments-api",
+        "quebre-minha-producao"
+      ]
+    },
+    {
+      "id": "ia",
+      "file": {
+        "pt": "-ia-observabilidade",
+        "en": "-ai-observability",
+        "es": "-ia-observabilidad"
+      },
+      "name": {
+        "pt": "IA e Observabilidade",
+        "en": "AI and Observability",
+        "es": "IA y Observabilidad"
+      },
+      "about": {
+        "pt": "Agentes de IA em produção, tracing distribuído e adoção de IA nos times.",
+        "en": "AI agents in production, distributed tracing and AI adoption across teams.",
+        "es": "Agentes de IA en producción, trazabilidad distribuida y adopción de IA en los equipos."
+      },
+      "headline": {
+        "pt": "Engenheiro de Software | IA Aplicada, Agentes, RAG, MCP e Observabilidade",
+        "en": "Software Engineer | Applied AI, Agents, RAG, MCP, Observability",
+        "es": "Ingeniero de Software | IA Aplicada, Agentes, RAG, MCP y Observabilidad"
+      },
+      "summary": {
+        "pt": "Engenheiro de software e Tech Lead que aplica IA em sistemas de pagamento em produção, com mais de 5 anos de experiência em tecnologia em bancos (Bradesco e Itaú Unibanco). Criei no Pix do next, banco digital do Bradesco, um fluxo de IA com tracing distribuído que aponta a causa raiz de incidentes com cerca de 93% de assertividade em produção. Antes, impulsionei a adoção da StackSpot AI e do Datadog no Itaú. Experiência com agentes, RAG, MCP, Spring AI e LangChain4j, sobre microsserviços em Java e AWS.",
+        "en": "Software engineer and Tech Lead who applies AI to payment systems, with 5+ years of technology experience at two major Brazilian banks. Built, for Pix, Brazil’s instant payment system, an AI workflow that points to the root cause of incidents with about 93% accuracy in production. Experienced with agents, RAG, MCP and Spring AI.",
+        "es": "Ingeniero de software y Tech Lead que aplica IA en sistemas de pago en producción, con más de 5 años de experiencia en tecnología en dos grandes bancos brasileños (Bradesco e Itaú Unibanco). Creé para Pix, el sistema de pagos instantáneos de Brasil, un flujo de IA con trazabilidad distribuida que señala la causa raíz de los incidentes con cerca del 93% de aciertos en producción. Antes, impulsé la adopción de StackSpot AI y Datadog en Itaú. Experiencia con agentes, RAG, MCP, Spring AI y LangChain4j, sobre microservicios en Java y AWS."
+      },
+      "jobs": {
+        "squad": [
+          "fluxo",
+          "lidera",
+          "entregas",
+          "core",
+          "ponta"
+        ],
+        "pleno": [
+          "stackspot",
+          "datadog",
+          "testes",
+          "repetitivos"
+        ],
+        "junior": [
+          "micros",
+          "sonar",
+          "workshops",
+          "conta"
+        ],
+        "estagio": [
+          "robo",
+          "legados"
+        ],
+        "aprendiz": [
+          "inicio"
+        ]
+      },
+      "skills": {
+        "ia": [
+          "agentes",
+          "llm",
+          "rag",
+          "mcp",
+          "fine-tuning",
+          "spring-ai",
+          "langchain4j",
+          "pytorch",
+          "stackspot"
+        ],
+        "observabilidade": [
+          "tracing",
+          "datadog",
+          "grafana",
+          "prometheus",
+          "splunk",
+          "appdynamics"
+        ],
+        "linguagens": [
+          "java",
+          "spring",
+          "quarkus",
+          "python",
+          "typescript",
+          "angular",
+          "go"
+        ],
+        "arquitetura": [
+          "microsservicos",
+          "distribuidos",
+          "hexagonal",
+          "eventos",
+          "rest"
+        ],
+        "nuvem": [
+          "aws",
+          "docker",
+          "kubernetes",
+          "terraform",
+          "cicd"
+        ],
+        "dados": [
+          "kafka",
+          "postgresql",
+          "dynamodb"
+        ],
+        "dominio": [
+          "pix",
+          "regulacao",
+          "incidentes"
+        ]
+      },
+      "projects": [
+        "quebre-minha-producao",
+        "desmonte-uma-ia"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "squad",
+      "company": "Bradesco",
+      "place": {
+        "pt": "Osasco, SP",
+        "en": "Osasco, Brazil",
+        "es": "Osasco, SP, Brasil"
+      },
+      "date": "2025-10/",
+      "title": {
+        "pt": "Tech Lead e Engenheiro de Software II",
+        "en": "Tech Lead and Software Engineer II",
+        "es": "Tech Lead e Ingeniero de Software II"
+      },
+      "lines": {
+        "lidera": {
+          "pt": "Lidero tecnicamente um squad de nove pessoas (backend, iOS, Android e QA) que implementa as demandas regulatórias do Banco Central no Pix do next, banco digital do Bradesco.",
+          "en": "Lead a nine-person squad (backend, iOS, Android, QA) that delivers the Central Bank of Brazil’s requirements for Pix, the national instant payment system, at next, Bradesco’s digital bank.",
+          "es": "Lidero técnicamente un squad de nueve personas (backend, iOS, Android y QA) que implementa las exigencias regulatorias del Banco Central de Brasil para Pix en next, el banco digital de Bradesco."
+        },
+        "fluxo": {
+          "pt": "Criei um fluxo de IA com tracing distribuído que cobre todos os microsserviços do Pix do next: ele segue o erro entre os serviços, identifica o responsável, analisa o código e sugere a correção na causa raiz, com cerca de 93% de assertividade em produção.",
+          "en": "Built an AI workflow on distributed tracing that covers every Pix microservice at next: it follows an error to the service at fault, analyzes its code and suggests a root-cause fix, with about 93% accuracy in production.",
+          "es": "Creé un flujo de IA con trazabilidad distribuida que cubre todos los microservicios de Pix en next: sigue el error entre los servicios, identifica al responsable, analiza el código y sugiere la corrección en la causa raíz, con cerca del 93% de aciertos en producción."
+        },
+        "entregas": {
+          "pt": "Entreguei com o time o Pix Automático (pagamentos recorrentes com uma única autorização), o MED 2.0 (recuperação de valores em casos de fraude), a majoração de limites e o bloqueio de Pix para operadoras de apostas não autorizadas.",
+          "en": "Shipped with the team recurring payments (Pix Automático), recovery of funds in fraud cases (MED 2.0), limit increases and the blocking of transfers to unauthorized betting operators.",
+          "es": "Entregué con el equipo Pix Automático (pagos recurrentes con una sola autorización), MED 2.0 (recuperación de valores en casos de fraude), el aumento de límites y el bloqueo de Pix a operadores de apuestas no autorizados."
+        },
+        "core": {
+          "pt": "Desenvolvo o core em Java, dividido com outro engenheiro, e alinho as mudanças entre o core e os aplicativos iOS e Android.",
+          "en": "Develop the Java core with one other engineer and align its changes with the iOS and Android apps.",
+          "es": "Desarrollo el core en Java, junto con otro ingeniero, y alineo los cambios entre el core y las aplicaciones iOS y Android."
+        },
+        "ponta": {
+          "pt": "Respondo pelas entregas da descoberta com a área de negócio à sustentação em produção, com desenho da solução, refinamento técnico, testes e implantação.",
+          "en": "Own deliveries end to end: business discovery, solution design, testing, deployment and production support.",
+          "es": "Respondo por las entregas desde el descubrimiento con el área de negocio hasta el soporte en producción, con diseño de la solución, refinamiento técnico, pruebas y despliegue."
+        },
+        "ritos": {
+          "pt": "Lidero as cerimônias ágeis, distribuo o trabalho no Jira e atuo na investigação e mitigação de incidentes.",
+          "en": "Run the agile ceremonies, distribute the work in Jira and take a hands-on part in incident investigation.",
+          "es": "Lidero las ceremonias ágiles, distribuyo el trabajo en Jira y participo en la investigación de incidentes."
+        }
+      }
+    },
+    {
+      "id": "pleno",
+      "company": "Itaú Unibanco",
+      "place": {
+        "pt": "São Paulo, SP",
+        "en": "São Paulo, Brazil",
+        "es": "São Paulo, SP, Brasil"
+      },
+      "date": "2024-08/2025-09",
+      "title": {
+        "pt": "Engenheiro de Software Pleno (Analista de Engenharia de TI Pleno)",
+        "en": "Software Engineer, Mid-Level",
+        "es": "Ingeniero de Software Semi Senior"
+      },
+      "lines": {
+        "stackspot": {
+          "pt": "Impulsionei a adoção da plataforma StackSpot AI na comunidade de Garantias e medi os resultados: velocidade de entrega 15% a 35% maior, com picos de até 50% em tarefas repetitivas.",
+          "en": "Drove the adoption of StackSpot AI across the Collateral engineering community and measured the results: delivery speed up 15% to 35%, with peaks of up to 50% on repetitive tasks.",
+          "es": "Impulsé la adopción de la plataforma StackSpot AI en la comunidad de Garantías y medí los resultados: velocidad de entrega entre un 15% y un 35% mayor, con picos de hasta un 50% en tareas repetitivas."
+        },
+        "datadog": {
+          "pt": "Levei o Datadog aos times da comunidade, com observabilidade de microfrontends e microsserviços: tempo médio de resolução (MTTR) 20% a 50% menor e tempo até a primeira hipótese útil 30% a 60% menor.",
+          "en": "Brought Datadog to the community’s teams: mean time to resolution (MTTR) down 20% to 50% and time to the first useful hypothesis down 30% to 60%.",
+          "es": "Llevé Datadog a los equipos de la comunidad, con observabilidad de microfrontends y microservicios: tiempo medio de resolución (MTTR) entre un 20% y un 50% menor y primera hipótesis útil entre un 30% y un 60% más rápida."
+        },
+        "testes": {
+          "pt": "Elevei a cobertura de testes em 5 a 20 pontos percentuais (até 5 onde já era alta) e reduzi o tempo de execução dos testes unitários em 30% a 60%.",
+          "en": "Raised test coverage 5 to 20 percentage points (up to 5 if already high) and cut unit test time 30% to 60%.",
+          "es": "Elevé la cobertura de pruebas entre 5 y 20 puntos porcentuales (hasta 5 donde ya era alta) y reduje el tiempo de ejecución de las pruebas unitarias entre un 30% y un 60%."
+        },
+        "repetitivos": {
+          "pt": "Reduzi em 50% a 75% o esforço com testes repetitivos (mocks, fixtures, CRUD e DTOs) e aumentei em 20% a 45% a eficiência em tarefas de apoio.",
+          "en": "Cut the effort spent on repetitive tests (mocks, fixtures, CRUD, DTOs) by 50% to 75%.",
+          "es": "Reduje entre un 50% y un 75% el esfuerzo en pruebas repetitivas (mocks, fixtures, CRUD y DTO) y aumenté entre un 20% y un 45% la eficiencia en tareas de apoyo."
+        },
+        "acessibilidade": {
+          "pt": "Ministrei workshop de acessibilidade em microfrontends e fui reconhecido como o analista com mais badges de conhecimento da comunidade.",
+          "en": "Taught a workshop on accessibility and was recognized as the analyst with the most knowledge badges in the community.",
+          "es": "Impartí un taller de accesibilidad en microfrontends y fui reconocido como el analista con más insignias de conocimiento de la comunidad."
+        }
+      }
+    },
+    {
+      "id": "junior",
+      "company": "Itaú Unibanco",
+      "place": {
+        "pt": "São Paulo, SP",
+        "en": "São Paulo, Brazil",
+        "es": "São Paulo, SP, Brasil"
+      },
+      "date": "2023-09/2024-08",
+      "title": {
+        "pt": "Engenheiro de Software Júnior (Analista de Engenharia de TI Júnior)",
+        "en": "Software Engineer, Junior",
+        "es": "Ingeniero de Software Junior"
+      },
+      "lines": {
+        "micros": {
+          "pt": "Desenvolvi e evoluí microsserviços em Java e cargas serverless na AWS (Lambda e Glue com Python), em arquiteturas resilientes e orientadas a eventos.",
+          "en": "Built event-driven Java microservices and serverless workloads on AWS (Lambda, and Glue with Python).",
+          "es": "Desarrollé y evolucioné microservicios en Java y cargas serverless en AWS (Lambda y Glue con Python), en arquitecturas resilientes y orientadas a eventos."
+        },
+        "sonar": {
+          "pt": "Mantive 100% de aprovação nos quality gates do SonarQube, com testes integrados, e me tornei referência técnica em arquitetura hexagonal.",
+          "en": "Kept a 100% pass rate on SonarQube quality gates and became a reference for hexagonal architecture.",
+          "es": "Mantuve un 100% de aprobación en los quality gates de SonarQube, con pruebas de integración, y me convertí en referente técnico en arquitectura hexagonal."
+        },
+        "conta": {
+          "pt": "Liderei a implantação da conta de Garantias em produção, da prontidão operacional às primeiras entregas.",
+          "en": "Led the production rollout of the Collateral account and supported its first releases.",
+          "es": "Lideré la puesta en producción de la cuenta de Garantías, desde la preparación hasta las primeras entregas."
+        },
+        "governanca": {
+          "pt": "Fui ponto focal de governança da comunidade de Garantias: defini e disseminei os padrões da plataforma 360I para microfrontends.",
+          "en": "Defined and spread platform standards for microfrontends as governance focal point of the community.",
+          "es": "Fui punto focal de gobernanza de la comunidad de Garantías: definí y difundí los estándares de la plataforma 360I para microfrontends."
+        },
+        "workshops": {
+          "pt": "Conduzi workshops para mais de 100 pessoas e habilitei vários times com padrões reutilizáveis.",
+          "en": "Led workshops for more than 100 people, equipping several teams with reusable standards.",
+          "es": "Conduje talleres para más de 100 personas y habilité a varios equipos con estándares reutilizables."
+        }
+      }
+    },
+    {
+      "id": "estagio",
+      "company": "Itaú Unibanco",
+      "place": {
+        "pt": "São Paulo, SP",
+        "en": "São Paulo, Brazil",
+        "es": "São Paulo, SP, Brasil"
+      },
+      "date": "2022-03/2023-09",
+      "title": {
+        "pt": "Estagiário de Tecnologia (automação e backend)",
+        "en": "Technology Intern, Automation and Backend",
+        "es": "Pasante de Tecnología (automatización y backend)"
+      },
+      "lines": {
+        "robo": {
+          "pt": "Desenvolvi e coloquei em produção um robô de ressarcimento em RPA (Automation Anywhere) que automatizou trabalho manual equivalente ao de cerca de 300 pessoas e contribuiu para o prêmio PQFD (Pessoas que Fazem a Diferença).",
+          "en": "Shipped a refunds robot (RPA, Automation Anywhere) that did manual work equivalent to about 300 people.",
+          "es": "Desarrollé y puse en producción un robot de reembolsos en RPA (Automation Anywhere) que automatizó un trabajo manual equivalente al de cerca de 300 personas y contribuyó al premio PQFD (Personas que Hacen la Diferencia)."
+        },
+        "legados": {
+          "pt": "Sustentei e evoluí sistemas legados em produção e passei a atuar também em backend e APIs.",
+          "en": "Maintained legacy systems in production and expanded into backend and API development.",
+          "es": "Mantuve y mejoré sistemas legados en producción y pasé a trabajar también en backend y APIs."
+        }
+      }
+    },
+    {
+      "id": "aprendiz",
+      "company": "Itaú Unibanco",
+      "place": {
+        "pt": "São Paulo, SP",
+        "en": "São Paulo, Brazil",
+        "es": "São Paulo, SP, Brasil"
+      },
+      "date": "2021-03/2022-02",
+      "title": {
+        "pt": "Jovem Aprendiz (Automação Sustentada)",
+        "en": "Apprentice, Automation",
+        "es": "Aprendiz (Automatización)"
+      },
+      "lines": {
+        "inicio": {
+          "pt": "Migrei de dados e operações para automação e venci (1º lugar) o hackathon Hacka DOV como desenvolvedor.",
+          "en": "Moved from operations into automation and won 1st place in the Hacka DOV hackathon as a developer.",
+          "es": "Pasé de datos y operaciones a automatización y gané (1.er lugar) el hackathon Hacka DOV como desarrollador."
+        }
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "quebre-minha-producao",
+      "name": {
+        "pt": "Quebre minha produção",
+        "en": "Break My Production",
+        "es": "Rompe mi producción"
+      },
+      "url": "https://github.com/guifami/break-my-prod-api",
+      "text": {
+        "pt": "Loja em Java que falha de verdade e agentes de IA que investigam ao vivo, com métricas e código. O modelo só recebe ferramentas de leitura, e nada é corrigido sem aprovação humana. Java, Spring AI, RAG, MCP, fine-tuning, PostgreSQL, Prometheus, Docker e Angular.",
+        "en": "AI agents investigate live failures of a Java shop, and every fix needs human approval. Java, Spring AI, RAG, MCP, fine-tuning, PostgreSQL, Docker.",
+        "es": "Una tienda en Java que falla de verdad y agentes de IA que la investigan en vivo, con métricas y código. El modelo solo recibe herramientas de lectura, y nada se corrige sin aprobación humana. Java, Spring AI, RAG, MCP, fine-tuning, PostgreSQL, Prometheus, Docker y Angular."
+      }
+    },
+    {
+      "id": "pix-payments-api",
+      "name": {
+        "pt": "PIX Payments",
+        "en": "PIX Payments",
+        "es": "PIX Payments"
+      },
+      "url": "https://github.com/guifami/pix-payments-api",
+      "text": {
+        "pt": "API de contas, chaves e pagamentos Pix em Go, com arquitetura hexagonal, DDD, PostgreSQL e Kafka.",
+        "en": "Pix accounts, keys and payments API in Go, with hexagonal architecture, DDD, PostgreSQL and Kafka.",
+        "es": "API de cuentas, claves y pagos Pix en Go, con arquitectura hexagonal, DDD, PostgreSQL y Kafka."
+      }
+    },
+    {
+      "id": "desmonte-uma-ia",
+      "name": {
+        "pt": "Desmonte uma IA",
+        "en": "Take Apart an AI",
+        "es": "Desarma una IA"
+      },
+      "url": "https://github.com/guifami/take-apart-ai-web",
+      "text": {
+        "pt": "Rede neural de 115.584 parâmetros treinada em PyTorch, com inferência em TypeScript puro no navegador e cada peça visível em 3D. Python, PyTorch, TypeScript, Angular, Three.js e Docker.",
+        "en": "Neural network with 115,584 parameters, trained in PyTorch, that runs in the browser in plain TypeScript.",
+        "es": "Red neuronal de 115.584 parámetros entrenada en PyTorch, con inferencia en TypeScript puro en el navegador y cada pieza visible en 3D. Python, PyTorch, TypeScript, Angular, Three.js y Docker."
+      }
+    }
+  ],
+  "studies": [
+    {
+      "id": "insper",
+      "school": {
+        "pt": "Insper, Programa Avançado em Transformação Digital",
+        "en": "Insper",
+        "es": "Insper, Programa Avanzado en Transformación Digital"
+      },
+      "date": "2026-06/2027-12",
+      "title": {
+        "pt": "Pós-graduação lato sensu em Transformação Digital (em andamento)",
+        "en": "Postgraduate Program in Digital Transformation (in progress)",
+        "es": "Posgrado lato sensu en Transformación Digital (en curso)"
+      }
+    },
+    {
+      "id": "mit",
+      "school": {
+        "pt": "MIT Professional Education",
+        "en": "MIT Professional Education",
+        "es": "MIT Professional Education"
+      },
+      "date": "2026-03/2026-05",
+      "title": {
+        "pt": "Professional Certificate em Leadership & Innovation (68 horas, on-line)",
+        "en": "Professional Certificate, Leadership & Innovation",
+        "es": "Professional Certificate en Leadership & Innovation (68 horas, en línea)"
+      }
+    },
+    {
+      "id": "uscs",
+      "school": {
+        "pt": "Universidade Municipal de São Caetano do Sul (USCS)",
+        "en": "Universidade Municipal de São Caetano do Sul",
+        "es": "Universidade Municipal de São Caetano do Sul (USCS)"
+      },
+      "date": "2023-01/2026-06",
+      "title": {
+        "pt": "Bacharelado em Ciência da Computação",
+        "en": "Bachelor’s in Computer Science",
+        "es": "Licenciatura (Bacharelado) en Ciencias de la Computación"
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "pt": "AWS Certified Solutions Architect – Associate, Amazon Web Services",
+      "en": "AWS Certified Solutions Architect – Associate",
+      "es": "AWS Certified Solutions Architect – Associate, Amazon Web Services"
+    },
+    {
+      "pt": "AWS Certified Cloud Practitioner, Amazon Web Services",
+      "en": "AWS Certified Cloud Practitioner",
+      "es": "AWS Certified Cloud Practitioner, Amazon Web Services"
+    },
+    {
+      "pt": "Arquitetura de Soluções Expert e RPA Automation Anywhere Expert, Itaú Unibanco",
+      "en": "Itaú Solutions Architecture Expert",
+      "es": "Arquitectura de Soluciones Expert y RPA Automation Anywhere Expert, Itaú Unibanco"
+    }
+  ],
+  "languages": {
+    "pt": "Português (nativo), inglês (profissional), espanhol (profissional)",
+    "en": "Portuguese (native), English (professional working proficiency), Spanish (professional working proficiency)",
+    "es": "Portugués (nativo), inglés (profesional), español (profesional)"
+  },
+  "groups": {
+    "lideranca": {
+      "pt": "Liderança e entrega",
+      "en": "Leadership",
+      "es": "Liderazgo y entrega"
+    },
+    "linguagens": {
+      "pt": "Linguagens e frameworks",
+      "en": "Languages and frameworks",
+      "es": "Lenguajes y frameworks"
+    },
+    "arquitetura": {
+      "pt": "Arquitetura",
+      "en": "Architecture",
+      "es": "Arquitectura"
+    },
+    "nuvem": {
+      "pt": "Nuvem e infraestrutura",
+      "en": "Cloud",
+      "es": "Nube e infraestructura"
+    },
+    "dados": {
+      "pt": "Mensageria e bancos de dados",
+      "en": "Data and messaging",
+      "es": "Mensajería y bases de datos"
+    },
+    "observabilidade": {
+      "pt": "Observabilidade e qualidade",
+      "en": "Observability and quality",
+      "es": "Observabilidad y calidad"
+    },
+    "ia": {
+      "pt": "IA aplicada",
+      "en": "Applied AI",
+      "es": "IA aplicada"
+    },
+    "dominio": {
+      "pt": "Domínio de negócio",
+      "en": "Domain",
+      "es": "Dominio de negocio"
+    }
+  },
+  "terms": {
+    "lideranca": {
+      "pt": "liderança técnica",
+      "en": "technical leadership",
+      "es": "liderazgo técnico"
+    },
+    "desenho": {
+      "pt": "desenho de soluções",
+      "en": "solution design",
+      "es": "diseño de soluciones"
+    },
+    "refinamento": {
+      "pt": "refinamento técnico",
+      "en": "refinement",
+      "es": "refinamiento técnico"
+    },
+    "agil": {
+      "pt": "metodologias ágeis",
+      "en": "agile",
+      "es": "metodologías ágiles"
+    },
+    "jira": {
+      "pt": "Jira",
+      "en": "Jira",
+      "es": "Jira"
+    },
+    "incidentes": {
+      "pt": "investigação de incidentes",
+      "en": "incident response",
+      "es": "investigación de incidentes"
+    },
+    "workshops": {
+      "pt": "condução de workshops",
+      "en": "workshops",
+      "es": "conducción de talleres"
+    },
+    "java": {
+      "pt": "Java",
+      "en": "Java",
+      "es": "Java"
+    },
+    "spring": {
+      "pt": "Spring Boot",
+      "en": "Spring Boot",
+      "es": "Spring Boot"
+    },
+    "quarkus": {
+      "pt": "Quarkus",
+      "en": "Quarkus",
+      "es": "Quarkus"
+    },
+    "typescript": {
+      "pt": "TypeScript",
+      "en": "TypeScript",
+      "es": "TypeScript"
+    },
+    "angular": {
+      "pt": "Angular",
+      "en": "Angular",
+      "es": "Angular"
+    },
+    "python": {
+      "pt": "Python",
+      "en": "Python",
+      "es": "Python"
+    },
+    "go": {
+      "pt": "Go (Golang)",
+      "en": "Go",
+      "es": "Go (Golang)"
+    },
+    "gin": {
+      "pt": "Gin",
+      "en": "Gin",
+      "es": "Gin"
+    },
+    "csharp": {
+      "pt": "C#",
+      "en": "C#",
+      "es": "C#"
+    },
+    "dotnet": {
+      "pt": ".NET",
+      "en": ".NET",
+      "es": ".NET"
+    },
+    "microsservicos": {
+      "pt": "microsserviços",
+      "en": "microservices",
+      "es": "microservicios"
+    },
+    "distribuidos": {
+      "pt": "sistemas distribuídos",
+      "en": "distributed systems",
+      "es": "sistemas distribuidos"
+    },
+    "hexagonal": {
+      "pt": "arquitetura hexagonal",
+      "en": "hexagonal",
+      "es": "arquitectura hexagonal"
+    },
+    "eventos": {
+      "pt": "arquitetura orientada a eventos",
+      "en": "event-driven",
+      "es": "arquitectura orientada a eventos"
+    },
+    "ddd": {
+      "pt": "Domain-Driven Design (DDD)",
+      "en": "DDD",
+      "es": "Domain-Driven Design (DDD)"
+    },
+    "rest": {
+      "pt": "APIs REST",
+      "en": "REST APIs",
+      "es": "APIs REST"
+    },
+    "serverless": {
+      "pt": "serverless",
+      "en": "serverless",
+      "es": "serverless"
+    },
+    "microfrontends": {
+      "pt": "microfrontends",
+      "en": "microfrontends",
+      "es": "microfrontends"
+    },
+    "aws": {
+      "pt": "AWS (Lambda, API Gateway, ECS, EKS, S3, SQS, SNS, RDS, DynamoDB, Glue, CloudWatch)",
+      "en": "AWS (Lambda, API Gateway, ECS, EKS, S3, SQS, SNS, RDS)",
+      "es": "AWS (Lambda, API Gateway, ECS, EKS, S3, SQS, SNS, RDS, DynamoDB, Glue, CloudWatch)"
+    },
+    "docker": {
+      "pt": "Docker",
+      "en": "Docker",
+      "es": "Docker"
+    },
+    "kubernetes": {
+      "pt": "Kubernetes",
+      "en": "Kubernetes",
+      "es": "Kubernetes"
+    },
+    "terraform": {
+      "pt": "Terraform",
+      "en": "Terraform",
+      "es": "Terraform"
+    },
+    "cicd": {
+      "pt": "CI/CD",
+      "en": "CI/CD",
+      "es": "CI/CD"
+    },
+    "kafka": {
+      "pt": "Apache Kafka",
+      "en": "Kafka",
+      "es": "Apache Kafka"
+    },
+    "postgresql": {
+      "pt": "PostgreSQL",
+      "en": "PostgreSQL",
+      "es": "PostgreSQL"
+    },
+    "dynamodb": {
+      "pt": "DynamoDB",
+      "en": "DynamoDB",
+      "es": "DynamoDB"
+    },
+    "datadog": {
+      "pt": "Datadog",
+      "en": "Datadog",
+      "es": "Datadog"
+    },
+    "grafana": {
+      "pt": "Grafana",
+      "en": "Grafana",
+      "es": "Grafana"
+    },
+    "prometheus": {
+      "pt": "Prometheus",
+      "en": "Prometheus",
+      "es": "Prometheus"
+    },
+    "splunk": {
+      "pt": "Splunk",
+      "en": "Splunk",
+      "es": "Splunk"
+    },
+    "appdynamics": {
+      "pt": "AppDynamics",
+      "en": "AppDynamics",
+      "es": "AppDynamics"
+    },
+    "tracing": {
+      "pt": "tracing distribuído",
+      "en": "distributed tracing",
+      "es": "trazabilidad distribuida (tracing)"
+    },
+    "sonar": {
+      "pt": "SonarQube",
+      "en": "SonarQube",
+      "es": "SonarQube"
+    },
+    "testes": {
+      "pt": "testes unitários e de integração",
+      "en": "automated testing",
+      "es": "pruebas unitarias y de integración"
+    },
+    "agentes": {
+      "pt": "agentes de IA",
+      "en": "AI agents",
+      "es": "agentes de IA"
+    },
+    "llm": {
+      "pt": "modelos de linguagem (LLMs)",
+      "en": "LLMs",
+      "es": "modelos de lenguaje (LLM)"
+    },
+    "rag": {
+      "pt": "RAG (Retrieval-Augmented Generation)",
+      "en": "RAG",
+      "es": "RAG (Retrieval-Augmented Generation)"
+    },
+    "mcp": {
+      "pt": "MCP (Model Context Protocol)",
+      "en": "MCP",
+      "es": "MCP (Model Context Protocol)"
+    },
+    "fine-tuning": {
+      "pt": "fine-tuning",
+      "en": "fine-tuning",
+      "es": "fine-tuning"
+    },
+    "spring-ai": {
+      "pt": "Spring AI",
+      "en": "Spring AI",
+      "es": "Spring AI"
+    },
+    "langchain4j": {
+      "pt": "LangChain4j",
+      "en": "LangChain4j",
+      "es": "LangChain4j"
+    },
+    "pytorch": {
+      "pt": "PyTorch",
+      "en": "PyTorch",
+      "es": "PyTorch"
+    },
+    "stackspot": {
+      "pt": "StackSpot AI",
+      "en": "StackSpot AI",
+      "es": "StackSpot AI"
+    },
+    "pix": {
+      "pt": "Pix e pagamentos instantâneos",
+      "en": "Pix and instant payments",
+      "es": "Pix y pagos instantáneos"
+    },
+    "regulacao": {
+      "pt": "demandas regulatórias do Banco Central",
+      "en": "Central Bank regulatory requirements",
+      "es": "exigencias regulatorias del Banco Central"
+    },
+    "fraude": {
+      "pt": "recuperação de valores em fraudes (MED)",
+      "en": "recovery of funds in fraud cases (MED)",
+      "es": "recuperación de valores en fraudes (MED)"
+    }
+  }
+}

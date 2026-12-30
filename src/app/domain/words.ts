@@ -76,17 +76,21 @@ const pt = {
     title: 'Vamos conversar?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Escreva um e-mail para mim', subject: 'Assunto', body: 'Mensagem', topic: 'Contato pelo site', send: 'Enviar e-mail', gmail: 'Enviar pelo Gmail',
     opened: 'Seu e-mail abriu com a mensagem pronta: é só confirmar o envio. Se nada abriu, use o Gmail ou escreva para', note: 'A mensagem sai do seu próprio e-mail, para',
   },
-  vacancy: {
-    title: 'Cole sua vaga', hint: 'Cole a descrição da vaga e veja o que bate com o meu perfil. A conta é feita aqui, no seu navegador, e nada é enviado.', field: 'Descrição da vaga', run: 'Comparar', met: 'Atendido', partial: 'Parcial', missing: 'Não encontrei no meu perfil', empty: 'Não reconheci nenhum requisito nesse texto. Tente colar a lista de requisitos.', evidence: 'Onde', none: 'Nada nesta lista.',
+  page: {
+    nav: { profile: 'Perfil', brief: '30 segundos', cv: 'Currículo', game: 'Versão jogável' },
+    results: 'Resultados', case: 'Estudo de caso', team: 'Liderança', deliveries: 'Entregas com o time', career: 'Trajetória', skills: 'Tecnologias', projects: 'Projetos', education: 'Formação', certificates: 'Certificações', awards: 'Reconhecimentos', languages: 'Idiomas', contact: 'Contato',
+    code: 'Código', site: 'Projeto no ar', repos: 'Ver todos os repositórios no GitHub', verify: 'Conferir', platform: 'Dados e infraestrutura',
+    place: 'São Caetano do Sul, SP', email: 'E-mail', download: 'Baixar currículo', full: 'Perfil completo', reading: 'Ler o perfil completo',
+    choose: 'A mesma experiência em três versões. Escolha a mais próxima da vaga e baixe em PDF ou Word.', others: 'Em outros idiomas', preview: 'Prévia', as: (version: string, kind: string) => `Baixar a versão ${version} em ${kind}`,
+    music: 'Música', musicText: 'Aos 9 anos, eu era o baixista da dupla Gui e Rafa: Programa do Jô, Raul Gil, Ratinho e três edições do Teleton. Ainda toco, hoje mais piano e baixo, na igreja.',
   },
-  page: { title: 'Currículo', results: 'Três resultados', projects: 'Projetos pessoais', career: 'Trajetória', education: 'Formação', skills: 'Habilidades técnicas', contact: 'Contato', pdf: 'Baixar em PDF', print: 'Imprimir', game: 'Conhecer a versão jogável', place: 'São Caetano do Sul, SP', music: 'Antes do código', musicText: 'Aos 9 anos, eu era o baixista da dupla Gui e Rafa: Programa do Jô, Raul Gil, Ratinho e três edições do Teleton. Ainda toco, hoje mais piano e baixo, na igreja.' },
-  results: [
-    ['cerca de 93%', 'de assertividade em produção no fluxo de IA que segue um erro entre os microsserviços do Pix e sugere a correção', 'incidente'],
-    ['cerca de 300 pessoas', 'é o trabalho manual equivalente ao que um robô de ressarcimento passou a fazer no Itaú', 'estagio'],
-    ['de 15% a 35%', 'mais rápidas ficaram as entregas da comunidade de Garantias com a StackSpot AI', 'pleno'],
-  ] as readonly (readonly [string, string, string])[],
   missing: { title: 'Este cabo não está plugado em nada', text: 'O endereço que você abriu não existe. O resto do show continua.', back: 'Voltar ao começo' },
-  meta: { title: 'Guilherme Ruiz, Tech Lead no Pix: um currículo jogável', about: 'Role a página e atravesse a vida de Guilherme Ruiz: do primeiro violão, aos 5 anos, à TV, ao Itaú e ao Pix do next, no Bradesco.', resumeTitle: 'Currículo de Guilherme Ruiz, Tech Lead e engenheiro de software', resumeAbout: 'Tech Lead e engenheiro de software no Pix do next, Bradesco. Cargo, resultados, projetos, formação e contato em 30 segundos.' },
+  meta: {
+    game: ['Guilherme Ruiz, Tech Lead no Pix: um currículo jogável', 'Role a página e atravesse a vida de Guilherme Ruiz: do primeiro violão, aos 5 anos, à TV, ao Itaú e ao Pix do next, no Bradesco.'],
+    profile: ['Guilherme Ruiz da Silva, Tech Lead e engenheiro de software no Pix', 'Resultados, liderança, trajetória, projetos e formação de Guilherme Ruiz da Silva, Tech Lead no Pix do next, banco digital do Bradesco.'],
+    brief: ['Guilherme Ruiz em 30 segundos: Tech Lead no Pix', 'Cargo, resultados, trajetória, formação e contato de Guilherme Ruiz, Tech Lead e engenheiro de software no Bradesco, em uma página.'],
+    cv: ['Currículo de Guilherme Ruiz da Silva, Tech Lead e engenheiro de software', 'Currículo em PDF e Word, nas versões Tech Lead, Backend Java e IA e observabilidade, em português, inglês e espanhol.'],
+  } as Readonly<Record<'game' | 'profile' | 'brief' | 'cv', readonly [string, string]>>,
 };
 export type WordBook = typeof pt;
 
@@ -165,17 +169,21 @@ const en: WordBook = {
     title: 'Shall we talk?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Write me an email', subject: 'Subject', body: 'Message', topic: 'Contact from your site', send: 'Send email', gmail: 'Send with Gmail',
     opened: 'Your email app opened with the message ready: just confirm it. If nothing opened, use Gmail or write to', note: 'The message goes from your own email, to',
   },
-  vacancy: {
-    title: 'Paste your job post', hint: 'Paste a job description and see what matches my profile. It is worked out right here in your browser, and nothing is sent.', field: 'Job description', run: 'Compare', met: 'Covered', partial: 'Partly', missing: 'Not found in my profile', empty: 'I did not recognise any requirement in that text. Try pasting the list of requirements.', evidence: 'Where', none: 'Nothing here.',
+  page: {
+    nav: { profile: 'Profile', brief: '30 seconds', cv: 'Résumé', game: 'Playable version' },
+    results: 'Results', case: 'Case study', team: 'Leadership', deliveries: 'Shipped with the team', career: 'Experience', skills: 'Technologies', projects: 'Projects', education: 'Education', certificates: 'Certifications', awards: 'Recognition', languages: 'Languages', contact: 'Contact',
+    code: 'Code', site: 'Live project', repos: 'See all repositories on GitHub', verify: 'Verify', platform: 'Data and infrastructure',
+    place: 'São Caetano do Sul, Brazil', email: 'Email', download: 'Download résumé', full: 'Full profile', reading: 'Read the full profile',
+    choose: 'The same experience in three versions. Pick the one closest to the role, and download it as PDF or Word.', others: 'In other languages', preview: 'Preview', as: (version, kind) => `Download the ${version} version as ${kind}`,
+    music: 'Music', musicText: 'At 9, I was the bass player in the duo Gui e Rafa, on TV shows such as Programa do Jô, Raul Gil and Ratinho, and in three editions of Brazil’s Telethon. I still play, mostly piano and bass, at church.',
   },
-  page: { title: 'Résumé', results: 'Three results', projects: 'Personal projects', career: 'Career', education: 'Education', skills: 'Technical skills', contact: 'Contact', pdf: 'Download PDF', print: 'Print', game: 'See the playable version', place: 'São Caetano do Sul, Brazil', music: 'Before the code', musicText: 'At 9, I was the bass player in the duo Gui e Rafa, on TV shows such as Programa do Jô, Raul Gil and Ratinho, and in three editions of Brazil’s Telethon. I still play, mostly piano and bass, at church.' },
-  results: [
-    ['about 93%', 'right in production: the AI flow that follows an error across the Pix microservices and suggests the fix', 'incidente'],
-    ['about 300 people', 'worth of manual work was taken over by a refunds robot at Itaú Unibanco', 'estagio'],
-    ['15% to 35%', 'faster deliveries in the Collateral community with StackSpot AI', 'pleno'],
-  ],
   missing: { title: 'This cable is not plugged into anything', text: 'The address you opened does not exist. The rest of the show goes on.', back: 'Back to the start' },
-  meta: { title: 'Guilherme Ruiz, Tech Lead for Pix: a playable résumé', about: 'Scroll through the life of Guilherme Ruiz: from his first guitar at 5 to Brazilian TV, Itaú Unibanco and Pix, Brazil’s instant payments, at Bradesco’s next.', resumeTitle: 'Résumé of Guilherme Ruiz, Tech Lead and software engineer', resumeAbout: 'Tech Lead and software engineer for Pix at next, Bradesco. Role, results, projects, education and contact in 30 seconds.' },
+  meta: {
+    game: ['Guilherme Ruiz, Tech Lead for Pix: a playable résumé', 'Scroll through the life of Guilherme Ruiz: from his first guitar at 5 to Brazilian TV, Itaú Unibanco and Pix, Brazil’s instant payments, at Bradesco’s next.'],
+    profile: ['Guilherme Ruiz da Silva, Tech Lead and software engineer for Pix', 'Results, leadership, experience, projects and education of Guilherme Ruiz da Silva, Tech Lead for Pix at next, Bradesco’s digital bank in Brazil.'],
+    brief: ['Guilherme Ruiz in 30 seconds: Tech Lead for Pix', 'Role, results, experience, education and contact of Guilherme Ruiz, Tech Lead and software engineer at Bradesco, on one page.'],
+    cv: ['Résumé of Guilherme Ruiz da Silva, Tech Lead and software engineer', 'Résumé in PDF and Word, in three versions: Tech Lead, Java Backend, and AI and observability. In English, Portuguese and Spanish.'],
+  },
 };
 
 const es: WordBook = {
@@ -253,17 +261,21 @@ const es: WordBook = {
     title: '¿Conversamos?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Escríbeme un correo', subject: 'Asunto', body: 'Mensaje', topic: 'Contacto desde el sitio', send: 'Enviar correo', gmail: 'Enviar con Gmail',
     opened: 'Tu correo se abrió con el mensaje listo: solo confirma el envío. Si no se abrió nada, usa Gmail o escribe a', note: 'El mensaje sale de tu propio correo, hacia',
   },
-  vacancy: {
-    title: 'Pega tu vacante', hint: 'Pega la descripción del puesto y mira qué coincide con mi perfil. La cuenta se hace aquí, en tu navegador, y no se envía nada.', field: 'Descripción del puesto', run: 'Comparar', met: 'Cumplido', partial: 'Parcial', missing: 'No lo encontré en mi perfil', empty: 'No reconocí ningún requisito en ese texto. Prueba a pegar la lista de requisitos.', evidence: 'Dónde', none: 'Nada en esta lista.',
+  page: {
+    nav: { profile: 'Perfil', brief: '30 segundos', cv: 'Currículum', game: 'Versión jugable' },
+    results: 'Resultados', case: 'Caso de estudio', team: 'Liderazgo', deliveries: 'Entregas con el equipo', career: 'Trayectoria', skills: 'Tecnologías', projects: 'Proyectos', education: 'Formación', certificates: 'Certificaciones', awards: 'Reconocimientos', languages: 'Idiomas', contact: 'Contacto',
+    code: 'Código', site: 'Proyecto en línea', repos: 'Ver todos los repositorios en GitHub', verify: 'Verificar', platform: 'Datos e infraestructura',
+    place: 'São Caetano do Sul, Brasil', email: 'Correo', download: 'Descargar currículum', full: 'Perfil completo', reading: 'Leer el perfil completo',
+    choose: 'La misma experiencia en tres versiones. Elige la más cercana al puesto y descárgala en PDF o Word.', others: 'En otros idiomas', preview: 'Vista previa', as: (version, kind) => `Descargar la versión ${version} en ${kind}`,
+    music: 'Música', musicText: 'A los 9 años yo era el bajista del dúo Gui e Rafa, en programas de TV como Programa do Jô, Raul Gil y Ratinho, y en tres ediciones del Teletón. Todavía toco, hoy más piano y bajo, en la iglesia.',
   },
-  page: { title: 'Currículum', results: 'Tres resultados', projects: 'Proyectos personales', career: 'Trayectoria', education: 'Formación', skills: 'Habilidades técnicas', contact: 'Contacto', pdf: 'Descargar en PDF', print: 'Imprimir', game: 'Conocer la versión jugable', place: 'São Caetano do Sul, Brasil', music: 'Antes del código', musicText: 'A los 9 años yo era el bajista del dúo Gui e Rafa, en programas de TV como Programa do Jô, Raul Gil y Ratinho, y en tres ediciones del Teletón. Todavía toco, hoy más piano y bajo, en la iglesia.' },
-  results: [
-    ['cerca del 93%', 'de aciertos en producción tiene el flujo de IA que sigue un error entre los microservicios de Pix y sugiere la corrección', 'incidente'],
-    ['unas 300 personas', 'es el trabajo manual equivalente al que pasó a hacer un robot de reembolsos en Itaú Unibanco', 'estagio'],
-    ['entre 15% y 35%', 'más rápidas fueron las entregas de la comunidad de Garantías con StackSpot AI', 'pleno'],
-  ],
   missing: { title: 'Este cable no está enchufado a nada', text: 'La dirección que abriste no existe. El resto del show continúa.', back: 'Volver al principio' },
-  meta: { title: 'Guilherme Ruiz, Tech Lead en Pix: un currículum jugable', about: 'Desliza la página y recorre la vida de Guilherme Ruiz: de la primera guitarra, a los 5 años, a la TV, a Itaú Unibanco y al Pix de next, en Bradesco.', resumeTitle: 'Currículum de Guilherme Ruiz, Tech Lead e ingeniero de software', resumeAbout: 'Tech Lead e ingeniero de software en Pix de next, Bradesco. Cargo, resultados, proyectos, formación y contacto en 30 segundos.' },
+  meta: {
+    game: ['Guilherme Ruiz, Tech Lead en Pix: un currículum jugable', 'Desliza la página y recorre la vida de Guilherme Ruiz: de la primera guitarra, a los 5 años, a la TV, a Itaú Unibanco y al Pix de next, en Bradesco.'],
+    profile: ['Guilherme Ruiz da Silva, Tech Lead e ingeniero de software en Pix', 'Resultados, liderazgo, trayectoria, proyectos y formación de Guilherme Ruiz da Silva, Tech Lead en Pix de next, el banco digital de Bradesco en Brasil.'],
+    brief: ['Guilherme Ruiz en 30 segundos: Tech Lead en Pix', 'Cargo, resultados, trayectoria, formación y contacto de Guilherme Ruiz, Tech Lead e ingeniero de software en Bradesco, en una página.'],
+    cv: ['Currículum de Guilherme Ruiz da Silva, Tech Lead e ingeniero de software', 'Currículum en PDF y Word, en las versiones Tech Lead, Backend Java e IA y observabilidad, en español, portugués e inglés.'],
+  },
 };
 
 export const WORDS: Readonly<Record<Language, WordBook>> = { pt, en, es };

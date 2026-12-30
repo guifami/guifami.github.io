@@ -1,0 +1,37 @@
+/* A desk: what to choose on the left, and the paper of the chosen résumé on the right. */
+:host { background: #eef2f4; }
+main { display: grid; grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(2rem, 6vh, 4rem); }
+.desk { position: sticky; top: 7rem; }
+header p { margin-top: 0.9rem; font-size: 1.08rem; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.versions { margin-top: 1.8rem; border-top: 1px solid var(--pen); }
+.versions li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.2rem; align-items: center; padding: 0.95rem 0 1rem; border-bottom: 1px solid #c9d3d9; }
+.versions h2 { font: 620 1.22rem/1.2 var(--sign); font-stretch: 102%; letter-spacing: -0.01em; }
+.versions h2 a { text-decoration: none; }
+/* The whole line chooses; the two files stay above it. */
+.versions h2 a::after { content: ''; position: absolute; inset: 0; }
+.versions h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.versions li > p:not(.files) { grid-column: 1; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.4; color: var(--soft); }
+.versions .on { padding-left: 1.05rem; }
+.versions .on::before { content: ''; position: absolute; left: 0; top: 1.05rem; bottom: 1.1rem; width: 3px; background: var(--pen); }
+.files { grid-area: 1 / 2 / span 2; position: relative; display: grid; gap: 0.35rem; }
+.files a { display: grid; place-items: center; min-width: 4.4rem; min-height: 2.3rem; border: 1px solid #a9b7c0; border-radius: 0.3rem; background: #fff; font-size: 0.92rem; font-weight: 650; text-decoration: none; }
+.files a:hover { border-color: var(--pen); }
+.on .files a { background: var(--pen); border-color: var(--pen); color: #fff; }
+.on .files a:hover { background: #1b3a4d; }
+.others { margin-top: 1.2rem; font-size: 0.95rem; color: var(--soft); }
+.others a { display: inline-block; padding: 0.35rem 0; color: var(--pen); }
+
+.paper { max-width: 52rem; padding: clamp(1.4rem, 4.6vw, 3.6rem) clamp(1.2rem, 4.8vw, 3.8rem); background: #fff; box-shadow: 0 1px 2px rgb(11 31 44 / 0.12), 0 1.4rem 3rem -1.4rem rgb(11 31 44 / 0.28); font: 400 0.89rem/1.45 Arial, Helvetica, 'Liberation Sans', sans-serif; color: #111; }
+.paper h2 { font: 700 1.65rem/1.15 Arial, Helvetica, sans-serif; }
+.paper .headline { margin-top: 0.25rem; font-weight: 700; font-size: 0.98rem; }
+.paper .contact { overflow-wrap: anywhere; }
+.paper .headline + .contact { margin-top: 0.25rem; }
+@media (min-width: 640px) { .paper .contact a { white-space: nowrap; } }
+.paper h3 { margin: 1.15rem 0 0.4rem; padding-bottom: 0.15rem; border-bottom: 1px solid #777; font: 700 1.02rem/1.25 Arial, Helvetica, sans-serif; }
+.paper h4 { margin-top: 0.7rem; font: 700 0.89rem/1.45 Arial, Helvetica, sans-serif; }
+.paper h3 + h4 { margin-top: 0; }
+.paper h4 span { font-weight: 400; }
+.paper ul { padding-left: 1.05rem; list-style: disc; }
+.paper li { margin-top: 0.2rem; }
+@media (max-width: 960px) { main { grid-template-columns: minmax(0, 1fr); } .desk { position: static; } }
+@media print { :host { background: #fff; } main { display: block; padding: 0; } .desk { display: none; } .paper { padding: 0; box-shadow: none; max-width: none; } }

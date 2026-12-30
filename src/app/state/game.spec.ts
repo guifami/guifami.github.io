@@ -3,7 +3,7 @@ import { Keeper } from '../ports/keeper';
 import { Sound } from '../ports/sound';
 import { Game } from './game';
 
-class Memory extends Keeper { all = new Map<string, string>(); read(k: string) { return this.all.get(k) ?? null; } write(k: string, v: string) { this.all.set(k, v); } jot() { /* Not needed here. */ } }
+class Memory extends Keeper { all = new Map<string, string>(); read(k: string) { return this.all.get(k) ?? null; } write(k: string, v: string) { this.all.set(k, v); } }
 class Quiet extends Sound { notes = 0; mixes: unknown[] = []; async start() {} stop() {} mix(m: unknown) { this.mixes.push(m); } step() { this.notes++; } place() { return null; } }
 
 describe('Game', () => {

@@ -72,9 +72,9 @@ export class Game {
   }
 
   /** One turn of the wheel: from the scroll of the page to everything that the world has to know. */
-  turn(scroll: number, dt: number): Frame {
+  turn(scroll: number, dt: number, seen = true): Frame {
     const { road } = this;
-    if (this.plugged() && this.spark < 1) this.act('titulo', 'on', (this.spark = Math.min(1, this.spark + dt / 1.5)));
+    if (seen && this.plugged() && this.spark < 1) this.act('titulo', 'on', (this.spark = Math.min(1, this.spark + dt / 1.5)));
     const before = this.stride;
     const now = (this.stride = follow(before, road.placeAt(scroll), dt));
     const leg = road.legAt(now.place);

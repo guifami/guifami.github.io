@@ -1,0 +1,175 @@
+@let w = book.words();
+@let p = w.page;
+<app-bar page="profile" />
+<main id="conteudo" tabindex="-1">
+  <section class="hero">
+    <div class="wide">
+      <h1><span>{{ name }}</span> {{ book.say(it.statement) }}</h1>
+      <p class="intro">{{ book.say(it.intro) }}</p>
+      <p class="doors">
+        <a class="main" [routerLink]="book.cv()">{{ p.nav.cv }}</a>
+        <a [href]="to.linkedin" rel="me">LinkedIn</a>
+        <a [href]="to.github" rel="me">GitHub</a>
+        <a [href]="'mailto:' + to.email">{{ p.email }}</a>
+      </p>
+      <div class="climb">
+        <svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0d2" stop-opacity="0.2" /><stop offset="1" stop-color="#5fe0d2" stop-opacity="0" /></linearGradient></defs>
+          <path class="under" [attr.d]="line + 'V300H0Z'" /><path class="line" [attr.d]="line" />
+        </svg>
+        <ol [attr.aria-label]="p.career">
+          @for (step of steps(); track step.id; let last = $last) {
+            <li [class.now]="last" [style.--from]="step.from" [style.--to]="step.to" [style.--level]="step.level"><a [routerLink]="book.profile()" [fragment]="step.id"><b>{{ step.name }}</b><span class="company">{{ step.company }}</span><span>{{ step.when }}</span></a></li>
+          }
+        </ol>
+        <p class="axis" aria-hidden="true">@for (it of climb.years; track it.year) {<span [style.--at]="it.at">{{ it.year }}</span>}</p>
+        <p class="companies" aria-hidden="true">@for (it of climb.companies; track it.name) {<span [style.--from]="it.from" [style.--to]="it.to">{{ it.name }}</span>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="results">
+    <h2 id="results">{{ p.results }}</h2>
+    <ul class="results">
+      @for (r of results(); track r.value) {
+        <li><p class="value"><span>{{ r.about }}</span> <strong>{{ r.value }}</strong></p><p>{{ r.text }}</p><p class="from">{{ r.company }}, {{ r.job }}</p></li>
+      }
+    </ul>
+  </section>
+
+  <section class="case" aria-labelledby="case">
+    <div class="wide row">
+      <h2 id="case">{{ p.case }}</h2>
+      <div>
+        <h3>{{ book.say(it.case.title) }}</h3>
+        <p class="lead">{{ book.say(it.case.text) }}</p>
+        <div class="walk">
+          <div>
+            <ol>@for (step of book.say(it.case.steps); track step) {<li>{{ step }}</li>}</ol>
+            <p class="outcome">{{ book.say(it.case.outcome) }}</p>
+            <p class="doors"><a [routerLink]="book.home()" fragment="incidente">{{ book.say(it.case.play) }}</a></p>
+          </div>
+          <figure>
+            <div aria-hidden="true">
+              <ul class="trace">
+                @for (one of trace; track one.id) {<li [class.cause]="one.cause" [style.--from]="one.from" [style.--to]="one.to" [style.--deep]="one.deep"><span>{{ w.incident.services[one.id] }}</span><i>@if (one.cause) {<b>{{ book.say(it.case.cause) }}</b>}</i></li>}
+              </ul>
+              <p class="fix">{{ book.say(it.case.fix) }}</p>
+              <pre><code><del>var db = pool.getConnection();
+return query(db);</del>
+<ins>try (var db = pool.getConnection()) &#123;
+  return query(db);
+&#125;</ins></code></pre>
+            </div>
+            <figcaption>{{ book.say(it.case.figure) }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="team">
+    <h2 id="team">{{ p.team }}</h2>
+    <div>
+      <h3>{{ book.say(it.team.title) }}</h3>
+      <ul class="people">
+        @for (one of it.team.people; track one.name; let first = $first) {
+          <li><span aria-hidden="true">@for (i of [].constructor(one.count); track $index) {<i [class.me]="first && $first"></i>}</span><b>{{ one.count }} {{ one.name }}</b> <small>{{ book.say(one.text) }}</small></li>
+        }
+      </ul>
+      <p class="lead">{{ book.say(it.team.text) }}</p>
+      <h4>{{ p.deliveries }}</h4>
+      <dl class="pairs">@for (one of it.team.deliveries; track one.name.pt) {<div><dt>{{ book.say(one.name) }}</dt><dd>{{ book.say(one.text) }}</dd></div>}</dl>
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="career">
+    <h2 id="career">{{ p.career }}</h2>
+    <div class="jobs">
+      @for (job of jobs(); track job.id) {
+        <article [id]="job.id">
+          <p class="when">{{ job.when }}</p>
+          <div>
+            <h3>{{ job.title }}</h3>
+            <p class="where">{{ job.where.join(', ') }}</p>
+            <ul>@for (line of job.lines; track line) {<li>{{ line }}</li>}</ul>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="skills">
+    <h2 id="skills">{{ p.skills }}</h2>
+    <dl class="pairs">@for (one of skills(); track one.name) {<div><dt>{{ one.name }}</dt><dd>{{ one.text }}</dd></div>}</dl>
+  </section>
+
+  <section class="shelf" aria-labelledby="projects">
+    <div class="wide">
+      <h2 id="projects">{{ p.projects }}</h2>
+      @for (one of projects(); track one.id) {
+        <article>
+          <a class="shot" [href]="one.site ?? one.code[0].url" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img [src]="'images/projetos/' + one.id + '-1600.webp'" [srcset]="'images/projetos/' + one.id + '.webp 800w, images/projetos/' + one.id + '-1600.webp 1600w'" sizes="(min-width: 900px) 56vw, 92vw" width="1600" height="1000" alt="" loading="lazy" decoding="async" /></a>
+          <div>
+            <h3>{{ one.title }}</h3>
+            <p class="short">{{ one.short }}</p>
+            <p>{{ one.detail }}</p>
+            <p class="tech">{{ one.tech }}</p>
+            <p class="doors">
+              @if (one.site) {<a class="main" [href]="one.site" target="_blank" rel="noopener">{{ p.site }}<span class="sr">: {{ one.title }}, {{ w.newTab }}</span></a>}
+              @for (repo of one.code; track repo.name) {<a [href]="repo.url" target="_blank" rel="noopener">{{ p.code }}{{ one.code.length > 1 ? ' ' + repo.side : '' }}<span class="sr">: {{ repo.name }}, {{ w.newTab }}</span></a>}
+            </p>
+          </div>
+        </article>
+      }
+      <p class="doors all"><a [href]="to.github + '?tab=repositories'" target="_blank" rel="noopener">{{ p.repos }}<span class="sr">, {{ w.newTab }}</span></a></p>
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="education">
+    <h2 id="education">{{ p.education }}</h2>
+    <div>
+      <ul class="papers">
+        @for (one of studies(); track one.id) {
+          <li><p class="when">{{ one.when }}</p><div><h3>{{ one.title }}</h3><p class="where">{{ one.school }}</p></div>
+            @if (one.paper; as doc) {<app-paper [image]="doc.image" [width]="doc.width" [height]="doc.height" [label]="doc.label" [alt]="doc.alt" [note]="doc.note" />}</li>
+        }
+      </ul>
+      <h4>{{ p.certificates }}</h4>
+      <ul class="papers small">
+        @for (one of certificates(); track one.name) {
+          <li><p class="when">{{ one.by }}</p><div><h3>{{ one.name }}</h3>@if (one.when) {<p class="where">{{ one.when }}</p>}</div>
+            @if (one.url) {<p class="doors"><a [href]="one.url" target="_blank" rel="noopener">{{ p.verify }}<span class="sr">: {{ one.name }}, {{ w.newTab }}</span></a></p>}</li>
+        }
+      </ul>
+      <dl class="pairs langs"><div><dt>{{ p.languages }}</dt><dd>{{ languages() }}</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="wide row" aria-labelledby="music">
+    <h2 id="music">{{ p.music }}</h2>
+    <div class="story">
+      <div>
+        <h3>{{ book.say(it.story.title) }}</h3>
+        <p class="lead">{{ book.say(it.story.text) }}</p>
+      </div>
+      <img src="images/capa-rock-touche.png" width="236" height="213" [alt]="book.say(it.story.alt)" loading="lazy" />
+      <dl class="pairs">@for (one of it.story.lines; track one.when) {<div><dt>{{ one.when }}</dt><dd>{{ book.say(one.text) }} @if (one.link; as link) {<a [href]="link.url" target="_blank" rel="noopener">{{ book.say(link.label) }}<span class="sr">, {{ w.newTab }}</span></a>}</dd></div>}</dl>
+    </div>
+  </section>
+
+  <section class="game" aria-labelledby="game">
+    <img src="images/capa-2560.webp" srcset="images/capa-1280.webp 1280w, images/capa-2560.webp 2560w" sizes="100vw" width="2560" height="1200" [alt]="book.say(it.game.alt)" loading="lazy" decoding="async" />
+    <div class="wide">
+      <h2 id="game">{{ book.say(it.game.title) }}</h2>
+      <p>{{ book.say(it.game.text) }}</p>
+      <p class="doors"><a class="main" [routerLink]="book.home()">{{ book.say(it.game.go) }}</a></p>
+    </div>
+  </section>
+
+  <section class="wide row last" aria-labelledby="contact">
+    <h2 id="contact">{{ p.contact }}</h2>
+    <app-contact class="sober" />
+  </section>
+</main>
+<footer class="wide"><p class="legal">{{ w.personal }}</p></footer>

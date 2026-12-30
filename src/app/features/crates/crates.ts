@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { plain } from '../../domain/content';
 import { CRATES } from '../../generated/content';
 import { Book } from '../../state/book';
 import { Repos } from '../repos/repos';
-
-const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** The other repositories, in crates. What the visitor types only filters: it is never shown as anything but text. */
 @Component({

@@ -174,8 +174,53 @@ export function star(R: number, r = R * 0.48, points = 5): Shape {
 const FONT = fileURLToPath(new URL('../../node_modules/@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2', import.meta.url));
 let font: any;
 
-/** Outlines of a word in Anybody, with the letters as tall as `size`. */
-export function letters(text: string, size: number, wght = 900, wdth = 120, gap = 0): { shapes: Shape[]; x: number; width: number }[] {
+/** Joins outlines that cross each other, so that a letter drawn in a few parts becomes only one. What is inside stays on the left of the line. */
+function joined(rings: Vector2[][]): Vector2[][] {
+  const lines = rings.flatMap((ring) => { const dots = ring.filter((p, i) => p.distanceTo(ring[(i + 1) % ring.length]) > 1e-7); return dots.map((p, i): [Vector2, Vector2] => [p, dots[(i + 1) % dots.length]]); });
+  const turns = (x: number, y: number): number => lines.reduce((n, [a, b]) => (a.y > y !== b.y > y && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x ? n + (b.y > a.y ? 1 : -1) : n), 0);
+  const key = (p: Vector2) => `${Math.round(p.x * 1e5)},${Math.round(p.y * 1e5)}`;
+  const next = new Map<string, Vector2[]>();
+  const done = new Set<string>();
+  for (const [a, b] of lines) {
+    const way = b.clone().sub(a);
+    const long = way.length();
+    const cuts = [0, 1];
+    for (const [c, d] of lines) {
+      const other = d.clone().sub(c);
+      const cross = way.cross(other);
+      const from = c.clone().sub(a);
+      if (Math.abs(cross) > 1e-12) { const [t, u] = [from.cross(other) / cross, from.cross(way) / cross]; if (u > -1e-9 && u < 1 + 1e-9) cuts.push(t); }
+      else if (Math.abs(from.cross(way)) / long < 1e-7) cuts.push(from.dot(way) / (long * long), d.clone().sub(a).dot(way) / (long * long));
+    }
+    const at = cuts.filter((t) => t > -1e-9 && t < 1 + 1e-9).sort((p, q) => p - q);
+    for (let i = 0; i < at.length - 1; i++) {
+      if ((at[i + 1] - at[i]) * long < 1e-6) continue;
+      let [p, q] = [a.clone().addScaledVector(way, at[i]), a.clone().addScaledVector(way, at[i + 1])];
+      // Only a line with ink on one side, and with nothing on the other, is an edge.
+      const [mx, my, nx, ny] = [(p.x + q.x) / 2, (p.y + q.y) / 2, (-way.y / long) * 1e-5, (way.x / long) * 1e-5];
+      const [left, right] = [turns(mx + nx, my + ny) !== 0, turns(mx - nx, my - ny) !== 0];
+      if (left === right) continue;
+      if (right) [p, q] = [q, p];
+      const name = `${key(p)}>${key(q)}`;
+      if (done.has(name)) continue;
+      done.add(name);
+      next.set(key(p), [...(next.get(key(p)) ?? []), q]);
+    }
+  }
+  const out: Vector2[][] = [];
+  for (const [start] of next) {
+    while (next.get(start)?.length) {
+      const ring: Vector2[] = [];
+      let at = start;
+      while (next.get(at)?.length) { const to = next.get(at)!.pop()!; ring.push(to); at = key(to); }
+      if (ring.length > 2) out.push(ring);
+    }
+  }
+  return out;
+}
+
+/** Outlines of a word in Anybody, with the letters as tall as `size`. `curve` is how many lines each curve becomes, and with `join` the parts of a letter become one. */
+export function letters(text: string, size: number, wght = 900, wdth = 120, gap = 0, { curve = 10, join = false } = {}): { shapes: Shape[]; x: number; width: number }[] {
   font ??= (fontkit as any).openSync(FONT);
   const cut = font.getVariation({ wght, wdth });
   const run = cut.layout(text);
@@ -194,13 +239,14 @@ export function letters(text: string, size: number, wght = 900, wdth = 120, gap 
     const x = pen;
     const width = run.positions[i].xAdvance * k;
     pen += width + gap;
-    return { shapes: solids(paths), x, width };
+    return { shapes: solids(paths, curve, join), x, width };
   });
 }
 
 /** Tells the holes from the letters: a hole goes round the other way. Parts of a letter may overlap, as in the 8. */
-function solids(paths: Path[]): Shape[] {
-  const rings = paths.map((path) => path.getPoints(10)).filter((points) => points.length > 2).map((points) => ({ points, area: ShapeUtils.area(points) }));
+function solids(paths: Path[], curve: number, join: boolean): Shape[] {
+  const drawn = paths.map((path) => path.getPoints(curve)).filter((points) => points.length > 2);
+  const rings = (join ? joined(drawn) : drawn).map((points) => ({ points, area: ShapeUtils.area(points) }));
   if (!rings.length) return [];
   const inside = (p: Vector2, ring: Vector2[]) => {
     let odd = false;

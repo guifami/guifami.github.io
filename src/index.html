@@ -17,9 +17,12 @@
         var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
         var able = false;
         try { able = 'DecompressionStream' in window && ('gpu' in navigator || !!document.createElement('canvas').getContext('webgl2')); } catch (e) {}
-        // To read is a wish for this visit. The next one opens in the game again.
-        var reads = (visit && visit.getItem('plugado.mode') === 'read') || (calm && !(always && always.getItem('plugado.mode') === 'play'));
+        // Who asked the system for less movement gets the page to read, unless they already chose to play here.
+        var reads = calm && !(always && always.getItem('plugado.mode') === 'play');
         root.classList.add(!able ? 'unable' : reads ? 'reading' : 'game');
+
+        // The photograph of the cover arrived: the plain letters under it can go.
+        document.addEventListener('load', function (e) { if (e.target.id === 'foto') root.classList.add('pictured'); }, true);
 
         // An old copy of the page asks for files that a new version has replaced. A fresh copy solves it. Only once, until the game is drawn again.
         window.plugadoFresh = function () {

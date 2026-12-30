@@ -98,11 +98,14 @@ export { curl, flow, type Dot };
  */
 export interface Letter { readonly shapes: Shape[]; readonly x: number; readonly y: number; readonly row: 0 | 1 }
 const ROWS = [{ text: 'GUILHERME', size: 1, y: 1.72, gap: 0.075 }, { text: 'RUIZ', size: 1.2, y: 0, gap: 0.09 }] as const;
-export const LETTERS: readonly Letter[] = ROWS.flatMap(({ text, size, y, gap }, row) => {
-  const line = letters(text, size, 580, 124, gap);
+/** To be seen from very near, each letter is only one piece, with round curves. */
+const draw = (near: boolean): readonly Letter[] => ROWS.flatMap(({ text, size, y, gap }, row) => {
+  const line = letters(text, size, 580, 124, gap, near ? { curve: 28, join: true } : {});
   const start = Math.min(...line[0].shapes.flatMap((s) => s.getPoints(4)).map((p) => p.x));
   return line.map(({ shapes, x }): Letter => ({ shapes, x: x - start, y, row: row as 0 | 1 }));
 });
+export const LETTERS = draw(false);
+export const NEAR_LETTERS = draw(true);
 const reach = (row: number): number => Math.max(...LETTERS.filter((l) => l.row === row).flatMap((l) => l.shapes.flatMap((s) => s.getPoints(4)).map((p) => p.x + l.x)));
 /** Where each line ends, and how tall the whole name is. */
 export const NAME = { width: reach(0), second: reach(1), height: ROWS[0].y + 1, beam: { y: 1.46, h: 0.075 } } as const;

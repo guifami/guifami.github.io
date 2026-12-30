@@ -3,14 +3,15 @@
 // it reads content/ from this folder and answers through the terminal. Needs Node 24.
 import { readFileSync, readdirSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-import { type Crate, type Fact, type Language, type Skill, type Source, LANGUAGES, countUses } from '../src/app/domain/content.ts';
+import { type Crate, type Fact, type Language, type Skill, type Source, LANGUAGES, countUses, plain } from '../src/app/domain/content.ts';
+import type { ResumeBook } from '../src/app/domain/cv.ts';
 import { exportResume } from '../src/app/domain/resume.ts';
-import { compare, plain } from '../src/app/domain/vacancy.ts';
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8')) as T;
 const facts = readdirSync(new URL('../content/facts/', import.meta.url)).filter((f) => f.endsWith('.json')).sort().map((f) => read<Fact>(`facts/${f}`));
 const sources = read<Record<string, Source>>('sources.json');
 const crates = read<Crate[]>('crates.json');
+const resume = read<ResumeBook>('resume.json');
 const skills = countUses(read<Omit<Skill, 'uses'>[]>('skills.json'), facts, crates);
 
 /** The last one without a handshake, and the ones that still start with `initialize`. */
@@ -26,13 +27,12 @@ const hints = { readOnlyHint: true, destructiveHint: false, idempotentHint: true
 const tools = [
   { name: 'search_facts', title: 'Search facts', description: 'Searches jobs, projects, education and music. Without a query, lists everything.', annotations: hints, inputSchema: { type: 'object', properties: { query: { type: 'string', maxLength: 200 }, language }, additionalProperties: false } },
   { name: 'get_resume', title: 'Get the résumé', description: 'The whole résumé, in the JSON Resume format.', annotations: hints, inputSchema: { type: 'object', properties: { language }, additionalProperties: false } },
-  { name: 'compare_job', title: 'Compare with a job post', description: 'Which requirements of a job post are met, partially met or not found, with evidence. It gives no score.', annotations: hints, inputSchema: { type: 'object', properties: { post: { type: 'string', maxLength: 40_000 }, language }, required: ['post'], additionalProperties: false } },
 ];
 
 const tell = (fact: Fact, l: Language) => ({ id: fact.id, kind: fact.kind, date: fact.date, company: fact.company, title: fact.title[l], text: [fact.short[l], ...(fact.detail?.[l] ?? [])].join(' '), site: fact.site, sources: fact.sources.map((s) => sources[s].url ?? sources[s][l]) });
 function use(name: string, args: Record<string, unknown>): unknown {
   const l = (LANGUAGES as readonly unknown[]).includes(args['language']) ? (args['language'] as Language) : 'en';
-  if (name === 'get_resume') return exportResume(l, facts, skills, crates);
+  if (name === 'get_resume') return exportResume(l, resume, facts, skills, crates);
   if (name === 'search_facts') {
     const words = plain(String(args['query'] ?? '').slice(0, 200)).split(/\W+/).filter((w) => w.length > 1);
     const all = facts.map((fact) => {
@@ -40,10 +40,6 @@ function use(name: string, args: Record<string, unknown>): unknown {
       return { fact, hits: words.filter((w) => text.includes(w)).length };
     });
     return all.filter((it) => !words.length || it.hits).sort((a, b) => b.hits - a.hits).map((it) => tell(it.fact, l));
-  }
-  if (name === 'compare_job') {
-    if (typeof args['post'] !== 'string' || !args['post'].trim()) throw new Error('"post" is missing');
-    return compare(args['post'], facts, skills).map((f) => ({ requirement: f.name[l], result: f.kind, evidence: f.evidence.map((e) => e[l]) }));
   }
   return undefined;
 }

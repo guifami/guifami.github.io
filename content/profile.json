@@ -1,0 +1,546 @@
+{
+  "brief": {
+    "role": {
+      "pt": "Tech Lead e Engenheiro de Software II no Bradesco",
+      "en": "Tech Lead and Software Engineer II at Bradesco",
+      "es": "Tech Lead e Ingeniero de Software II en Bradesco"
+    },
+    "results": [
+      {
+        "about": {
+          "pt": "cerca de",
+          "en": "about",
+          "es": "cerca del"
+        },
+        "value": {
+          "pt": "93%",
+          "en": "93%",
+          "es": "93%"
+        },
+        "text": {
+          "pt": "de assertividade, em produção, no fluxo de IA que investiga incidentes do Pix",
+          "en": "accuracy in production for the AI workflow that investigates Pix incidents",
+          "es": "de aciertos, en producción, en el flujo de IA que investiga incidentes de Pix"
+        }
+      },
+      {
+        "about": {
+          "pt": "de",
+          "en": "from",
+          "es": "entre"
+        },
+        "value": {
+          "pt": "15% a 35%",
+          "en": "15% to 35%",
+          "es": "15% y 35%"
+        },
+        "text": {
+          "pt": "mais velocidade de entrega com StackSpot AI, no Itaú",
+          "en": "faster delivery with StackSpot AI, at Itaú",
+          "es": "más velocidad de entrega con StackSpot AI, en Itaú"
+        }
+      },
+      {
+        "about": {
+          "pt": "cerca de",
+          "en": "about",
+          "es": "unas"
+        },
+        "value": {
+          "pt": "300 pessoas",
+          "en": "300 people",
+          "es": "300 personas"
+        },
+        "text": {
+          "pt": "de trabalho manual equivalente, automatizado por um robô, no Itaú",
+          "en": "of equivalent manual work, automated by a robot, at Itaú",
+          "es": "de trabajo manual equivalente, automatizado por un robot, en Itaú"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "label": {
+          "pt": "Hoje",
+          "en": "Today",
+          "es": "Hoy"
+        },
+        "text": {
+          "pt": "Lidero um squad de nove pessoas no Pix do next, banco digital do Bradesco, e programo o core em Java.",
+          "en": "I lead a squad of nine for Pix, Brazil’s instant payment system, at next, Bradesco’s digital bank, and write its core in Java.",
+          "es": "Lidero un squad de nueve personas en Pix, el sistema de pagos instantáneos de Brasil, en next (Bradesco), y programo el core en Java."
+        }
+      },
+      {
+        "label": {
+          "pt": "Antes",
+          "en": "Before",
+          "es": "Antes"
+        },
+        "text": {
+          "pt": "Itaú Unibanco, de 2021 a 2025: de jovem aprendiz a engenheiro pleno.",
+          "en": "Itaú Unibanco, 2021 to 2025: from apprentice to mid-level engineer.",
+          "es": "Itaú Unibanco, de 2021 a 2025: de aprendiz a ingeniero semi senior."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tecnologias",
+          "en": "Technologies",
+          "es": "Tecnologías"
+        },
+        "text": {
+          "pt": "Java, Spring Boot, Kafka, AWS, Kubernetes, Datadog e agentes de IA.",
+          "en": "Java, Spring Boot, Kafka, AWS, Kubernetes, Datadog and AI agents.",
+          "es": "Java, Spring Boot, Kafka, AWS, Kubernetes, Datadog y agentes de IA."
+        }
+      },
+      {
+        "label": {
+          "pt": "Formação",
+          "en": "Education",
+          "es": "Formación"
+        },
+        "text": {
+          "pt": "Ciência da Computação (USCS), MIT Professional Education e pós no Insper, em andamento.",
+          "en": "Computer Science (USCS), MIT Professional Education and a postgraduate program at Insper, in progress.",
+          "es": "Ciencias de la Computación (USCS), MIT Professional Education y posgrado en Insper, en curso."
+        }
+      },
+      {
+        "label": {
+          "pt": "Certificações",
+          "en": "Certifications",
+          "es": "Certificaciones"
+        },
+        "text": {
+          "pt": "AWS Solutions Architect – Associate e Cloud Practitioner.",
+          "en": "AWS Solutions Architect – Associate and Cloud Practitioner.",
+          "es": "AWS Solutions Architect – Associate y Cloud Practitioner."
+        }
+      },
+      {
+        "label": {
+          "pt": "Idiomas",
+          "en": "Languages",
+          "es": "Idiomas"
+        },
+        "text": {
+          "pt": "Português, inglês e espanhol.",
+          "en": "Portuguese, English and Spanish.",
+          "es": "Portugués, inglés y español."
+        }
+      }
+    ]
+  },
+  "statement": {
+    "pt": "De jovem aprendiz a Tech Lead no Pix, em quatro anos e sete meses",
+    "en": "From apprentice to Tech Lead for Pix, in four years and seven months",
+    "es": "De aprendiz a Tech Lead en Pix, en cuatro años y siete meses"
+  },
+  "intro": {
+    "pt": "Lidero um squad de nove pessoas no Pix do next, banco digital do Bradesco, e continuo programando o core em Java. Respondo pelas entregas da descoberta com o negócio à sustentação em produção.",
+    "en": "I lead a squad of nine for Pix, Brazil’s instant payment system, at next, Bradesco’s digital bank, and I still write its core in Java. I own deliveries from business discovery to production support.",
+    "es": "Lidero un squad de nueve personas en Pix, el sistema de pagos instantáneos de Brasil, en next, el banco digital de Bradesco, y sigo programando el core en Java. Respondo por las entregas desde el descubrimiento con el negocio hasta el soporte en producción."
+  },
+  "steps": {
+    "aprendiz": {
+      "pt": "Jovem aprendiz",
+      "en": "Apprentice",
+      "es": "Aprendiz"
+    },
+    "estagio": {
+      "pt": "Estagiário",
+      "en": "Intern",
+      "es": "Pasante"
+    },
+    "junior": {
+      "pt": "Engenheiro júnior",
+      "en": "Junior engineer",
+      "es": "Ingeniero junior"
+    },
+    "pleno": {
+      "pt": "Engenheiro pleno",
+      "en": "Mid-level engineer",
+      "es": "Ingeniero semi senior"
+    },
+    "squad": {
+      "pt": "Tech Lead",
+      "en": "Tech Lead",
+      "es": "Tech Lead"
+    }
+  },
+  "results": [
+    {
+      "job": "squad",
+      "about": {
+        "pt": "cerca de",
+        "en": "about",
+        "es": "cerca del"
+      },
+      "value": {
+        "pt": "93%",
+        "en": "93%",
+        "es": "93%"
+      },
+      "text": {
+        "pt": "de assertividade em produção no fluxo de IA que investiga incidentes em todos os microsserviços do Pix do next.",
+        "en": "accuracy in production for the AI workflow that investigates incidents across every Pix microservice at next.",
+        "es": "de aciertos en producción en el flujo de IA que investiga incidentes en todos los microservicios de Pix en next."
+      }
+    },
+    {
+      "job": "pleno",
+      "about": {
+        "pt": "de",
+        "en": "from",
+        "es": "entre"
+      },
+      "value": {
+        "pt": "15% a 35%",
+        "en": "15% to 35%",
+        "es": "15% y 35%"
+      },
+      "text": {
+        "pt": "mais velocidade de entrega na comunidade de Garantias com a StackSpot AI, com picos de até 50% em tarefas repetitivas.",
+        "en": "faster delivery in the Collateral engineering community with StackSpot AI, with peaks of up to 50% on repetitive tasks.",
+        "es": "más velocidad de entrega en la comunidad de Garantías con StackSpot AI, con picos de hasta un 50% en tareas repetitivas."
+      }
+    },
+    {
+      "job": "pleno",
+      "about": {
+        "pt": "de",
+        "en": "from",
+        "es": "entre"
+      },
+      "value": {
+        "pt": "20% a 50%",
+        "en": "20% to 50%",
+        "es": "20% y 50%"
+      },
+      "text": {
+        "pt": "menos tempo para resolver incidentes (MTTR), depois de levar o Datadog aos times da comunidade.",
+        "en": "less time to resolve incidents (MTTR), after bringing Datadog to the community’s teams.",
+        "es": "menos tiempo para resolver incidentes (MTTR), tras llevar Datadog a los equipos de la comunidad."
+      }
+    },
+    {
+      "job": "pleno",
+      "about": {
+        "pt": "de",
+        "en": "from",
+        "es": "entre"
+      },
+      "value": {
+        "pt": "5 a 20 pontos",
+        "en": "5 to 20 points",
+        "es": "5 y 20 puntos"
+      },
+      "text": {
+        "pt": "percentuais a mais de cobertura de testes, ou até 5 onde ela já era alta, com execução de testes unitários de 30% a 60% menor.",
+        "en": "of test coverage gained, in percentage points, or up to 5 where it was already high, with unit test runs 30% to 60% shorter.",
+        "es": "porcentuales más de cobertura de pruebas, o hasta 5 donde ya era alta, con una ejecución de pruebas unitarias entre un 30% y un 60% menor."
+      }
+    },
+    {
+      "job": "estagio",
+      "about": {
+        "pt": "cerca de",
+        "en": "about",
+        "es": "unas"
+      },
+      "value": {
+        "pt": "300 pessoas",
+        "en": "300 people",
+        "es": "300 personas"
+      },
+      "text": {
+        "pt": "de trabalho manual equivalente, assumido por um robô de ressarcimento que desenvolvi. Ele contribuiu para o prêmio PQFD.",
+        "en": "of equivalent manual work, taken over by a refunds robot I built. It contributed to the PQFD award.",
+        "es": "de trabajo manual equivalente, asumido por un robot de reembolsos que desarrollé. Contribuyó al premio PQFD."
+      }
+    },
+    {
+      "job": "junior",
+      "about": {
+        "pt": "mais de",
+        "en": "over",
+        "es": "más de"
+      },
+      "value": {
+        "pt": "100 pessoas",
+        "en": "100 people",
+        "es": "100 personas"
+      },
+      "text": {
+        "pt": "nos workshops que conduzi para habilitar vários times com padrões reutilizáveis.",
+        "en": "in the workshops I led to equip several teams with reusable standards.",
+        "es": "en los talleres que conduje para habilitar a varios equipos con estándares reutilizables."
+      }
+    }
+  ],
+  "case": {
+    "title": {
+      "pt": "A IA que investiga os incidentes do Pix",
+      "en": "The AI that investigates Pix incidents",
+      "es": "La IA que investiga los incidentes de Pix"
+    },
+    "text": {
+      "pt": "Em um sistema distribuído, um erro pode aparecer longe de onde nasceu. Criei um fluxo de IA que faz o caminho de volta.",
+      "en": "In a distributed system, an error can show up far from where it started. I built an AI workflow that walks the path back.",
+      "es": "En un sistema distribuido, un error puede aparecer lejos de donde nació. Creé un flujo de IA que recorre el camino de vuelta."
+    },
+    "steps": {
+      "pt": [
+        "Um incidente dispara o fluxo.",
+        "Com tracing distribuído, a IA segue o erro entre os serviços.",
+        "Ela identifica o microsserviço responsável.",
+        "Analisa o código dele.",
+        "E sugere uma correção voltada à causa raiz."
+      ],
+      "en": [
+        "An incident triggers the workflow.",
+        "With distributed tracing, the AI follows the error across services.",
+        "It identifies the microservice at fault.",
+        "It analyzes that service’s code.",
+        "And it suggests a fix aimed at the root cause."
+      ],
+      "es": [
+        "Un incidente activa el flujo.",
+        "Con trazabilidad distribuida, la IA sigue el error entre los servicios.",
+        "Identifica el microservicio responsable.",
+        "Analiza su código.",
+        "Y sugiere una corrección dirigida a la causa raíz."
+      ]
+    },
+    "outcome": {
+      "pt": "Cobre todos os microsserviços do Pix do next, com cerca de 93% de assertividade em produção.",
+      "en": "It covers every Pix microservice at next, with about 93% accuracy in production.",
+      "es": "Cubre todos los microservicios de Pix en next, con cerca del 93% de aciertos en producción."
+    },
+    "figure": {
+      "pt": "Ilustração com serviços e código fictícios",
+      "en": "Illustration with made-up services and code",
+      "es": "Ilustración con servicios y código ficticios"
+    },
+    "cause": {
+      "pt": "causa",
+      "en": "cause",
+      "es": "causa"
+    },
+    "fix": {
+      "pt": "Correção sugerida",
+      "en": "Suggested fix",
+      "es": "Corrección sugerida"
+    },
+    "play": {
+      "pt": "Investigar um incidente no jogo",
+      "en": "Investigate an incident in the game",
+      "es": "Investigar un incidente en el juego"
+    }
+  },
+  "team": {
+    "title": {
+      "pt": "Um squad de nove pessoas",
+      "en": "A squad of nine",
+      "es": "Un squad de nueve personas"
+    },
+    "text": {
+      "pt": "Implementamos as demandas regulatórias do Banco Central no Pix do next. Conduzo o desenho da solução e os refinamentos técnicos, distribuo o trabalho, lidero as cerimônias ágeis, acompanho testes e implantações e atuo na mitigação de incidentes.",
+      "en": "We deliver the Central Bank of Brazil’s requirements for Pix at next. I lead solution design and technical refinement, distribute the work, run the agile ceremonies, follow testing and deployments, and help mitigate incidents.",
+      "es": "Implementamos las exigencias del Banco Central de Brasil para Pix en next. Conduzco el diseño de la solución y los refinamientos técnicos, distribuyo el trabajo, lidero las ceremonias ágiles, acompaño pruebas y despliegues y participo en la mitigación de incidentes."
+    },
+    "people": [
+      {
+        "count": 2,
+        "name": "Backend",
+        "text": {
+          "pt": "Java, comigo",
+          "en": "Java, including me",
+          "es": "Java, conmigo"
+        }
+      },
+      {
+        "count": 2,
+        "name": "iOS",
+        "text": {
+          "pt": "Swift",
+          "en": "Swift",
+          "es": "Swift"
+        }
+      },
+      {
+        "count": 2,
+        "name": "Android",
+        "text": {
+          "pt": "Kotlin",
+          "en": "Kotlin",
+          "es": "Kotlin"
+        }
+      },
+      {
+        "count": 3,
+        "name": "QA",
+        "text": {
+          "pt": "Qualidade",
+          "en": "Quality",
+          "es": "Calidad"
+        }
+      }
+    ],
+    "deliveries": [
+      {
+        "name": {
+          "pt": "Pix Automático",
+          "en": "Pix Automático",
+          "es": "Pix Automático"
+        },
+        "text": {
+          "pt": "O cliente autoriza uma única vez, e os pagamentos recorrentes seguem sozinhos.",
+          "en": "Recurring payments: the customer authorizes once, and the next ones follow on their own.",
+          "es": "Pagos recurrentes: el cliente autoriza una sola vez, y los siguientes se hacen solos."
+        }
+      },
+      {
+        "name": {
+          "pt": "MED 2.0",
+          "en": "MED 2.0",
+          "es": "MED 2.0"
+        },
+        "text": {
+          "pt": "Evolução do Mecanismo Especial de Devolução, para recuperar valores em casos de fraude.",
+          "en": "The new version of Pix’s Special Return Mechanism, to recover money in fraud cases.",
+          "es": "Evolución del Mecanismo Especial de Devolución de Pix, para recuperar valores en casos de fraude."
+        }
+      },
+      {
+        "name": {
+          "pt": "Majoração de limites",
+          "en": "Limit increases",
+          "es": "Aumento de límites"
+        },
+        "text": {
+          "pt": "A jornada em que o cliente pede um limite maior para o Pix.",
+          "en": "The journey in which customers ask for a higher Pix limit.",
+          "es": "El recorrido en el que el cliente pide un límite mayor para Pix."
+        }
+      },
+      {
+        "name": {
+          "pt": "Bloqueio de apostas não autorizadas",
+          "en": "Block on unauthorized betting",
+          "es": "Bloqueo de apuestas no autorizadas"
+        },
+        "text": {
+          "pt": "Transações Pix bloqueadas para operadoras de apostas sem autorização.",
+          "en": "Pix transfers blocked for betting operators without authorization.",
+          "es": "Transacciones Pix bloqueadas para operadores de apuestas sin autorización."
+        }
+      }
+    ]
+  },
+  "projects": [
+    "quebre-minha-producao",
+    "desmonte-uma-ia",
+    "banco-plenilunio",
+    "portfolio"
+  ],
+  "story": {
+    "title": {
+      "pt": "Antes do código, o palco",
+      "en": "Before the code, the stage",
+      "es": "Antes del código, el escenario"
+    },
+    "text": {
+      "pt": "Aos 9 anos, eu era o baixista da dupla Gui e Rafa, com o meu irmão gêmeo. Ainda toco: hoje, mais piano e baixo, na igreja.",
+      "en": "At 9, I was the bass player in the duo Gui e Rafa, with my twin brother. I still play: these days, mostly piano and bass, at church.",
+      "es": "A los 9 años yo era el bajista del dúo Gui e Rafa, con mi hermano gemelo. Todavía toco: hoy, más piano y bajo, en la iglesia."
+    },
+    "alt": {
+      "pt": "Capa do CD Rock Touché, de Gui e Rafa",
+      "en": "Cover of the CD Rock Touché, by Gui e Rafa",
+      "es": "Portada del CD Rock Touché, de Gui e Rafa"
+    },
+    "lines": [
+      {
+        "when": "2012",
+        "text": {
+          "pt": "Festivais de música em São Caetano do Sul.",
+          "en": "Music festivals in São Caetano do Sul, Brazil.",
+          "es": "Festivales de música en São Caetano do Sul, Brasil."
+        }
+      },
+      {
+        "when": "2013",
+        "text": {
+          "pt": "O CD Rock Touché e os programas do Jô, Todo Seu e Ratinho.",
+          "en": "The CD Rock Touché, and the TV shows Programa do Jô, Todo Seu and Ratinho.",
+          "es": "El CD Rock Touché y los programas de TV Programa do Jô, Todo Seu y Ratinho."
+        },
+        "link": {
+          "url": "https://globoplay.globo.com/v/2789149/",
+          "label": {
+            "pt": "A entrevista no Programa do Jô",
+            "en": "The interview on Programa do Jô",
+            "es": "La entrevista en Programa do Jô"
+          }
+        }
+      },
+      {
+        "when": "2013 – 2015",
+        "text": {
+          "pt": "Três edições do Teleton, no SBT.",
+          "en": "Three editions of Teleton, Brazil’s telethon, on SBT.",
+          "es": "Tres ediciones del Teletón de Brasil, en SBT."
+        },
+        "link": {
+          "url": "https://www.youtube.com/watch?v=7veUBURnfv8",
+          "label": {
+            "pt": "A apresentação de 2013",
+            "en": "The 2013 performance",
+            "es": "La presentación de 2013"
+          }
+        }
+      },
+      {
+        "when": "2017",
+        "text": {
+          "pt": "Participação especial no filme A Comédia Divina.",
+          "en": "A special appearance in the film A Comédia Divina.",
+          "es": "Participación especial en la película A Comédia Divina."
+        },
+        "link": {
+          "url": "https://www.adorocinema.com/filmes/filme-220557/",
+          "label": {
+            "pt": "A ficha do filme",
+            "en": "The film’s page",
+            "es": "La ficha de la película"
+          }
+        }
+      }
+    ]
+  },
+  "game": {
+    "title": {
+      "pt": "Esta história também é um jogo",
+      "en": "This story is also a game",
+      "es": "Esta historia también es un juego"
+    },
+    "text": {
+      "pt": "Plugue o cabo, role a página e atravesse cada fase, do primeiro violão ao Pix. É um mundo 3D feito por código, no próprio navegador.",
+      "en": "Plug in the cable, scroll, and walk through every stage, from the first guitar to Pix. It is a 3D world made in code, right in the browser.",
+      "es": "Enchufa el cable, desliza la página y recorre cada fase, de la primera guitarra a Pix. Es un mundo 3D hecho con código, en el propio navegador."
+    },
+    "go": {
+      "pt": "Jogar",
+      "en": "Play",
+      "es": "Jugar"
+    },
+    "alt": {
+      "pt": "A capa do jogo: uma cidade à noite, molhada de chuva, com o nome Guilherme Ruiz em um letreiro aceso",
+      "en": "The cover of the game: a rainy city at night, with the name Guilherme Ruiz on a lit sign",
+      "es": "La portada del juego: una ciudad de noche, mojada por la lluvia, con el nombre Guilherme Ruiz en un letrero encendido"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@let w = book.words();
+@let it = sheet();
+<app-bar page="cv" />
+<main id="conteudo" tabindex="-1" class="wide">
+  <div class="desk">
+    <header>
+      <h1>{{ w.page.nav.cv }}</h1>
+      <p>{{ w.page.choose }}</p>
+    </header>
+    <ul class="versions">
+      @for (one of versions(); track one.id) {
+        <li [class.on]="one.id === chosen()">
+          <h2><a [routerLink]="book.cv()" [fragment]="one.id" [preserveFragment]="false" [attr.aria-current]="one.id === chosen() ? 'true' : null">{{ one.name }}</a></h2>
+          <p>{{ one.about }}</p>
+          <p class="files">@for (file of one.files; track file.kind) {<a [href]="file.url" download [attr.aria-label]="w.page.as(one.name, file.kind)">{{ file.kind }}</a>}</p>
+        </li>
+      }
+    </ul>
+    <p class="others">{{ w.page.others }}: @for (l of others(); track l.id; let last = $last) {<a [routerLink]="l.path" [fragment]="chosen()" [attr.lang]="l.id" [attr.hreflang]="l.id">{{ l.name }}</a>{{ last ? '' : ', ' }}}</p>
+  </div>
+
+  <article class="paper" [attr.aria-label]="w.page.preview + ': ' + it.headline">
+    <h2>{{ it.name }}</h2>
+    <p class="headline">{{ it.headline }}</p>
+    @for (row of it.contact; track $index) {
+      <p class="contact">@for (c of row; track c.text; let last = $last) {@if (c.url) {<a [href]="c.url">{{ c.text }}</a>} @else {{{ c.text }}}{{ last ? '' : ' | ' }}}</p>
+    }
+    <h3>{{ it.titles.summary }}</h3>
+    <p>{{ it.summary }}</p>
+    <h3>{{ it.titles.jobs }}</h3>
+    @for (job of it.jobs; track job.when) {
+      <h4>{{ job.title }} <span>| {{ job.when }}</span></h4>
+      <p>{{ job.where.join(', ') }}</p>
+      <ul>@for (line of job.lines; track line) {<li>{{ line }}</li>}</ul>
+    }
+    <h3>{{ it.titles.skills }}</h3>
+    @for (group of it.skills; track group.name) {<p><b>{{ group.name }}:</b> {{ group.text }}</p>}
+    <h3>{{ it.titles.projects }}</h3>
+    @for (project of it.projects; track project.url) {<p><b><a [href]="project.url">{{ project.name }}</a>:</b> {{ project.text }}</p>}
+    <h3>{{ it.titles.studies }}</h3>
+    @for (study of it.studies; track study.when) {<h4>{{ study.title }} <span>| {{ study.when }}</span></h4><p>{{ study.where.join(', ') }}</p>}
+    <h3>{{ it.titles.certificates }}</h3>
+    @for (one of it.certificates; track one) {<p>{{ one }}</p>}
+    <h3>{{ it.titles.languages }}</h3>
+    <p>{{ it.languages }}</p>
+  </article>
+</main>

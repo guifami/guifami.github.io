@@ -17,11 +17,4 @@ export class BrowserKeeper extends Keeper {
       // Private windows may refuse. The game goes on without memory.
     }
   }
-  jot(key: string, value: string): void {
-    try {
-      sessionStorage.setItem(`plugado.${key}`, value);
-    } catch {
-      // The same.
-    }
-  }
 }

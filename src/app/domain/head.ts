@@ -2,8 +2,18 @@ import { LANGUAGES, type Language } from './content.ts';
 import { WORDS } from './words.ts';
 
 export const SITE = 'https://guifami.github.io/';
-export const PATHS = { game: { pt: '', en: 'en/', es: 'es/' }, resume: { pt: 'resumo/', en: 'en/resume/', es: 'es/resumen/' }, missing: { pt: '404', en: '404', es: '404' } } as const;
+/** The game, and three pages for who prefers to read: the whole profile, half a minute of it, and the résumé to download. */
+export const PATHS = {
+  game: { pt: '', en: 'en/', es: 'es/' },
+  profile: { pt: 'perfil/', en: 'en/profile/', es: 'es/perfil/' },
+  brief: { pt: 'resumo/', en: 'en/brief/', es: 'es/resumen/' },
+  cv: { pt: 'curriculo/', en: 'en/resume/', es: 'es/curriculum/' },
+  missing: { pt: '404', en: '404', es: '404' },
+} as const;
 export type PageName = keyof typeof PATHS;
+export const PAGES = ['game', 'profile', 'brief', 'cv'] as const satisfies readonly PageName[];
+/** As the router writes it: with a bar before, and none after. */
+export const linkTo = (page: PageName, language: Language): string => `/${PATHS[page][language].replace(/\/$/, '')}`;
 
 export interface Head {
   title: string;
@@ -15,13 +25,13 @@ export interface Head {
 /** What search engines and messengers read before the page. */
 export function headFor(page: PageName, language: Language): Head {
   const words = WORDS[language];
-  const [title, about] = page === 'resume' ? [words.meta.resumeTitle, words.meta.resumeAbout] : page === 'missing' ? [words.missing.title, words.missing.text] : [words.meta.title, words.meta.about];
+  const [title, about] = page === 'missing' ? [words.missing.title, words.missing.text] : words.meta[page];
   const url = SITE + PATHS[page][language];
-  const image = `${SITE}share/${page === 'resume' ? 'resumo' : 'jogo'}-${language}.jpg`;
+  const image = `${SITE}share/${page === 'missing' ? 'game' : page}-${language}.jpg`;
   const meta = [
     { name: 'description', content: about },
     { name: 'robots', content: page === 'missing' ? 'noindex' : 'index, follow' },
-    { property: 'og:type', content: page === 'resume' ? 'profile' : 'website' },
+    { property: 'og:type', content: page === 'game' || page === 'missing' ? 'website' : 'profile' },
     { property: 'og:title', content: title },
     { property: 'og:description', content: about },
     { property: 'og:url', content: url },

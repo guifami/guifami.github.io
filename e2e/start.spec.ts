@@ -31,29 +31,63 @@ test.describe('the game opens @gpu', () => {
     await walks(other);
   });
 
-  test('again after "Read instead", in this tab with the button, and by itself in the next visit', async ({ page, context }) => {
+  test('again after the pages to read, by going back or by the door of the profile', async ({ page }) => {
     await page.goto('/');
     await drawn(page);
     await page.getByRole('button', { name: /Setlist/ }).click();
-    await page.getByRole('button', { name: 'Ler sem jogar' }).click();
-    await expect.poll(() => reading(page)).toBe(true);
-    await expect(page.locator('.notice')).toContainText('versão para ler');
-    // The next visit.
-    const next = await context.newPage();
-    await next.goto('/');
-    await drawn(next);
-    // The same tab, after a reload: still to read, and the button opens the game with sound.
-    await page.reload();
-    expect(await reading(page)).toBe(true);
-    await start(page).click();
+    await page.getByRole('link', { name: 'Ler sem jogar' }).click();
+    await expect(page).toHaveURL(/\/perfil\/?$/);
+    await expect(page.locator('h1')).toBeVisible();
+    await page.goBack();
     await drawn(page);
+    await walks(page);
+    // The résumé opens at its top, and who goes back finds the story where it was.
+    const depth = () => page.evaluate(() => Math.round(scrollY));
+    const before = await depth();
+    expect(before).toBeGreaterThan(3000);
+    const resume = page.locator('app-hud').getByRole('link', { name: 'Currículo' });
+    await resume.click();
+    await expect(page).toHaveURL(/\/curriculo\/?$/);
+    await expect.poll(depth).toBe(0);
+    await page.goBack();
+    await drawn(page);
+    await expect.poll(depth).toBe(before);
+    await resume.click();
+    await expect(page).toHaveURL(/\/curriculo\/?$/);
+    await page.locator('app-bar').getByRole('link', { name: 'Versão jogável' }).click();
+    await drawn(page);
+    await start(page).click();
     await expect(page.getByRole('button', { name: 'Desligar o som' })).toBeVisible();
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 10_000 }).toBeGreaterThan(100);
-    await walks(page);
+  });
+
+  test('with a photograph of the cover while the 3D is on its way, and the lights wait for it', async ({ page }) => {
+    let arrive = (): void => undefined;
+    const late = new Promise<void>((done) => (arrive = done));
+    await page.route(/world\/titulo/, async (route) => { await late; await route.continue(); });
+    await page.goto('/');
+    const photo = page.locator('picture.photo');
+    await expect(photo).toHaveCSS('opacity', '1');
+    // The letters are in the photograph: two names, one over the other, would be a mess.
+    await expect(page.locator('.hero h1')).toHaveCSS('opacity', '0');
+    await start(page).click();
+    await page.waitForTimeout(2500);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    arrive();
+    await drawn(page);
+    await expect(photo).toBeHidden();
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 15_000 }).toBeGreaterThan(100);
+  });
+
+  test('without the photograph of the cover for who arrives in the middle of the story', async ({ page }) => {
+    await page.goto('/#cidade');
+    await drawn(page);
+    await expect(page.locator('picture.photo')).toHaveCount(0);
+    await expect(page.locator('app-hud .set span').first()).toHaveText('Carreira Profissional', { timeout: 15_000 });
   });
 
   test('for who had asked to read in an older version', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('plugado.mode', 'read'));
+    await page.addInitScript(() => [localStorage, sessionStorage].forEach((it) => it.setItem('plugado.mode', 'read')));
     await page.goto('/');
     await drawn(page);
   });

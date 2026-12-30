@@ -27,5 +27,7 @@ ol a[aria-current]::before { left: 0.17rem; width: 1.2rem; height: 1.2rem; backg
 nav { display: flex; gap: 1.2rem; margin-top: auto; }
 nav a { color: inherit; padding: 0.5rem 0; font-weight: 600; }
 nav a[aria-current] { text-decoration-thickness: 0.2em; text-decoration-color: #0f8f86; }
-.mode { align-self: start; min-height: 2.75rem; margin: 0.4rem 0 1rem; padding: 0 1rem; border: 0; border-radius: 0.5rem; background: #10293a; color: #f4f8f9; font-weight: 700; cursor: pointer; }
-.paper > p { margin: 0; font-size: 0.9rem; color: #4d5560; }
+.modes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 1rem; }
+.modes > * { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 0.5rem; background: #10293a; color: #f4f8f9; font: 700 1rem/1 var(--text); text-decoration: none; cursor: pointer; }
+.modes > :hover { background: #17405a; }
+.legal { margin: 0; font-size: 0.9rem; color: #4d5560; }

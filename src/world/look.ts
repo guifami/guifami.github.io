@@ -58,6 +58,8 @@ export interface Key {
   /** Half the size of the area that gets shadows. */
   reach: number;
   soft: number;
+  /** How much softer the shadows get with each metre between who throws them and where they fall. For a set whose shadows come from its origin. */
+  spread?: number;
 }
 
 /** Where the camera stands when the figure is at the origin. */

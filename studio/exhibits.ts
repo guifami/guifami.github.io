@@ -4,12 +4,13 @@ import { plug } from './cast/instruments.ts';
 import { plain } from './cast/people.ts';
 import { Q, lamp, metal } from './kit.ts';
 import { NAME } from './lettering.ts';
-import { AQUA_CABLE, sign } from './scenes/titulo.ts';
+import { sign } from './scenes/titulo.ts';
 import { ball, block, fine, group, hoop, hose, painted, piece, pill, rod, slab, star, turned } from './sculpt/shapes.ts';
 import type { P3 } from './sculpt/sdf.ts';
 
 const cut = (points: [number, number][]): Shape => { const s = new Shape(); points.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](x, y)); s.closePath(); return s; };
 const flame = (k: number): Shape => { const s = new Shape(); s.moveTo(-0.16 * k, 0); s.bezierCurveTo(-0.34 * k, 0.25 * k, -0.06 * k, 0.34 * k, -0.1 * k, 0.66 * k); s.bezierCurveTo(0.12 * k, 0.5 * k, 0.1 * k, 0.4 * k, 0.12 * k, 0.32 * k); s.bezierCurveTo(0.3 * k, 0.2 * k, 0.22 * k, 0.04 * k, 0.1 * k, 0); s.closePath(); return s; };
+const AQUA_CABLE = plain('#27A89D', 0.36, { coat: 0.5 });
 const [NAVY, DEEP, WHITE, STEEL]: Look[] = [plain('#12304A', 0.4), plain('#0C2536', 0.5), plain('#F1F6F8', 0.45), metal('#C9D6DC', 0.22)];
 
 const GOLD: Look = plain('#F4B93A', 0.25, { coat: 1 });

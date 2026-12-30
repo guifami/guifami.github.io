@@ -1,13 +1,27 @@
 import { BackSide, Color, DataTexture, DoubleSide, LinearFilter, LinearMipmapLinearFilter, MeshBasicNodeMaterial, MeshStandardNodeMaterial, AdditiveBlending, RGBAFormat, RepeatWrapping, SRGBColorSpace, type Texture, Vector3, Vector4 } from 'three/webgpu';
 import {
-  Fn, abs, attribute, cameraPosition, cameraWorldMatrix, color, cross, dFdx, dFdy, dot, exp, float, floor, fract, int, ivec2, max, mix, mod, normalLocal, normalView, normalWorld, normalize,
-  pmremTexture, positionGeometry, positionLocal, positionView, positionWorld, pow, reflect, saturate, sign, sin, smoothstep, step, texture, textureLoad, uniform, varying, vec2, vec3, vec4,
+  Fn, abs, attribute, cameraPosition, cameraWorldMatrix, color, cross, dFdx, dFdy, dot, exp, float, floor, fract, int, interleavedGradientNoise, ivec2, max, mix, mod, normalLocal, normalView, normalWorld, normalize,
+  pmremTexture, positionGeometry, positionLocal, positionView, positionWorld, pow, reference, reflect, renderGroup, saturate, screenCoordinate, sign, sin, smoothstep, step, texture, textureLoad, uniform, varying, vec2, vec3, vec4,
+  vogelDiskSample,
 } from 'three/tsl';
 import { type Family, LIGHT_RANGE } from './format.ts';
 import type { SceneInfo } from './look.ts';
+import { UNSHAPED } from './shaped.ts';
 
 // The shading language of Three.js builds graphs whose types TypeScript cannot follow well.
 type N = any;
+
+/**
+ * Shadows as a real lamp makes them: sharp at the foot of who throws them, and softer as they get farther, which is what `spread` says.
+ * The library looks at five places around each point, too few for an edge as wide as that.
+ */
+export const penumbra = (spread: N, taps: number): N => Fn(({ depthTexture, shadowCoord, shadow }: N) => {
+  const texel: N = (reference('radius', 'float', shadow) as N).setGroup(renderGroup).mul(max(positionWorld.x.negate(), 0).mul(spread).add(1)).div(shadow.mapSize.x);
+  const turn: N = interleavedGradientNoise(screenCoordinate.xy).mul(Math.PI * 2);
+  let all: N = float(0);
+  for (let i = 0; i < taps; i++) all = all.add((texture(depthTexture, shadowCoord.xy.add((vogelDiskSample as N)(i, taps, turn).mul(texel))) as N).compare(shadowCoord.z));
+  return all.div(taps);
+});
 
 /** One small square with four kinds of noise, made here. Every texture in the world comes out of it. */
 export function noiseSquare(size = 256): DataTexture {
@@ -108,6 +122,9 @@ const CLEAR = (i: SceneInfo) => ({ color: i.sky.horizon, high: undefined as stri
 /** Columns of the table of joints: three rows of the matrix and six sides of light. */
 export const JOINT_WIDTH = 9;
 
+/** The picture inside a wet floor says how high each thing is, in parts of this many metres. */
+export const ECHO_HIGH = 16;
+
 /** The materials of one set. */
 export class Paint {
   private readonly envs: N[] = [];
@@ -131,7 +148,7 @@ export class Paint {
 
   /** Light that can be seen in the air. */
   private beam(): MeshBasicNodeMaterial {
-    const it = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, fog: false });
+    const it = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide, fog: false, mrtNode: UNSHAPED });
     const tint: N = pow(attribute('tint', 'vec4') as N, vec4(2.2));
     const mat: N = attribute('mat', 'vec4');
     const facing: N = abs(dot(normalWorld, normalize(cameraPosition.sub(positionWorld))));
@@ -157,37 +174,54 @@ export class Paint {
     );
   }
 
-  private surface(family: Family, photo: string | undefined, joints: DataTexture | null): MeshStandardNodeMaterial {
-    const { air, fine } = this;
-    const it = new MeshStandardNodeMaterial();
+  /** Puts each point where it is, and says how much light gets there and how high it is. */
+  private stand(it: MeshStandardNodeMaterial | MeshBasicNodeMaterial, joints: DataTexture | null): { light: N; high: N; normal: N } {
+    const { air } = this;
     const spot: N = attribute('position', 'vec4');
     const span: N = (uniform(1) as N).onObjectUpdate(({ object }: any) => object.userData.k ?? 1);
     const corner: N = (uniform(new Vector3()) as N).onObjectUpdate(({ object }: any, self: any) => self.value.fromArray(object.userData.o ?? [0, 0, 0]));
-    let light: N;
+    const own: N = (attribute('normal', 'vec4') as N).xyz;
     if (joints) {
       const id: N = int(spot.w.mul(32767).add(0.5));
       const cell = (c: number): N => textureLoad(joints, ivec2(int(c), id));
       const [r0, r1, r2] = [cell(0), cell(1), cell(2)];
       const turn = (n: N): N => normalize(vec3(dot(r0.xyz, n), dot(r1.xyz, n), dot(r2.xyz, n)));
+      const p: N = vec4(positionGeometry.mul(span).add(corner), 1);
       it.positionNode = Fn(() => {
-        const p: N = vec4(positionGeometry.mul(span).add(corner), 1);
-        normalLocal.assign(turn((attribute('normal', 'vec4') as N).xyz));
+        normalLocal.assign(turn(own));
         return vec3(dot(r0, p), dot(r1, p), dot(r2, p));
       })();
-      const n: N = turn((attribute('normal', 'vec4') as N).xyz);
+      const n: N = turn(own);
       const q: N = n.mul(n);
       const side = (a: N, b: N, v: N): N => mix(b.xyz, a.xyz, step(0, v));
-      light = varying(side(cell(3), cell(4), n.x).mul(q.x).add(side(cell(5), cell(6), n.y).mul(q.y)).add(side(cell(7), cell(8), n.z).mul(q.z)));
-    } else {
-      // The crowd jumps with the kick, each one at its own height.
-      const code: N = floor(spot.w.mul(32767).add(0.5));
-      const phase: N = floor(code.div(8)).div(64);
-      const hop: N = step(abs(mod(code, 8).sub(4)), 0.5).mul(abs(sin(air.tick.mul(Math.PI / 8).add(phase.mul(1.3)))).mul(0.13).mul(phase.mul(0.7).add(0.5)));
-      it.positionNode = positionGeometry.add(vec3(0, hop.div(span), 0));
-      const c: N = attribute('light', 'vec4');
-      const root: N = c.rgb.mul(c.a);
-      light = varying(root.mul(root).mul(LIGHT_RANGE));
+      return { light: varying(side(cell(3), cell(4), n.x).mul(q.x).add(side(cell(5), cell(6), n.y).mul(q.y)).add(side(cell(7), cell(8), n.z).mul(q.z))), high: varying(dot(r1, p)), normal: varying(n) };
     }
+    // The crowd jumps with the kick, each one at its own height.
+    const code: N = floor(spot.w.mul(32767).add(0.5));
+    const phase: N = floor(code.div(8)).div(64);
+    const hop: N = step(abs(mod(code, 8).sub(4)), 0.5).mul(abs(sin(air.tick.mul(Math.PI / 8).add(phase.mul(1.3)))).mul(0.13).mul(phase.mul(0.7).add(0.5)));
+    it.positionNode = positionGeometry.add(vec3(0, hop.div(span), 0));
+    const c: N = attribute('light', 'vec4');
+    const root: N = c.rgb.mul(c.a);
+    return { light: varying(root.mul(root).mul(LIGHT_RANGE)), high: varying(positionGeometry.y.mul(span).add(corner.y)), normal: varying(own) };
+  }
+
+  /** For the picture inside a wet floor: the plain colour of a thing in its light. The fourth number is how high it is. */
+  echo(joints: DataTexture | null): MeshBasicNodeMaterial {
+    const it = new MeshBasicNodeMaterial({ fog: false });
+    const { light, high, normal } = this.stand(it, joints);
+    const mat: N = attribute('mat', 'vec4');
+    const tint: N = varying(pow((attribute('tint', 'vec4') as N).rgb, vec3(2.2)));
+    const key: N = this.air.keyRgb.mul(saturate(dot(normal, this.air.keyDir)));
+    const glow: N = mat.z.mul(mat.z).mul(10).mul(joints ? 1 : this.glow());
+    it.fragmentNode = vec4(tint.mul(light.add(key).add(glow)), high.div(ECHO_HIGH));
+    return it;
+  }
+
+  private surface(family: Family, photo: string | undefined, joints: DataTexture | null): MeshStandardNodeMaterial {
+    const { air, fine } = this;
+    const it = new MeshStandardNodeMaterial();
+    const { light } = this.stand(it, joints);
 
     const tone: N = attribute('tint', 'vec4');
     const base: N = varying(pow(tone.rgb, vec3(2.2)));

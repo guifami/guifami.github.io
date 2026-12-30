@@ -1,11 +1,10 @@
 /* A backstage tag: paper, a hole, and the cable of the game through it. */
 :host { display: block; position: relative; background: var(--paper-card, #f4f8f9); color: var(--ink, #10293a); border-radius: 0.9rem; padding: 1.05rem 1.25rem 1.1rem; }
-:host::before { content: ''; position: absolute; top: 0.95rem; right: 1.1rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--board, #10293a); box-shadow: inset 0 0 0 0.16rem var(--own, #ff5a1f); }
+:host::before { content: ''; position: absolute; top: 0.95rem; right: 1.1rem; width: 0.95rem; height: 0.95rem; border-radius: 50%; background: var(--hole, var(--board, #10293a)); box-shadow: inset 0 0 0 0.16rem var(--own, #ff5a1f); }
 p { margin: 0; }
 .date { font: 700 0.86rem/1.2 var(--text); color: var(--soft, #4d5560); padding-right: 1.6rem; }
 h3 { margin: 0.12rem 1.6rem 0.4rem 0; font: 680 1.36rem/1.1 var(--sign); font-stretch: 108%; letter-spacing: -0.012em; text-wrap: balance; }
 .short { font-size: 1.06rem; line-height: 1.42; text-wrap: pretty; }
-.cover { display: block; margin: 0.8rem 0 0; border-radius: 0.2rem; box-shadow: 0 0 0 0.35rem #1b1c20; width: 11rem; height: auto; }
 .doors { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; margin-top: 0.8rem; }
 .doors a { color: inherit; font-weight: 650; text-underline-offset: 0.2em; padding: 0.35rem 0; }
 .doors .door { background: var(--door, #10293a); color: var(--door-ink, #f4f8f9); text-decoration: none; border-radius: 0.5rem; padding: 0.5rem 1rem; }

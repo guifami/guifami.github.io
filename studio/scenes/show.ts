@@ -5,7 +5,7 @@ import { type Look, PALETTE } from '../../src/world/look.ts';
 import type { Set3D } from '../build.ts';
 import { markbass, stack } from '../cast/amps.ts';
 import { cort } from '../cast/cort.ts';
-import { father, grandfather, mother } from '../cast/family.ts';
+import { father, grandfather, grandmother, mother } from '../cast/family.ts';
 import { acoustic, plug } from '../cast/instruments.ts';
 import { nord } from '../cast/nord.ts';
 import { SEAT, pearl } from '../cast/pearl.ts';
@@ -167,7 +167,7 @@ export default (): Set3D => {
   const stage4 = nord(); stage4.position.set(KEYS, H + 0.7, -4.0); stage4.rotation.y = turn; world.add(stage4);
   const pianist = onKeys(); pianist.root.position.set(KEYS - Math.sin(turn) * 0.46, H + 0.7, -4.0 - Math.cos(turn) * 0.46); pianist.root.rotation.y = turn; world.add(pianist.root);
   // Who was always there: the parents by the way, and the grandfather, who goes up with the two brothers.
-  world.add(father().root, mother().root, grandfather().root);
+  world.add(father().root, mother().root, grandmother().root, grandfather().root);
 
   const amp = markbass(...LAST_AMP.size); amp.position.set(...LAST_AMP.at); amp.rotation.y = LAST_AMP.turn; world.add(amp);
   for (const [x, turn] of [[13.4, 0.26], [30.9, -0.26]] as const) { const it = stack(1.5); it.position.set(x, H, -4.6); it.rotation.y = turn; world.add(it); }
