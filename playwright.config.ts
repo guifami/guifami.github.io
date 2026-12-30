@@ -8,7 +8,8 @@ export default defineConfig({
   workers: process.env['CI'] ? 2 : 4,
   retries: process.env['CI'] ? 1 : 0,
   timeout: 45_000,
-  reporter: [['list']],
+  // On GitHub each failure is also written on the run, where it can be read without an account.
+  reporter: process.env['CI'] ? [['list'], ['github']] : [['list']],
   grepInvert: process.env['CI'] ? /@gpu/ : undefined,
   use: {
     baseURL: process.env['SITE'] ?? 'http://127.0.0.1:4300',
