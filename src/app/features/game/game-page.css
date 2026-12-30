@@ -4,6 +4,8 @@ main { outline: none; }
 
 /* To read: a page with one picture for each phase. */
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: end; align-items: start; padding: 6rem clamp(1.2rem, 6vw, 6rem) clamp(2rem, 9vh, 6rem); }
+/* The words stand on the bottom of the screen. Until the last of them has come, the first ones would show too low, and jump. */
+.hero:not(:has(+ *)) { visibility: hidden; }
 /* The same letters and the same beam as on the sign of the cover: studio/lettering.ts. */
 h1 { margin: 0 0 0.6rem; line-height: 0; }
 h1 svg { width: min(44rem, 88vw, 110vh); fill: #f4f8f9; overflow: visible; }
