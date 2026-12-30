@@ -1,3 +1,4 @@
+import { Feet, stretch } from '../../app/domain/gait.ts';
 import type { Track } from '../../app/domain/track.ts';
 import type { Shot } from '../look.ts';
 import { PART, type Row, cycle, leap, mixRows, run, stand, surf, walk, wear } from '../puppet.ts';
@@ -11,8 +12,9 @@ export const ramp = (x: number, a: number, b: number): number => ease((x - a) / 
 export const window = (x: number, a: number, b: number, soft = 0.5): number => ramp(x, a - soft, a + soft) * (1 - ramp(x, b - soft, b + soft));
 export const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
-/** Figures change pose twelve times for each turn of the wheel, as in stop motion. The camera does not. */
-const stepped = (phase: number, n = 12): number => Math.floor(phase * n + 1e-6) / n;
+const STEPS = new WeakMap<Rig, Feet>();
+/** The feet of a figure, that go on from one frame to the next. */
+export const feetOf = (rig: Rig): Feet => { let it = STEPS.get(rig); if (!it) STEPS.set(rig, (it = new Feet())); return it; };
 
 export interface Walk {
   z?: number;
@@ -39,17 +41,19 @@ export function travel(rig: Rig, track: Track, x: number, m: Moment, { z = 0, as
   const person = rig.person;
   const b = person.build;
   const here = track.at(x);
-  const strides = track.strides(x, { walk: cycle(b, 'walk') * size, run: cycle(b, 'run') * size }) + shift;
-  const phase = stepped(strides);
+  const short = { walk: cycle(b, 'walk') * size, run: cycle(b, 'run') * size };
+  const long = stretch(m.speed, here.move === 'run' ? short.run : short.walk, b.leg * size);
+  const phase = feetOf(rig).step(track.strides(x, short) + shift, long);
+  const hurry = ease((long - 1.05) / 0.95);
   const ground = floor ?? ((at: number) => track.floor(at));
   const under = (ahead: number) => clamp((ground(x + ahead * size * m.way) - here.y) / size, -0.4, 0.5);
   const breath = Math.sin(m.pulse.time * 2.1 + shift);
   const pose = (move: string, t: number, tilt: number): Row => {
-    if (move === 'leap') return leap(b, stepped(t, 8));
-    if (move === 'slide') return surf(b, tilt, Math.sin(stepped(x * 0.6, 10) * 2 + shift));
+    if (move === 'leap') return leap(b, t);
+    if (move === 'slide') return surf(b, tilt, Math.sin(x * 1.2 + shift));
     const still = stand(b, breath, under);
     if (move === 'play' || move === 'ride') return still;
-    const go = move === 'run' ? run(b, phase, under, energy) : walk(b, phase, under, energy);
+    const go = move === 'run' ? run(b, phase, under, energy) : walk(b, phase, under, energy, hurry);
     return m.rest > 0 ? mixRows(go, still, ease(m.rest)) : go;
   };
   let r = pose(here.move, here.t, here.tilt);
@@ -82,7 +86,8 @@ export const HOUSE = { x: 50.85, z: -1.35, opens: 49.5 } as const;
 export function trot(rig: Rig, track: Track, x: number, m: Moment, { z = 0.35, size = 1, lift = 0, sit = 0, look = 0, y }: { z?: number; size?: number; lift?: number; sit?: number; look?: number; y?: number } = {}): void {
   if (m.x < 0 || m.x >= track.length) return void (rig.visible = false);
   const here = track.at(x);
-  const phase = stepped(x / (0.62 * size));
+  const short = 0.62 * size;
+  const phase = feetOf(rig).step(x / short, stretch(m.speed, short, 0.3 * size));
   const go = (1 - m.rest) * (1 - sit);
   rig.visible = true;
   rig.reset();

@@ -18,7 +18,7 @@
   </section>
 
   @for (phase of phases; track phase.id; let i = $index) {
-    <section class="phase" [id]="phase.id" [attr.aria-labelledby]="'h-' + phase.id">
+    <section class="phase" [id]="phase.id" [style]="phase.style" [attr.aria-labelledby]="'h-' + phase.id">
       <div class="lead" [class.on]="game.checkpoint() === phase.id">
         <p class="count">{{ w.checkpoint(i + 1, phases.length) }}</p>
         <h2 [id]="'h-' + phase.id">{{ w.phases[phase.id][0] }}</h2>

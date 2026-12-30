@@ -1,26 +1,26 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { HOUSE } from '../../world/acts/common';
-import { CRATES, FACTS, PICKS, SKILLS, SOURCES } from '../generated/content';
-import { LANGUAGES, countUses, review, writeDate } from './content';
-import { JOURNEY, PARTS, PLAYERS, SCREENS, SWAP, TWIN, WALL } from './journey';
+import { CRATES, FACTS, SKILLS, SOURCES } from '../generated/content';
+import { LANGUAGES, countUses, others, review, writeDate } from './content';
+import { JOURNEY, PARTS, TABLES, SCREENS, SWAP, TWIN, WALL } from './journey';
 import { CERTIFICATES, GROUPS, PANEL, layPanels, tileAt } from './panels';
 import { exportResume } from './resume';
+import { MARKS, THEMES, contrast } from './themes';
 import { WORDS } from './words';
 
 describe('content', () => {
-  it('has nothing wrong in what goes to the site', () => expect(review(FACTS, SOURCES, SKILLS, CRATES, PICKS)).toEqual([]));
+  it('has nothing wrong in what goes to the site', () => expect(review(FACTS, SOURCES, SKILLS, CRATES)).toEqual([]));
   it('complains about what is not confirmed, has no source or is too long', () => {
     const bad = { ...FACTS[0], id: 'bad', sources: [], title: { pt: 'x (a confirmar)', en: 'x', es: '' }, short: { ...FACTS[0].short, pt: 'a '.repeat(30) } };
     const found = review([bad], SOURCES, SKILLS, []).join('\n');
     for (const part of ['not confirmed', 'missing in es', 'more than 25 words', 'no source']) expect(found).toContain(part);
   });
-  it('puts every fact and pick inside its set', () => {
-    for (const it of [...FACTS.flatMap((f) => (f.place ? [f.place] : [])), ...PICKS]) expect(it.x).toBeLessThanOrEqual(JOURNEY.find((s) => s.id === it.set)!.track.length);
-    expect(PICKS).toHaveLength(12);
+  it('puts every fact inside its set', () => {
+    for (const it of FACTS.flatMap((f) => (f.place ? [f.place] : []))) expect(it.x).toBeLessThanOrEqual(JOURNEY.find((s) => s.id === it.set)!.track.length);
   });
   it('never points to the old site of the duo, that is gone', () => {
-    const all = JSON.stringify([FACTS, PICKS, SOURCES]);
+    const all = JSON.stringify([FACTS, SOURCES]);
     for (const gone of ['guierafa', 'web.archive.org', 'arquivado', 'archived']) expect(all).not.toContain(gone);
   });
   it('links the show of Jô to the page of who made it', () => {
@@ -88,7 +88,7 @@ describe('content', () => {
   });
   it('counts uses instead of trusting anybody', () => {
     const [java] = countUses([{ id: 'java', name: { pt: 'Java', en: 'Java', es: 'Java' }, group: 'linguagens' }], FACTS, CRATES);
-    expect(java.uses).toHaveLength(FACTS.filter((f) => f.tech?.includes('java')).length + CRATES.filter((c) => c.tech.includes('java')).length);
+    expect(java.uses).toHaveLength(FACTS.filter((f) => f.tech?.includes('java')).length + others(FACTS, CRATES).filter((c) => c.tech.includes('java')).length);
   });
   it('has the levels that Guilherme gave, and no others', () => {
     const level = (group: string) => Object.fromEntries(SKILLS.filter((s) => s.group === group).map((s) => [s.name.pt, WORDS.pt.skills.levels[s.level! - 1]]));
@@ -117,14 +117,28 @@ describe('content', () => {
   it('puts this very site first among his projects, with a door to its code', () => {
     const shop = FACTS.filter((f) => f.place?.set === 'loja' && f.featured);
     // He stops a little before each work, so that he does not stand in front of it.
-    expect(shop).toHaveLength(PLAYERS.length);
-    for (const [i, { place }] of shop.entries()) expect(Math.round((PLAYERS[i] - place!.x) * 10) / 10).toBe(i ? 1.8 : 2);
+    expect(shop).toHaveLength(TABLES.length);
+    for (const [i, { place }] of shop.entries()) expect(Math.round((TABLES[i] - place!.x) * 10) / 10).toBe(i ? 1.8 : 2);
     expect(shop[0]).toMatchObject({ id: 'portfolio', repos: [{ name: 'guifami.github.io', side: 'front' }] });
     for (const l of LANGUAGES) expect(JSON.stringify(exportResume(l, FACTS, SKILLS, CRATES))).toContain(shop[0].title[l]);
   });
   it('says the same things in the three languages', () => {
     const shape = (it: unknown): unknown => (Array.isArray(it) ? it.map(shape) : it && typeof it === 'object' ? Object.fromEntries(Object.entries(it).map(([k, v]) => [k, shape(v)])) : typeof it);
     for (const l of LANGUAGES) expect(shape(WORDS[l])).toEqual(shape(WORDS.pt));
+  });
+  it('writes the cards of every phase in colours that can be read', () => {
+    for (const [phase, t] of Object.entries(THEMES)) {
+      const pairs = { ink: [t.ink, t.paper], soft: [t.soft, t.paper], door: [t.doorInk, t.door], over: [t.doorInk, t.doorOn], box: [t.ink, t.box], number: [t.mark, t.box], sign: [t.boardInk, t.board], button: ['#071826', t.beam] };
+      for (const [name, [a, b]] of Object.entries(pairs)) expect(contrast(a, b), `${phase}, ${name}`).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const mark of Object.values(MARKS)) for (const t of [THEMES.cidade, THEMES.pix]) expect(contrast(mark, t.box)).toBeGreaterThanOrEqual(4.5);
+  });
+  it('shows each project of the shelves with a picture and three short lines', () => {
+    for (const f of FACTS.filter((it) => it.kind === 'project' && it.featured)) {
+      expect(f.points?.pt, f.id).toHaveLength(3);
+      expect(readFileSync(`public/images/projetos/${f.id}.webp`).length, f.id).toBeLessThan(90_000);
+    }
+    expect(FACTS.filter((f) => f.kind === 'project' && f.featured).flatMap((f) => f.repos!).every((r) => CRATES.some((c) => c.repo === r.name))).toBe(true);
   });
   it('exports a résumé without private data', () => {
     for (const l of LANGUAGES) {

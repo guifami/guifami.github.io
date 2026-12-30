@@ -15,6 +15,23 @@
     "en": "A bank for wizards. Draw a rune in the air to open the vault.",
     "es": "El banco de los magos. Dibuja una runa en el aire para abrir la bóveda."
   },
+  "points": {
+    "pt": [
+      "A ponta da varinha ilumina pedra, latão e ouro",
+      "Transferências viajam em mariposas de papel",
+      "O antifraude pode pedir uma runa ou segurar o envio"
+    ],
+    "en": [
+      "The tip of the wand lights stone, brass and gold",
+      "Transfers travel on paper moths",
+      "The fraud check may ask for a rune or hold the transfer"
+    ],
+    "es": [
+      "La punta de la varita ilumina piedra, latón y oro",
+      "Las transferencias viajan en polillas de papel",
+      "El antifraude puede pedir una runa o retener el envío"
+    ]
+  },
   "detail": {
     "pt": [
       "A decisão que define o projeto: iluminar uma foto. A cena é calculada antes, por path tracing, e a página guarda a cor, o metal e a distância de cada ponto para a varinha clarear tudo na hora.",

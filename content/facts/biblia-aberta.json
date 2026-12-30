@@ -15,6 +15,23 @@
     "en": "A Bible in a quiet prayer corner, with six versions and pages that turn under your finger.",
     "es": "Una Biblia en un rincón de oración, con seis versiones y páginas que se pasan con el dedo."
   },
+  "points": {
+    "pt": [
+      "Busca na Bíblia inteira, sem ligar para acentos",
+      "Versículos para marcar, ouvir e comparar",
+      "Leitura à luz do dia ou de uma vela"
+    ],
+    "en": [
+      "Search the whole Bible, accents or not",
+      "Verses to highlight, hear and compare",
+      "Read by daylight or by candlelight"
+    ],
+    "es": [
+      "Búsqueda en toda la Biblia, con o sin acentos",
+      "Versículos para marcar, escuchar y comparar",
+      "Lectura a la luz del día o de una vela"
+    ]
+  },
   "detail": {
     "pt": [
       "A decisão que define o projeto: o texto precisava parecer impresso. A página ao vivo tem a mesma curva da foto, e cada ponto recebe a luz exata daquele lugar.",

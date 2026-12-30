@@ -18,9 +18,9 @@ import { Book } from '../../state/book';
   `,
   styles: `
     :host { display: block; margin-top: 0.8rem; }
-    .open { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; background: #0b2536; color: #f4f8f9; font-weight: 700; text-decoration: none; }
-    .open:hover { background: #17405a; }
-    svg { width: 1.4rem; height: 1.4rem; fill: #5fe0d2; flex: none; }
+    .open { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; background: var(--door, #0b2536); color: var(--door-ink, #f4f8f9); font-weight: 700; text-decoration: none; }
+    .open:hover { background: var(--door-on, #17405a); }
+    svg { width: 1.4rem; height: 1.4rem; fill: currentColor; flex: none; }
     dialog { width: min(68rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); padding: clamp(0.6rem, 2vw, 1.2rem); border: 0; border-radius: 0.8rem; background: #f4f8f9; color: #10293a; box-shadow: 0 1.5rem 4rem rgb(4 18 30 / 0.6); }
     dialog::backdrop { background: rgb(4 18 30 / 0.78); }
     img { display: block; width: 100%; height: auto; max-height: calc(100dvh - 7.5rem); object-fit: contain; background: #fff; }

@@ -36,7 +36,7 @@ export const ROAD = makeTrack(0, [
   { to: 41, move: 'climb', shape: steps }, { to: WAVES.end, move: 'run', shape: drop },
 ]);
 /** At this place Gui says goodbye to his brother. The page goes on for `long` metres while the two of them stand there. */
-export const BYE = { x: 15.2, long: 9 } as const;
+export const BYE = { x: 15.2, long: 8 } as const;
 /** From the metres of the page to the ones of the cable. */
 export const inCable = (x: number): number => (x <= BYE.x ? x : Math.max(BYE.x, x - BYE.long));
 const conversor = makeTrack(0, [
@@ -183,11 +183,11 @@ export const GATES = [9.7, 21.4, 29.4] as const;
  */
 export const GRAD = { x: 9.7, z: -1.3, high: 0.36, from: 7.5, up: 9.0, robe: 9.5, click: 11.3, plain: 14.3, down: 14.8, back: 19.6 } as const;
 const formacao = makeTrack(0, [{ to: 35, move: 'walk' }]);
-/** The record players, in the order of the projects. */
-export const PLAYERS = [7.2, 14.5, 21, 27.5, 34, 40.5] as const;
-/** The first one is this very site, on a bigger stand. */
-export const FIRST = 1.32;
-const loja = makeTrack(0, [{ to: 54.5, move: 'walk' }]);
+/** The reading tables of the library, one for each project that is on the air. The first one is this very site. */
+export const TABLES = [7.2, 14.5, 21, 27.5, 34, 40.5, 46.3, 52.1, 57.9, 63.7, 69.5, 75.3] as const;
+/** The card index, with a drawer for each repository. */
+export const INDEX = 82.4;
+const loja = makeTrack(0, [{ to: 88, move: 'walk' }]);
 /** He sits at `BENCH` while the path goes on under him: each step there is a note. */
 export const BENCH = { at: 15.5, from: 15.5, to: 18.5, z: -1.7 } as const;
 /** His bass waits by the tail of the piano. He stops at `stop` from `from` to `leave`, takes it at `at`, and at `back` he is where the path is, with it. */

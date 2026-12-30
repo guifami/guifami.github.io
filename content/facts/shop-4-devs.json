@@ -1,0 +1,72 @@
+{
+  "id": "shop-4-devs",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 44.5
+  },
+  "title": {
+    "pt": "Shop 4 Devs",
+    "en": "Shop 4 Devs",
+    "es": "Shop 4 Devs"
+  },
+  "short": {
+    "pt": "Uma loja de tecnologia para desenvolvedores, com busca, carrinho e conta.",
+    "en": "A tech shop for developers, with search, a cart and an account.",
+    "es": "Una tienda de tecnología para desarrolladores, con búsqueda, carrito y cuenta."
+  },
+  "points": {
+    "pt": [
+      "Busca e categorias guardadas no endereço da página",
+      "Carrinho que continua cheio depois de fechar o navegador",
+      "Senha guardada só como hash"
+    ],
+    "en": [
+      "Search and categories kept in the page address",
+      "A cart that stays full after you close the browser",
+      "Passwords kept only as a hash"
+    ],
+    "es": [
+      "Búsqueda y categorías guardadas en la dirección de la página",
+      "Un carrito que sigue lleno al cerrar el navegador",
+      "La contraseña se guarda solo como hash"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "A tela só conhece o contrato do catálogo. Trocar a lista local por uma API é escrever outra implementação, sem mexer nas páginas.",
+      "A API da loja, em .NET e SQL Server, tem o próprio repositório."
+    ],
+    "en": [
+      "The screens only know the catalogue’s contract. Swapping the local list for an API means writing another implementation, without touching the pages.",
+      "The shop’s API, in .NET and SQL Server, has its own repository."
+    ],
+    "es": [
+      "Las pantallas solo conocen el contrato del catálogo. Cambiar la lista local por una API es escribir otra implementación, sin tocar las páginas.",
+      "La API de la tienda, en .NET y SQL Server, tiene su propio repositorio."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "csharp",
+    "dotnet",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/shop-4-devs-web/",
+  "repos": [
+    {
+      "name": "shop-4-devs-web",
+      "side": "front"
+    },
+    {
+      "name": "shop-4-devs-api",
+      "side": "back"
+    }
+  ],
+  "color": "#1C6E9C",
+  "featured": true
+}

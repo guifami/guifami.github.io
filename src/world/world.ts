@@ -28,6 +28,8 @@ export interface Moment {
   rest: number;
   /** 1 forwards, -1 backwards, and everything between while turning around. */
   way: number;
+  /** Metres in a second, without the jerks of a wheel. */
+  speed: number;
   /** 0 on a wide screen, 1 on a phone that stands up. */
   tall: number;
   /** Things that the visitor did here. */

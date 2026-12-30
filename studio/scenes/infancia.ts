@@ -93,7 +93,8 @@ function room(world: Group): void {
   for (const k of [-0.1, 0.1]) world.add(piece(hose(loop(k), 0.018, 96, 6), plain('#8A6A48', 0.5)));
   for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2; world.add(piece(block(0.32, 0.02, 0.07, 0.008, 1), PINE, [RAILS.x + RAILS.rx * Math.cos(a), 0.07, RAILS.z + RAILS.rz * Math.sin(a)], [0, -Math.atan2(Math.sin(a) * RAILS.rx, Math.cos(a) * RAILS.rz), 0])); }
   const cube = (x: number, y: number, z: number, look: Look, turn = 0, k = 0.27) => world.add(piece(fine(block(k, k, k, 0.03, 3), 0.12), look, [x, y + k / 2, z], [0, turn, 0]));
-  cube(5.98, 0.06, 0.34, BLUE, 0.2); cube(5.97, 0.33, 0.34, WHITE, -0.15); cube(6.0, 0.6, 0.33, AQUA, 0.35); cube(6.28, 0.06, 0.12, PINE, 0.6);
+  // Everything to build with is on the side to which he does not go.
+  cube(4.12, 0.06, 0.2, BLUE, 0.2); cube(4.11, 0.33, 0.2, WHITE, -0.15); cube(4.14, 0.6, 0.19, AQUA, 0.35); cube(3.86, 0.06, -0.08, PINE, 0.6);
 
   // The big things: a tent, a shelf with three toys, and the two beds.
   world.add(tent(2.35, -4.0), bunk(9.6, -4.7));
@@ -130,7 +131,7 @@ function yard(world: Group): { swings: Group[]; plank: Group } {
 
   // The swings: a frame with room for two.
   const top = 2.95;
-  const [sx, sz, half] = [15.9, -2.35, 1.35];
+  const [sx, sz, half] = [14.95, -2.35, 1.35];
   for (const s of [-1, 1]) for (const f of [-1, 1]) world.add(bar([sx + s * (half + 0.2), top, sz], [sx + s * (half + 0.42), 0, sz + f * 0.95], 0.06, BLUE));
   world.add(bar([sx - half - 0.3, top, sz], [sx + half + 0.3, top, sz], 0.07, BLUE));
   const swings = [0, 1].map((i) => {
@@ -159,9 +160,9 @@ function yard(world: Group): { swings: Group[]; plank: Group } {
   // The seesaw needs one on each end.
   const { middle, half: long, z } = TWIN;
   world.add(piece(fine(slab(new Shape([new Vector2(-0.42, 0), new Vector2(0.42, 0), new Vector2(0.1, PLANK.y - 0.04), new Vector2(-0.1, PLANK.y - 0.04)]), 0.42, 0.03, 3), 0.2), WHITE, [middle, 0, z - 0.21]), piece(rod(0.075, 0.56, 18), BLUE, [middle, PLANK.y - 0.03, z], [Q, 0, 0]));
-  const plank = live('gangorra', [middle, PLANK.y, z], piece(fine(block(long * 2 + 0.55, 0.09, 0.36, 0.035, 3), 0.25), AQUA));
+  const plank = live('gangorra', [middle, PLANK.y, z], piece(fine(block(long * 2 + 0.55, 0.09, PLANK.wide, 0.035, 3), 0.25), AQUA));
   for (const [s, tone] of [[-1, '#2E9E4F'], [1, '#FF7A2A']] as const) {
-    plank.add(piece(fine(block(0.44, 0.05, 0.4, 0.02, 2), 0.25), plain(tone, 0.5), [s * long, PLANK.seat - 0.03, 0]));
+    plank.add(piece(fine(block(0.44, 0.05, PLANK.wide + 0.05, 0.02, 2), 0.25), plain(tone, 0.5), [s * long, PLANK.seat - 0.03, 0]));
     const x = s * (long - 0.5);
     plank.add(bar([x, 0.03, 0], [x, 0.42, 0], 0.025, WHITE, 10), bar([x, 0.42, -0.2], [x, 0.42, 0.2], 0.03, WHITE, 10));
   }
@@ -183,7 +184,7 @@ export default (): Set3D => {
   const world = new Group();
   room(world);
   const { swings, plank } = yard(world);
-  world.add(...swings, plank, train(), live('bloco', [HOME.seat + 0.62, 0.19, 0.62], piece(fine(block(0.25, 0.25, 0.25, 0.03, 3), 0.12), plain('#FF7A2A', 0.5))));
+  world.add(...swings, plank, train(), live('bloco', [HOME.seat - 0.5, 0.19, 0.62], piece(fine(block(0.25, 0.25, 0.25, 0.03, 3), 0.12), plain('#FF7A2A', 0.5))));
   // From the socket behind him, out to the garden, and on.
   const points: P3[] = [[0.34, 0.62, -1.7], [0.5, 0.3, -1.72], [0.75, 0.06, -1.75], [2.4, 0.05, -1.95], [5, 0.05, -2.1], [7.6, 0.05, -1.7], [9.6, 0.05, -0.75], [11.4, 0.05, 0.35]];
   for (let x = 12.6; x < HOME.end - 0.3; x += 0.8) points.push([x, 0.05, 0.62 + Math.sin((HOME.end - x) * 0.9) * 0.1]);

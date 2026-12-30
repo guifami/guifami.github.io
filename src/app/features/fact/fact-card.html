@@ -11,6 +11,8 @@
   <p class="short">{{ short() }}</p>
 }
 
+@if (points().length) {<ul class="points">@for (line of points(); track $index) {<li>{{ line }}</li>}</ul>}
+@if (it.featured && it.kind === 'project') {<img [ngSrc]="'images/projetos/' + it.id + '.webp'" width="800" height="500" class="shot" [alt]="w.shot + ': ' + title()" />}
 @if (it.cover) {
   <img ngSrc="images/capa-rock-touche.png" width="236" height="213" [alt]="title()" class="cover" />
 }
@@ -25,6 +27,7 @@
     <a class="door code" [href]="'https://github.com/guifami/' + repo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 5.6 2 12l6.4 6.4 1.7-1.7L5.4 12l4.7-4.7zM15.600 5.6l-1.7 1.7 4.7 4.7-4.7 4.7 1.7 1.7L22 12z" /></svg>{{ w.code }}<span class="sr">, {{ w.newTab }}</span></a>
   </p>
 } @else if (it.repos; as repos) {<app-repos [repos]="repos" [of]="title()" />}
+@if (tech().length) {<ul class="tech">@for (skill of tech(); track skill.id) {<li><svg aria-hidden="true"><use [attr.href]="'images/tech.svg#' + skill.id" /></svg>{{ book.say(skill.name) }}</li>}</ul>}
 @if (videos()[0]; as video) {<app-video class="first" [id]="video.id" [url]="video.url" [title]="video.title" />}
 @if (related(); as other) {
   <p class="doors"><a class="door" [routerLink]="book.home()" [fragment]="other.id">{{ book.say(other.title) }}</a></p>

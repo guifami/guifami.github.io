@@ -41,9 +41,10 @@ O site abre em `http://127.0.0.1:4300`. Para desenvolver, `npm start`.
 - **Logotipos** ficam em `public/logos` e têm um interruptor cada em `src/app/domain/brands.ts` (`shown`). Desligado, a página mostra só o nome, e o letreiro 3D vira o nome escrito depois de refazer o cenário (`npm run sculpt -- cidade pix formacao`).
 - `src/app/domain/`: regras puras, sem Angular nem navegador. `ports/` e `infrastructure/`: som, memória e redes, atrás de interfaces.
 - `src/world/`: o palco em Three.js, com WebGPU e WebGL2 como plano B.
-- `studio/`: tudo é modelado por código, com funções de distância que viram malha. Não há modelo nem pacote baixado. As únicas imagens são a capa do CD, o diploma, o certificado, os ícones das tecnologias, os dois selos oficiais da AWS e os três do Itaú, redesenhados em vetor (`studio/badges`). O letreiro com o nome é montado em `studio/lettering.ts`.
+- `studio/`: tudo é modelado por código, com funções de distância que viram malha. Não há modelo nem pacote baixado. As únicas imagens são a capa do CD, as telas dos projetos, o diploma, o certificado, os ícones das tecnologias, os dois selos oficiais da AWS e os três do Itaú, redesenhados em vetor (`studio/badges`). O letreiro com o nome é montado em `studio/lettering.ts`.
 - **Certificados**: o campo `certificate` do fato aponta para a imagem em `public/images`. No diploma, os dados pessoais e o código de verificação foram cobertos na própria imagem. O original não entra no repositório.
 - `src/audio/`: uma composição original, tocada por um AudioWorklet. Cada fase acrescenta uma camada.
+- A trilha é original e tocada na hora por `src/audio/band.ts`. A partitura fica em `src/app/domain/score.ts`: um tema só, em doze movimentos, um para cada momento da história. `node studio/audio.ts --listen` grava cada um em `studio/out`.
 - Quem prefere menos movimento, ou não tem 3D, recebe a mesma história com quadros parados. Sem JavaScript, o texto continua inteiro.
 
 Não há servidor, banco de dados, chave nem serviço pago. As vagas coladas são comparadas no navegador e não são enviadas a ninguém. O e-mail da fase de contato é escrito na página e sai do próprio e-mail do visitante, por um link `mailto:` ou pelo Gmail.

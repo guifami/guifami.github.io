@@ -3,7 +3,7 @@
   "kind": "music",
   "place": {
     "set": "conversor",
-    "x": 22.6
+    "x": 21.4
   },
   "title": {
     "pt": "Agora, o meu mundo",
@@ -11,9 +11,9 @@
     "es": "Ahora, mi mundo"
   },
   "short": {
-    "pt": "Um abraço no meu irmão, e cada um no seu cabo. Daqui em diante, é a minha vida e o meu mundo.",
-    "en": "A hug for my brother, and each of us on his own cable. From here on, it is my life and my world.",
-    "es": "Un abrazo a mi hermano, y cada uno en su cable. De aquí en adelante, es mi vida y mi mundo."
+    "pt": "Um abraço no meu irmão, e sigo em frente. Daqui em diante, é a minha vida e o meu mundo.",
+    "en": "A hug for my brother, and on I go. From here on, it is my life and my world.",
+    "es": "Un abrazo a mi hermano, y sigo adelante. De aquí en adelante, es mi vida y mi mundo."
   },
   "sources": [
     "relato"

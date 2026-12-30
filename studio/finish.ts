@@ -2,7 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { type Language, LANGUAGES, writeDate } from '../src/app/domain/content.ts';
+import { type Language, LANGUAGES, others, writeDate } from '../src/app/domain/content.ts';
 import { PATHS, SITE } from '../src/app/domain/head.ts';
 import { GROUPS } from '../src/app/domain/panels.ts';
 import { exportResume } from '../src/app/domain/resume.ts';
@@ -50,7 +50,7 @@ ${of('career')}
 ## ${{ pt: 'Projetos', en: 'Projects', es: 'Proyectos' }[l]}
 
 ${of('project')}
-${CRATES.map((c) => `- [${c.name}](https://github.com/guifami/${c.repo}): ${c.language}, ${c.year}. ${c.about[l]}`).join('\n')}
+${others(FACTS, CRATES).map((c) => `- [${c.name}](https://github.com/guifami/${c.repo}): ${c.language}, ${c.year}. ${c.about[l]}`).join('\n')}
 
 ## ${w.page.education}
 

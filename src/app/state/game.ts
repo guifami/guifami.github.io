@@ -1,14 +1,14 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import type { Fact, SkillGroup } from '../domain/content';
 import type { SetId } from '../domain/journey';
+import { Feet, stretch } from '../domain/gait';
 import { Road, type Stride, follow, layCheckpoints, standAt } from '../domain/road';
-import { chordAt, mixAt, pulseAt, stepNote, touched } from '../domain/score';
-import { FACTS, PICKS } from '../generated/content';
+import { Conductor, mixAt, movementAt, pulseAt, touched } from '../domain/score';
+import { FACTS } from '../generated/content';
 import { Keeper } from '../ports/keeper';
-import { Sound, type Voice } from '../ports/sound';
+import { Sound } from '../ports/sound';
 import type { Frame } from '../ports/theater';
 
-const VOICES: Record<SetId, Voice> = { titulo: 'nylon', infancia: 'nylon', natal: 'nylon', troca: 'nylon', teatro: 'nylon', tv: 'lead', programas: 'lead', telas: 'lead', conversor: 'chip', cidade: 'synth', paineis: 'chip', pix: 'synth', formacao: 'piano', loja: 'nylon', piano: 'piano', show: 'piano' };
 /** How far, in metres, a card is still read. */
 const REACH = 3.6;
 const REACH_SMALL = 1.05;
@@ -57,10 +57,10 @@ export class Game {
 
   /** How much the light of the title has come on, from 0 to 1. */
   private spark = 0;
-  readonly picks = signal<readonly string[]>([]);
   private stride: Stride = standAt(0);
   private clock = 0;
-  private lag = 0;
+  private readonly conductor = new Conductor();
+  private readonly feet = new Feet();
   private steps = NaN;
   private sent = 0;
 
@@ -77,33 +77,36 @@ export class Game {
     if (this.plugged() && this.spark < 1) this.act('titulo', 'on', (this.spark = Math.min(1, this.spark + dt / 1.5)));
     const before = this.stride;
     const now = (this.stride = follow(before, road.placeAt(scroll), dt));
-    // The song commands the clock. Without it, the silent clock goes on from the same point.
-    this.clock += dt;
-    const song = this.sound.time();
-    if (song !== null) {
-      const gap = song - (this.clock + this.lag);
-      this.lag += Math.abs(gap) > 0.25 ? gap : gap * 0.08;
-    }
-    const time = this.clock + this.lag;
-    const pulse = { time, ...pulseAt(time) };
-
     const leg = road.legAt(now.place);
     const inside = now.place - leg.from;
-    const step = Math.floor(leg.track.strides(inside, { walk: 0.92, run: 1.5 }) * 2 + leg.from);
+    // The band commands the beat. Without it, the silent conductor goes on from the same point.
+    this.clock += dt;
+    const { conductor } = this;
+    conductor.want = movementAt(leg.id, inside, this.acts()[leg.id]);
+    conductor.go(dt);
+    const heard = this.sound.place();
+    if (heard) {
+      const gap = heard.id === conductor.id ? heard.tick - conductor.at : Infinity;
+      if (Math.abs(gap) > 2) [conductor.id, conductor.at] = [heard.id, heard.tick];
+      else { conductor.at += gap * 0.08; conductor.all += gap * 0.08; }
+    }
+    const pulse = { time: this.clock, tick: conductor.all, ...pulseAt(conductor.id, conductor.at) };
+
+    const step = Math.floor(this.feet.step(leg.track.strides(inside, { walk: 1.2, run: 1.7 }) + leg.from, stretch(now.pace, 1.2, 0.7)) * 2);
     if (step !== this.steps) {
       const jumped = Number.isNaN(this.steps) || Math.abs(step - this.steps) > 3;
       this.steps = step;
-      if (!jumped && this.sounding()) this.sound.play(VOICES[leg.id], stepNote(pulse.tick, step), leg.id === 'piano' ? 0.7 : 0.34);
+      if (!jumped && this.sounding()) this.sound.step(step, leg.id === 'piano' ? 0.6 : 0.26);
     }
     this.sent -= dt;
     if (this.sounding() && this.sent <= 0) {
       this.sent = 0.06;
-      this.sound.mix(touched(mixAt(leg.id, inside), leg.id, inside, this.acts()[leg.id], this.panel()), now.rest);
+      this.sound.mix(touched(mixAt(leg.id, inside), leg.id, inside, this.acts()[leg.id], this.panel()), conductor.want, now.rest);
     }
     const rounded = Math.round(now.place * 10) / 10;
     if (rounded !== this.place()) this.place.set(rounded);
     if (this.resting() !== now.still > 0.25) this.resting.set(now.still > 0.25);
-    return { place: now.place, rest: now.rest, way: now.way, pulse, states: this.acts() };
+    return { place: now.place, rest: now.rest, way: now.way, speed: now.pace, pulse, states: this.acts() };
   }
 
   /** Goes to a place. The scroll of the page is the only thing that moves; the world follows. */
@@ -114,19 +117,6 @@ export class Game {
     if (fact.place) this.goTo(this.road.of(fact.place.set, fact.place.x));
   }
 
-  /** The picks that this browser has already found. */
-  recall(): void {
-    const saved = (this.keeper.read('picks') ?? '').split(',');
-    this.picks.set(PICKS.filter((p) => saved.includes(p.id)).map((p) => p.id));
-  }
-  take(id: string): void {
-    if (this.picks().includes(id)) return;
-    this.picks.update((all) => [...all, id]);
-    this.keeper.write('picks', this.picks().join());
-    // Three notes of the chord of the moment, on top of the song.
-    const { notes } = chordAt(pulseAt(this.clock + this.lag).tick);
-    notes.slice(2).forEach((note, i) => setTimeout(() => this.pluck(note + 12, 0.6), i * 90));
-  }
   async plug(): Promise<void> {
     this.plugged.set(true);
     if (this.keeper.read('sound') !== 'off') await this.setSound(true);
@@ -141,8 +131,5 @@ export class Game {
     } catch {
       this.sounding.set(false);
     }
-  }
-  pluck(note: number, force = 0.6): void {
-    if (this.sounding()) this.sound.play(VOICES[this.leg().id], note, force);
   }
 }

@@ -71,7 +71,7 @@ test.describe('without movement', () => {
   test('the repositories of a project stay in a line, and say which part they are', async ({ page }) => {
     for (const path of ['/', '/resumo/']) {
       await page.goto(path);
-      const list = page.locator('app-repos').filter({ hasText: 'break-my-prod-api' });
+      const list = page.locator('app-repos').filter({ hasText: 'break-my-prod-web' });
       await expect(list.locator('.side')).toHaveText(['Frontend', 'Backend']);
       const boxes = async (what: string) => list.locator(what).evaluateAll((all) => all.map((e) => { const { left, right, top, bottom } = e.getBoundingClientRect(); return { left, right, top, bottom }; }));
       const [links, sides] = [await boxes('a'), await boxes('.side')];

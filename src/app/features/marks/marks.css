@@ -1,18 +1,7 @@
 :host { position: fixed; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }
-.spot, .jack { position: absolute; left: 0; top: 0; will-change: transform; }
-.spot, .jack { visibility: hidden; }
-.spot button { position: absolute; translate: -50% -50%; min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
-svg { display: block; }
-.spot svg { width: 1.9rem; fill: #ff5a1f; stroke: #7a2208; stroke-width: 2; animation: swing 2.5s ease-in-out infinite; transform-origin: 50% 0; }
-.spot .shine { fill: none; stroke: #ffc9ae; stroke-width: 3; stroke-linecap: round; }
-.spot button:hover svg { fill: #ff7d3d; }
+.jack { visibility: hidden; position: absolute; left: 0; top: 0; will-change: transform; }
 .jack { width: 9rem; height: 7rem; margin: -3.5rem 0 0 -4.5rem; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .jack:active { cursor: grabbing; }
 .jack i { position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem; border-radius: 50%; border: 0.22rem solid #5fe0d2; animation: call 1.8s ease-out infinite; }
-.told { position: absolute; left: 50%; bottom: 1.2rem; translate: -50% 1rem; margin: 0; width: min(34rem, calc(100vw - 2rem)); padding: 0.8rem 1.1rem; border-radius: 0.8rem; background: #0b2536; color: #f4f8f9; box-shadow: inset 0 0.22rem #5fe0d2; font-weight: 600; opacity: 0; transition: opacity 0.2s, translate 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
-.told.on { opacity: 1; translate: -50% 0; }
-.told small { display: block; margin-top: 0.2rem; font-size: 0.875rem; font-weight: 600; }
-@media (max-width: 700px) { .told { bottom: 5rem; } }
-@keyframes swing { 50% { rotate: 13deg; } from, to { rotate: -13deg; } }
 @keyframes call { from { scale: 0.7; opacity: 1; } to { scale: 1.35; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .spot svg, .jack i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .jack i { animation: none; } }

@@ -26,7 +26,7 @@ window.shoot = async ({ set, x, w, h, ratio, tier, gl, state, rest, way }) => {
   const ids = PLACES.filter((p) => s > p.from - 14 && s < p.from + p.act.length + 14).map((p) => p.id);
   await Promise.all(ids.map((id) => world.load(id)));
   const loaded = performance.now() - t0;
-  const still = { pulse: { time: 3.3, tick: 32.2, kick: 0.6, snare: 0, tune: 0.6 }, rest: rest ?? 0, way: way ?? 1, tall: Math.max(0, Math.min(1, (1.25 - w / h) / 0.6)) };
+  const still = { pulse: { time: 3.3, tick: 32.2, kick: 0.6, snare: 0, tune: 0.6 }, rest: rest ?? 0, way: way ?? 1, speed: 0, tall: Math.max(0, Math.min(1, (1.25 - w / h) / 0.6)) };
   for (let i = 0; i < 3; i++) { world.frame(s, still, { [set]: state ?? {} }); await new Promise(requestAnimationFrame); }
   await new Promise((r) => setTimeout(r, 250));
   const t = performance.now();

@@ -5,6 +5,7 @@ export interface Frame {
   place: number;
   rest: number;
   way: number;
+  speed: number;
   pulse: { time: number; tick: number; kick: number; snare: number; tune: number };
   states: Partial<Record<SetId, Record<string, number>>>;
 }

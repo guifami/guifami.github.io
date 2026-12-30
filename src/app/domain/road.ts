@@ -53,8 +53,10 @@ export function layCheckpoints(road: Road, facts: readonly { place?: { set: SetI
 }
 
 /** How the figure follows the finger of the visitor. Pure, so that a test can walk the whole way. */
-export interface Stride { place: number; speed: number; rest: number; way: number; still: number }
-export const standAt = (place: number): Stride => ({ place, speed: 0, rest: 1, way: 1, still: 9 });
+export interface Stride { place: number; speed: number; rest: number; way: number; still: number;
+  /** The speed as the legs feel it: it never changes at once. */
+  pace: number }
+export const standAt = (place: number): Stride => ({ place, speed: 0, rest: 1, way: 1, still: 9, pace: 0 });
 /** From here on it is not a walk but a change of place. */
 export const JUMP = 16;
 export function follow(now: Stride, target: number, dt: number): Stride {
@@ -67,5 +69,6 @@ export function follow(now: Stride, target: number, dt: number): Stride {
   const rest = Math.max(0, Math.min(1, now.rest + (still > 0.1 ? dt * 4 : -dt * 7)));
   const aim = moving ? Math.sign(speed) : Math.sign(now.way) || 1;
   const way = Math.max(-1, Math.min(1, now.way + Math.sign(aim - now.way) * Math.min(Math.abs(aim - now.way), dt * 7)));
-  return { place, speed, rest, way, still };
+  const pace = now.pace + (Math.abs(speed) - now.pace) * (1 - Math.exp(-dt * 5));
+  return { place, speed, rest, way, still, pace };
 }

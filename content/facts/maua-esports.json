@@ -1,0 +1,63 @@
+{
+  "id": "maua-esports",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 50.3
+  },
+  "title": {
+    "pt": "Mauá Esports",
+    "en": "Mauá Esports",
+    "es": "Mauá Esports"
+  },
+  "short": {
+    "pt": "O site do time de esportes eletrônicos do Instituto Mauá de Tecnologia.",
+    "en": "The website of the esports team at Instituto Mauá de Tecnologia.",
+    "es": "El sitio del equipo de deportes electrónicos del Instituto Mauá de Tecnologia."
+  },
+  "points": {
+    "pt": [
+      "Dez jogos, cada um com time e horários de treino",
+      "Estatísticas dos times em gráficos",
+      "Inscrição no processo seletivo"
+    ],
+    "en": [
+      "Ten games, each with its team and training times",
+      "Team statistics in charts",
+      "Sign-up for the selection process"
+    ],
+    "es": [
+      "Diez juegos, cada uno con equipo y horarios de entrenamiento",
+      "Estadísticas de los equipos en gráficos",
+      "Inscripción en el proceso de selección"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "Trabalho do segundo semestre no Instituto Mauá. As dez páginas de jogo são uma só, desenhada com os dados de uma lista: incluir um jogo é incluir um item."
+    ],
+    "en": [
+      "Second-semester coursework at Instituto Mauá. The ten game pages are a single one, drawn from a list: adding a game means adding an item."
+    ],
+    "es": [
+      "Trabajo del segundo semestre en el Instituto Mauá. Las diez páginas de juegos son una sola, dibujada con una lista: agregar un juego es agregar un elemento."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/maua-esports-web/",
+  "repos": [
+    {
+      "name": "maua-esports-web",
+      "side": "front"
+    }
+  ],
+  "color": "#12A5B5",
+  "featured": true
+}

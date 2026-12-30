@@ -3,17 +3,17 @@
   "kind": "project",
   "place": {
     "set": "loja",
-    "x": 47.7
+    "x": 81.2
   },
   "title": {
-    "pt": "Todos os outros projetos",
-    "en": "All the other projects",
-    "es": "Todos los demás proyectos"
+    "pt": "Todos os projetos",
+    "en": "All the projects",
+    "es": "Todos los proyectos"
   },
   "short": {
-    "pt": "Os outros repositórios, com busca. Comece pelo PIX Payments, que conversa com o meu trabalho.",
-    "en": "The other repositories, searchable. Start with PIX Payments, the one closest to my day job.",
-    "es": "Los demás repositorios, con búsqueda. Empieza por PIX Payments, el más cercano a mi trabajo."
+    "pt": "Tudo o que está no meu GitHub, com busca e filtro. Os que estão no ar têm um botão para acessar.",
+    "en": "Everything on my GitHub, with search and a filter. The live ones have a button to open them.",
+    "es": "Todo lo que está en mi GitHub, con búsqueda y filtro. Los que están en línea tienen un botón para acceder."
   },
   "sources": [
     "github"

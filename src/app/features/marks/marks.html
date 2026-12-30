@@ -3,17 +3,3 @@
   <!-- The button "start" does the same for who does not drag. -->
   <div #jack class="jack" aria-hidden="true" [title]="w.plugIt" (pointerdown)="grab($event)" (pointermove)="pull($event)" (pointerup)="drop()" (pointercancel)="drop()"><i></i></div>
 }
-@for (mark of shown(); track mark.id) {
-  <div #spot class="spot">
-    <button type="button" (click)="touch(mark)" [attr.aria-label]="w.picks.count">
-      <svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 42C14 38 3 21 3 11.500 3 5 11 2 20 2s17 3 17 9.500C37 21 26 38 20 42z" /><path class="shine" d="M9 11c1-3 6-4 10-4" /></svg>
-    </button>
-  </div>
-}
-<p class="told" role="status" [class.on]="!!told()">
-  @if (told(); as it) {
-    <strong>{{ w.picks.found(game.picks().length) }}</strong> {{ book.say(it.text) }}
-    @if (toldSource(); as from) {<small>{{ w.source }}: {{ book.say(from) }}</small>}
-    @if (game.picks().length === 12) {<small>{{ w.picks.opened }}</small>}
-  }
-</p>

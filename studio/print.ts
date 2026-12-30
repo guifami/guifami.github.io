@@ -17,7 +17,7 @@ const data = (path: string, type: string) => `data:${type};base64,${readFileSync
 const kb = (path: string) => `${path} ${Math.round(statSync(ROOT + path).size / 1000)} kB`;
 
 /** Where each phase poses for its picture. */
-const STILLS: Record<string, string> = { violao: 'infancia-32.4', noar: 'programas-32.8', conversor: 'conversor-9', cidade: 'cidade-21.5', habilidades: 'paineis-8', pix: 'pix-5.5', formacao: 'formacao-12', loja: 'loja-7.4', piano: 'piano-16.5', show: 'show-32.4' };
+const STILLS: Record<string, string> = { violao: 'infancia-32.4', noar: 'programas-32.8', conversor: 'conversor-9', cidade: 'cidade-21.5', habilidades: 'paineis-8', pix: 'pix-5.5', formacao: 'formacao-12.4', loja: 'loja-19.2', piano: 'piano-16.5', show: 'show-32.4' };
 
 /** Turns a picture into WebP or JPEG inside the browser, which already knows how. */
 async function pack(browser: Browser, from: string, to: string, type: string, quality: number): Promise<void> {

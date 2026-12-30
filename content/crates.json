@@ -19,6 +19,148 @@
     "highlight": true
   },
   {
+    "repo": "guifami.github.io",
+    "side": "front",
+    "name": "Plugado",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "angular",
+      "typescript",
+      "threejs",
+      "webgpu",
+      "acessibilidade"
+    ],
+    "about": {
+      "pt": "Um currículo jogável: um mundo 3D no navegador, sem servidor. O código está todo no GitHub.",
+      "en": "A résumé you can play: a 3D world in the browser, with no server. All of its code is on GitHub.",
+      "es": "Un currículum jugable: un mundo 3D en el navegador, sin servidor. Todo su código está en GitHub."
+    }
+  },
+  {
+    "repo": "break-my-prod-web",
+    "side": "front",
+    "name": "Quebre minha produção",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "angular",
+      "typescript",
+      "sse"
+    ],
+    "site": "https://guifami.github.io/break-my-prod-web/",
+    "about": {
+      "pt": "Derrube uma loja Java de verdade e veja agentes de IA acharem a causa.",
+      "en": "Take down a real Java shop and watch AI agents find out why.",
+      "es": "Tumba una tienda Java de verdad y mira cómo agentes de IA encuentran la causa."
+    }
+  },
+  {
+    "repo": "break-my-prod-api",
+    "side": "back",
+    "name": "Quebre minha produção API",
+    "language": "Java",
+    "year": 2026,
+    "tech": [
+      "java",
+      "spring",
+      "spring-ai",
+      "rag",
+      "mcp",
+      "fine-tuning",
+      "ia",
+      "postgresql",
+      "prometheus",
+      "docker",
+      "hexagonal",
+      "sse"
+    ],
+    "about": {
+      "pt": "O backend: a loja que quebra e os agentes de IA que investigam.",
+      "en": "The backend: the shop that breaks and the AI agents that investigate.",
+      "es": "El backend: la tienda que se cae y los agentes de IA que investigan."
+    }
+  },
+  {
+    "repo": "take-apart-ai-web",
+    "side": "front",
+    "name": "Desmonte uma IA",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "angular",
+      "typescript",
+      "threejs",
+      "python",
+      "pytorch",
+      "ia",
+      "docker"
+    ],
+    "site": "https://guifami.github.io/take-apart-ai-web/",
+    "about": {
+      "pt": "Uma rede neural roda numa placa 3D. Arranque uma memória, e ela trava nas palavras.",
+      "en": "A neural network runs on a 3D board. Pull out a memory chip and it starts to stutter.",
+      "es": "Una red neuronal funciona en una placa 3D. Arráncale una memoria y empieza a trabarse."
+    }
+  },
+  {
+    "repo": "moonlit-bank-web",
+    "side": "front",
+    "name": "Banco Plenilúnio",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "angular",
+      "typescript",
+      "threejs",
+      "webgpu",
+      "path-tracing"
+    ],
+    "site": "https://guifami.github.io/moonlit-bank-web/",
+    "about": {
+      "pt": "O banco dos bruxos. Desenhe uma runa no ar para abrir o cofre.",
+      "en": "A bank for wizards. Draw a rune in the air to open the vault.",
+      "es": "El banco de los magos. Dibuja una runa en el aire para abrir la bóveda."
+    }
+  },
+  {
+    "repo": "open-bible-web",
+    "side": "front",
+    "name": "Bíblia Aberta",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "angular",
+      "typescript",
+      "threejs",
+      "webgpu",
+      "path-tracing"
+    ],
+    "site": "https://guifami.github.io/open-bible-web/",
+    "about": {
+      "pt": "Uma Bíblia num cantinho de oração, com seis versões e páginas que viram no dedo.",
+      "en": "A Bible in a quiet prayer corner, with six versions and pages that turn under your finger.",
+      "es": "Una Biblia en un rincón de oración, con seis versiones y páginas que se pasan con el dedo."
+    }
+  },
+  {
+    "repo": "snow-globe-web",
+    "side": "front",
+    "name": "Natal Exagerado",
+    "language": "TypeScript",
+    "year": 2026,
+    "tech": [
+      "typescript",
+      "threejs"
+    ],
+    "site": "https://guifami.github.io/snow-globe-web/",
+    "about": {
+      "pt": "Um globo de neve com um nome gravado, enviado por link.",
+      "en": "A snow globe with a name engraved on it, sent as a link.",
+      "es": "Un globo de nieve con un nombre grabado, enviado por enlace."
+    }
+  },
+  {
     "repo": "iabmob-android",
     "side": "mobile",
     "name": "IABMob",

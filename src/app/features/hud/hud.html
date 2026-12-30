@@ -25,12 +25,6 @@
       @for (it of languages; track it.id) {<a [routerLink]="it.path" [attr.lang]="it.id" [attr.hreflang]="it.id" [attr.aria-current]="book.language() === it.id ? 'true' : null" (click)="close()">{{ it.name }}</a>}
     </nav>
     @if (playing()) {<button type="button" class="mode" (click)="close(); read.emit()">{{ w.reading }}</button>} @else {<button type="button" class="mode" (click)="play.emit()">{{ w.gaming }}</button>}
-    @if (playing() && game.picks().length) {
-      <p class="found">{{ w.picks.count }}: {{ game.picks().length }}/12</p>
-      @if (game.picks().length === 12) {
-        <section class="notes"><h3>{{ w.picks.backstage }}</h3><p>{{ w.picks.opened }}</p><ul>@for (note of w.picks.notes; track $index) {<li>{{ note }}</li>}</ul></section>
-      }
-    }
     <p>{{ w.personal }}</p>
   </div>
 </dialog>

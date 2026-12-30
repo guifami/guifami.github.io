@@ -20,6 +20,8 @@ export interface Fact {
   /** A delivery that fits in one number. The card shows it big, in the place of `short`. */
   metric?: { value: Words; label: Words };
   short: Words;
+  /** What there is to see in it, in a few short lines. */
+  points?: Words<readonly string[]>;
   detail?: Words<readonly string[]>;
   tech?: readonly string[];
   /** From YouTube, with its `id`, or from the page of who made it, with its address. The first one is always in sight. */
@@ -38,8 +40,6 @@ export interface Fact {
   related?: string;
   action?: 'crates' | 'contact';
 }
-/** A small extra fact, hidden somewhere on the way. */
-export interface Pick { id: string; set: SetId; x: number; y: number; text: Words; source: string }
 export type Source = Words & { url?: string };
 /** Which part of a project a repository is. Not everything is one of the two halves of a site. */
 export const SIDES = ['front', 'back', 'full', 'mobile', 'desktop', 'study'] as const;
@@ -93,7 +93,7 @@ export function writeDate(date: string, language: Language): string {
 }
 
 /** Everything that may be wrong with the content. An empty list means that it can be published. */
-export function review(facts: readonly Fact[], sources: Readonly<Record<string, Source>>, skills: readonly { id: string }[], crates: readonly Crate[], picks: readonly Pick[] = []): string[] {
+export function review(facts: readonly Fact[], sources: Readonly<Record<string, Source>>, skills: readonly { id: string }[], crates: readonly Crate[]): string[] {
   const out: string[] = [];
   const ids = new Set<string>();
   const known = new Set(skills.map((s) => s.id));
@@ -112,6 +112,10 @@ export function review(facts: readonly Fact[], sources: Readonly<Record<string, 
     words(`${fact.id}.short`, fact.short, 25);
     if (fact.metric) { words(`${fact.id}.metric.value`, fact.metric.value, 4); words(`${fact.id}.metric.label`, fact.metric.label, 18); }
     if (fact.detail) for (const language of LANGUAGES) if (fact.detail[language]?.length !== fact.detail.pt.length) out.push(`${fact.id}.detail: not the same in ${language}`);
+    if (fact.points) for (const language of LANGUAGES) {
+      if (fact.points[language]?.length !== fact.points.pt.length) out.push(`${fact.id}.points: not the same in ${language}`);
+      for (const line of fact.points[language] ?? []) if (line.split(/\s+/).length > 12) out.push(`${fact.id}.points: a long line in ${language}`);
+    }
     for (const { name, side } of fact.repos ?? []) if (!SIDES.includes(side)) out.push(`${fact.id}: which part is ${name}?`);
     if (!fact.sources.length) out.push(`${fact.id}: no source`);
     for (const source of fact.sources) if (!sources[source]) out.push(`${fact.id}: unknown source ${source}`);
@@ -126,12 +130,14 @@ export function review(facts: readonly Fact[], sources: Readonly<Record<string, 
     if (!SIDES.includes(crate.side)) out.push(`${crate.repo}: which part is it?`);
     for (const tech of crate.tech) if (!known.has(tech)) out.push(`${crate.repo}: unknown skill ${tech}`);
   }
-  for (const pick of picks) {
-    words(`pick ${pick.id}`, pick.text, 25);
-    if (!sources[pick.source]) out.push(`pick ${pick.id}: unknown source ${pick.source}`);
-  }
   return out;
 }
+
+/** The repositories that do not have a card of their own. */
+export const others = (facts: readonly Fact[], crates: readonly Crate[]): Crate[] => {
+  const shown = new Set(facts.flatMap((f) => (f.repos ?? []).map((r) => r.name)));
+  return crates.filter((c) => !shown.has(c.repo));
+};
 
 export function countUses(skills: readonly Omit<Skill, 'uses'>[], facts: readonly Fact[], crates: readonly Crate[]): Skill[] {
   return skills
@@ -139,7 +145,7 @@ export function countUses(skills: readonly Omit<Skill, 'uses'>[], facts: readonl
       ...skill,
       uses: [
         ...facts.filter((f) => f.tech?.includes(skill.id)).map((f) => ({ name: f.title, fact: f.id })),
-        ...crates.filter((c) => c.tech.includes(skill.id)).map((c) => ({ name: { pt: c.name, en: c.name, es: c.name }, url: `https://github.com/guifami/${c.repo}` })),
+        ...others(facts, crates).filter((c) => c.tech.includes(skill.id)).map((c) => ({ name: { pt: c.name, en: c.name, es: c.name }, url: `https://github.com/guifami/${c.repo}` })),
       ],
     }))
     .filter((skill) => skill.group || skill.uses.length > 0);

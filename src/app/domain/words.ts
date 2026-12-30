@@ -20,6 +20,7 @@ const pt = {
   sources: 'Fontes',
   watch: 'Ver o vídeo',
   open: 'Acessar',
+  shot: 'Página do projeto',
   codeOf: 'Código de',
   code: 'Ver o código no GitHub',
   sides: { front: 'Frontend', back: 'Backend', full: 'Frontend e backend', mobile: 'App de celular', desktop: 'App de computador', study: 'Exercícios' },
@@ -75,7 +76,6 @@ const pt = {
     title: 'Vamos conversar?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Escreva um e-mail para mim', subject: 'Assunto', body: 'Mensagem', topic: 'Contato pelo site', send: 'Enviar e-mail', gmail: 'Enviar pelo Gmail',
     opened: 'Seu e-mail abriu com a mensagem pronta: é só confirmar o envio. Se nada abriu, use o Gmail ou escreva para', note: 'A mensagem sai do seu próprio e-mail, para',
   },
-  picks: { notes: ["O 3D não tem nenhum modelo baixado: bonecos, instrumentos e cidade são fórmulas esculpidas por código.", "A luz do cenário é calculada antes, raio por raio, e guardada nos pontos da malha. Só os bonecos são iluminados ao vivo.", "Os bonecos mudam de pose doze vezes por volta, como em stop motion. A câmera corre lisa.", "A mesma posição mostra sempre a mesma cena. Por isso dá para voltar, dar F5 ou mandar o link de qualquer ponto.", "A música é uma só, com sete camadas. Violão, baixo e guitarra são cordas simuladas, e cada passo cai numa nota do acorde.", "Não há servidor, cookie nem rastreador. O custo mensal do site é zero."] as readonly string[], found: (n: number) => `Palheta ${n} de 12`, count: 'Palhetas', backstage: 'Bastidores', opened: 'Você achou as 12. Os bastidores estão abertos.' },
   vacancy: {
     title: 'Cole sua vaga', hint: 'Cole a descrição da vaga e veja o que bate com o meu perfil. A conta é feita aqui, no seu navegador, e nada é enviado.', field: 'Descrição da vaga', run: 'Comparar', met: 'Atendido', partial: 'Parcial', missing: 'Não encontrei no meu perfil', empty: 'Não reconheci nenhum requisito nesse texto. Tente colar a lista de requisitos.', evidence: 'Onde', none: 'Nada nesta lista.',
   },
@@ -109,6 +109,7 @@ const en: WordBook = {
   sources: 'Sources',
   watch: 'Watch the video',
   open: 'Open',
+  shot: 'Page of the project',
   codeOf: 'Code for',
   code: 'See the code on GitHub',
   sides: { front: 'Frontend', back: 'Backend', full: 'Frontend and backend', mobile: 'Mobile app', desktop: 'Desktop app', study: 'Exercises' },
@@ -164,7 +165,6 @@ const en: WordBook = {
     title: 'Shall we talk?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Write me an email', subject: 'Subject', body: 'Message', topic: 'Contact from your site', send: 'Send email', gmail: 'Send with Gmail',
     opened: 'Your email app opened with the message ready: just confirm it. If nothing opened, use Gmail or write to', note: 'The message goes from your own email, to',
   },
-  picks: { notes: ["Not one 3D model was downloaded: figures, instruments and city are formulas, sculpted in code.", "The light of the scenery is worked out beforehand, ray by ray, and stored in the points of the mesh. Only the figures are lit live.", "The figures change pose twelve times per cycle, as in stop motion. The camera runs smooth.", "The same position always shows the same scene. That is why you can go back, reload or share a link to any spot.", "There is one piece of music, in seven layers. Guitars and bass are simulated strings, and every step lands on a note of the chord.", "No server, no cookies, no trackers. The site costs nothing a month."], found: (n) => `Pick ${n} of 12`, count: 'Picks', backstage: 'Backstage', opened: 'You found all 12. The backstage door is open.' },
   vacancy: {
     title: 'Paste your job post', hint: 'Paste a job description and see what matches my profile. It is worked out right here in your browser, and nothing is sent.', field: 'Job description', run: 'Compare', met: 'Covered', partial: 'Partly', missing: 'Not found in my profile', empty: 'I did not recognise any requirement in that text. Try pasting the list of requirements.', evidence: 'Where', none: 'Nothing here.',
   },
@@ -197,6 +197,7 @@ const es: WordBook = {
   sources: 'Fuentes',
   watch: 'Ver el video',
   open: 'Acceder',
+  shot: 'Página del proyecto',
   codeOf: 'Código de',
   code: 'Ver el código en GitHub',
   sides: { front: 'Frontend', back: 'Backend', full: 'Frontend y backend', mobile: 'App móvil', desktop: 'App de escritorio', study: 'Ejercicios' },
@@ -252,7 +253,6 @@ const es: WordBook = {
     title: '¿Conversamos?', github: 'GitHub', linkedin: 'LinkedIn', mail: 'Escríbeme un correo', subject: 'Asunto', body: 'Mensaje', topic: 'Contacto desde el sitio', send: 'Enviar correo', gmail: 'Enviar con Gmail',
     opened: 'Tu correo se abrió con el mensaje listo: solo confirma el envío. Si no se abrió nada, usa Gmail o escribe a', note: 'El mensaje sale de tu propio correo, hacia',
   },
-  picks: { notes: ["No se descargó ningún modelo 3D: muñecos, instrumentos y ciudad son fórmulas esculpidas con código.", "La luz del escenario se calcula antes, rayo por rayo, y se guarda en los puntos de la malla. Solo los muñecos se iluminan en vivo.", "Los muñecos cambian de pose doce veces por vuelta, como en stop motion. La cámara corre suave.", "La misma posición muestra siempre la misma escena. Por eso puedes volver, recargar o compartir el enlace de cualquier punto.", "La música es una sola, con siete capas. Guitarras y bajo son cuerdas simuladas, y cada paso cae en una nota del acorde.", "Sin servidor, sin cookies y sin rastreadores. El sitio cuesta cero al mes."], found: (n) => `Púa ${n} de 12`, count: 'Púas', backstage: 'Detrás del escenario', opened: 'Encontraste las 12. La puerta de atrás está abierta.' },
   vacancy: {
     title: 'Pega tu vacante', hint: 'Pega la descripción del puesto y mira qué coincide con mi perfil. La cuenta se hace aquí, en tu navegador, y no se envía nada.', field: 'Descripción del puesto', run: 'Comparar', met: 'Cumplido', partial: 'Parcial', missing: 'No lo encontré en mi perfil', empty: 'No reconocí ningún requisito en ese texto. Prueba a pegar la lista de requisitos.', evidence: 'Dónde', none: 'Nada en esta lista.',
   },

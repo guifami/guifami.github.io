@@ -29,9 +29,3 @@ nav a { color: inherit; padding: 0.5rem 0; font-weight: 600; }
 nav a[aria-current] { text-decoration-thickness: 0.2em; text-decoration-color: #0f8f86; }
 .mode { align-self: start; min-height: 2.75rem; margin: 0.4rem 0 1rem; padding: 0 1rem; border: 0; border-radius: 0.5rem; background: #10293a; color: #f4f8f9; font-weight: 700; cursor: pointer; }
 .paper > p { margin: 0; font-size: 0.9rem; color: #4d5560; }
-.found { font-weight: 750; font-size: 1.05rem !important; color: inherit !important; margin-bottom: 0.8rem !important; }
-.notes { margin-bottom: 1.2rem; }
-.notes h3 { margin: 0 0 0.3rem; font: 680 1.2rem/1.1 var(--sign); }
-.notes p { margin: 0; }
-.notes ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
-.notes li { margin: 0.45rem 0; }

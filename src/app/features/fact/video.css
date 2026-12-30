@@ -1,6 +1,6 @@
 :host { display: block; }
-a { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem; background: #10293a; color: #f4f8f9; text-decoration: none; font-weight: 600; line-height: 1.25; }
-a:hover { background: #17405a; }
+a { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.7rem; border-radius: 0.5rem; background: var(--door, #10293a); color: var(--door-ink, #f4f8f9); text-decoration: none; font-weight: 600; line-height: 1.25; }
+a:hover { background: var(--door-on, #17405a); }
 .reel { flex: none; width: 2.4rem; height: 1.7rem; border-radius: 0.35rem; background: linear-gradient(#ff8a2e, #e32517); position: relative; }
 .reel::after { content: ''; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border: 0.36rem solid transparent; border-left: 0.6rem solid #f4f8f9; border-right: 0; translate: 0.06rem 0; }
 iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 0.5rem; background: #17405a; }

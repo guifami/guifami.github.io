@@ -1,7 +1,7 @@
 import { JOURNEY } from './journey';
 import { FACTS } from '../generated/content';
 import { JUMP, Road, follow, layCheckpoints, standAt } from './road';
-import { LOOP, MARKS, chordAt, mixAt, pulseAt, stepNote, touched } from './score';
+import { Conductor, MARKS, MOVEMENTS, type Movement, type MovementId, chordAt, mixAt, movementAt, pulseAt, stepNote, touched, voicing } from './score';
 
 describe('road', () => {
   const road = new Road();
@@ -36,8 +36,34 @@ describe('checkpoints', () => {
 });
 
 describe('score', () => {
+  const all = Object.entries(MOVEMENTS) as [MovementId, Movement][];
   it('puts every step on a note of the chord', () => {
-    for (let tick = 0; tick < LOOP; tick += 5) for (let step = -4; step < 8; step++) expect(chordAt(tick).notes.map((n) => n % 12)).toContain(stepNote(tick, step) % 12);
+    for (const [id, { bars }] of all) for (let tick = 0; tick < bars * 16; tick += 5) for (let step = -4; step < 8; step++) expect(voicing(id, tick, 62)).toContain(stepNote(id, tick, step));
+  });
+  it('has as many bars of tune as of harmony, and every long note rests on its chord', () => {
+    for (const [id, { tune, bars, key }] of all) {
+      expect(tune.at(-1)![0]).toBeLessThan(bars * 16);
+      for (const [at, semitones, length] of tune) if (length >= 8) {
+        const { bass, tones } = chordAt(id, at);
+        expect([...tones, (bass + 12) % 12], `${id}, bar ${Math.floor(at / 16) + 1}`).toContain(((semitones % 12) + 12) % 12);
+        expect(key + semitones).toBeGreaterThan(50); expect(key + semitones).toBeLessThan(88);
+      }
+    }
+  });
+  it('gives each time of his life its own music, and the second voice only while his brother is there', () => {
+    expect(new Set(JOURNEY.map((s) => movementAt(s.id, 1))).size).toBeGreaterThanOrEqual(9);
+    for (const id of ['cidade', 'paineis', 'pix', 'formacao', 'loja', 'piano'] as const) for (const [, m] of MARKS[id]) expect(m.duo).toBe(0);
+    expect(mixAt('infancia', 5).duo).toBe(0); expect(mixAt('infancia', 40).duo).toBeGreaterThan(0.5);
+    expect(mixAt('conversor', 16).duo).toBeGreaterThan(0.5); expect(mixAt('conversor', 24).duo).toBe(0); expect(mixAt('show', 25).duo).toBe(1);
+    expect([movementAt('pix', 46), movementAt('pix', 46, { fixed: 1 })]).toEqual(['pulso', 'cidade']);
+  });
+  it('changes the music only at a half bar', () => {
+    const it = new Conductor('infancia');
+    for (let i = 0; i < 200; i++) it.go(0.01);
+    it.want = 'violao';
+    let before = it.at;
+    while (it.id === 'infancia') { before = it.at; it.go(0.01); }
+    expect(before % 8).toBeGreaterThan(7.8); expect(it.at).toBeLessThan(0.2);
   });
   it('has a mark at the end of each set and no hole between them', () => {
     for (const { id, track } of JOURNEY) {
@@ -47,9 +73,9 @@ describe('score', () => {
     }
   });
   it('keeps the beat between 0 and 1 without any sound', () => {
-    for (let t = 0; t < 12; t += 0.013) for (const v of [pulseAt(t).kick, pulseAt(t).snare, pulseAt(t).tune]) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
+    for (const [id] of all) for (let t = 0; t < 40; t += 0.13) for (const v of Object.values(pulseAt(id, t))) { expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(1); }
   });
-  it('puts the band out of tune at the Incident until it is fixed', () => {
+  it('takes pieces out of the music at the Incident until it is fixed', () => {
     const mix = mixAt('pix', 46);
     expect(touched(mix, 'pix', 46).fault).toBeGreaterThan(0.3);
     expect(touched(mix, 'pix', 46, { fixed: 1 })).toEqual(mix);

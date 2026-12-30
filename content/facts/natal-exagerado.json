@@ -15,6 +15,23 @@
     "en": "A snow globe with a name engraved on it, sent as a link.",
     "es": "Un globo de nieve con un nombre grabado, enviado por enlace."
   },
+  "points": {
+    "pt": [
+      "O nome fica na placa e também é escrito com neve",
+      "O exagero vai de “Discreto” a “Visto do espaço”",
+      "Três canções antigas, tocadas pelo navegador"
+    ],
+    "en": [
+      "The name goes on the plaque and is written in snow too",
+      "It goes from “Discreet” to “Seen from space”",
+      "Three old carols, played by the browser"
+    ],
+    "es": [
+      "El nombre queda en la placa y también se escribe con nieve",
+      "Va de “Discreto” a “Visto desde el espacio”",
+      "Tres canciones antiguas, tocadas por el navegador"
+    ]
+  },
   "detail": {
     "pt": [
       "A decisão que define o projeto: não ter servidor. O recado viaja inteiro no próprio link, depois do #, e nunca passa por ninguém no caminho."

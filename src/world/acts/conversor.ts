@@ -5,11 +5,10 @@ import { BYE, INPUT, JOURNEY, ROAD as track, WAVES, grain, inCable, stepped, wav
 import { type SceneInfo, type Shot, mixInfo } from '../look.ts';
 import type { Air } from '../paint.ts';
 import { sky } from '../sky.ts';
-import { PART, type Row, mixRows, put, stand } from '../puppet.ts';
+import { PART, type Row, mixRows, put, stand, walk } from '../puppet.ts';
 import type { Act, LiveSet, Moment, Rig } from '../world.ts';
 import { burst, dive } from './dive.ts';
 import { calm, clamp, ease, hide, lerp, mixShots, office, ramp, side, travel, window } from './common.ts';
-import { settle } from './gigs.ts';
 
 type N = any;
 const { length } = JOURNEY.find((s) => s.id === 'conversor')!.track;
@@ -23,20 +22,8 @@ export function hills(x: number, z: number): number {
   return wave(x + z * 0.32) * (1 + k * 0.45) + k * (0.55 * Math.sin(x * 0.42 + z * 0.9) + -z * 0.21);
 }
 
-/** From the place of the goodbye a second cable leaves, a green one, up to a hill of its own. `u` goes from 0 to 1 along it. */
-const TURNS = [[14.2, 0.46], [14.55, -1.0], [14.75, -2.5], [14.25, -3.9], [13.35, -5.15]] as const;
-export const HILL = { x: 13.35, z: -5.15 } as const;
-export function branch(u: number): { x: number; y: number; z: number } {
-  const t = clamp(u) * (TURNS.length - 1);
-  const i = Math.min(TURNS.length - 2, Math.floor(t));
-  const f = t - i;
-  const [a, b, c, d] = [TURNS[Math.max(0, i - 1)], TURNS[i], TURNS[i + 1], TURNS[Math.min(TURNS.length - 1, i + 2)]];
-  const at = (k: 0 | 1): number => 0.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f ** 3);
-  const [x, z] = [at(0), at(1)];
-  return { x, y: hills(x, z) + 0.05, z };
-}
-/** The post with the two names. */
-export const POST = { x: 16.25, z: -1.25 } as const;
+/** Where Rafa stays: at the side of the way, a step behind. */
+export const ASIDE = { x: 13.55, z: -0.95 } as const;
 
 const DIGITAL: Partial<SceneInfo> = {
   key: { from: [6, 9, 8], to: [0, 0.5, -1.5], color: '#D8EBFF', power: 1.15, reach: 8.5, soft: 3 },
@@ -58,7 +45,7 @@ const MORNING: Partial<SceneInfo> = {
 const DAY = [40, 49] as const;
 
 /** The steps of the goodbye, in metres of the page after the place where they stop. */
-const STEP = { meet: 1.1, hug: 1.9, loose: 4.0, clap: 4.7, leave: 5.3, arrive: 10.4 } as const;
+const STEP = { meet: 1.1, hug: 1.9, loose: 4.0, leave: 4.6, aside: 5.7 } as const;
 
 export const conversor: Act = {
   length,
@@ -81,11 +68,12 @@ export const conversor: Act = {
     const hug: Shot = tall > 0.5
       ? { at: [BYE.x + 0.15, here + 1.6, 7.6], look: [BYE.x + 0.3, here + 1.4, -0.3], fov: 33, focus: [6.9, 3.2, 0.6] }
       : { at: [BYE.x - 1.2, here + 1.35, 5.4], look: [BYE.x - 0.55, here + 1.0, -0.3], fov: 33, focus: [5.8, 3, 0.7] };
+    // Who stays is in the corner of the picture, and who goes in the middle of it.
     const apart: Shot = tall > 0.5
-      ? { at: [BYE.x + 0.1, here + 2.5, 11.8], look: [BYE.x - 0.05, here + 2.5, -1.8], fov: 37, focus: [12.6, 7.5, 0.45] }
-      : { at: [BYE.x + 0.2, here + 2.2, 8.8], look: [BYE.x - 0.45, here + 1.75, -1.8], fov: 35, focus: [10.6, 7, 0.45] };
-    own = mixShots(own, hug, ramp(s, -0.9, 1.6) * (1 - ramp(s, 4.4, 6.2)));
-    return mixShots(own, apart, ramp(s, 4.4, 6.6) * (1 - ramp(s, BYE.long + 0.4, BYE.long + 4.2)));
+      ? { at: [BYE.x - 0.6, here + 2.1, 10.6], look: [BYE.x - 0.6, here + 1.9, -0.4], fov: 35, focus: [9.8, 5.5, 0.5] }
+      : { at: [BYE.x + 0.55, here + 1.75, 7.2], look: [BYE.x + 0.5, here + 1.2, -0.4], fov: 34, focus: [7.8, 5, 0.5] };
+    own = mixShots(own, hug, ramp(s, -0.9, 1.6) * (1 - ramp(s, 4.2, 5.8)));
+    return mixShots(own, apart, ramp(s, 4.2, 6) * (1 - ramp(s, BYE.long + 0.4, BYE.long + 4.2)));
   },
 
   dress(set, air, fine) {
@@ -102,7 +90,7 @@ export const conversor: Act = {
     set.loose['walker'].value = x;
     set.loose['sun'].visible = x < 15.1;
     // Seen from the studio of television, through the socket, nobody is in here yet, and nothing of the goodbye is ready.
-    hide(gui, rafa, teen, set.rig('palco-rafa'));
+    hide(gui, rafa, teen);
     // He grows in steps, like everything else in here: three measures of the same person.
     const pop = (at: number) => Math.exp(-Math.max(0, x - at) * 5) * (x >= at ? 1 : 0);
     if (page < 0 || page >= length) return {};
@@ -125,18 +113,24 @@ function arm(r: Row, i: 0 | 1, to: readonly [number, number, number], bend: read
   to.forEach((v, c) => (r[p + c] += (v - r[p + c]) * k));
   bend.forEach((v, c) => (r[p + 3 + c] += (v - r[p + 3 + c]) * k));
 }
-/** The two of them surf until the fork. There they hug, clap hands, and each one takes his own way. */
+/** The two of them surf until here, stop and hug. Then Rafa steps to the side and stays, waving, and Gui goes on alone. */
 function goodbye(set: LiveSet, m: Moment, s: number, gui: Rig, rafa: Rig): void {
-  const { time, tick } = m.pulse;
+  const { time } = m.pulse;
   const { x } = m;
   const hug = ramp(s, STEP.hug - 0.7, STEP.hug) * (1 - ramp(s, STEP.loose - 0.5, STEP.loose));
-  const clap = ramp(s, STEP.loose, STEP.clap) * (1 - ramp(s, STEP.clap + 0.15, STEP.leave));
-  const wave_ = ramp(s, STEP.leave + 0.2, STEP.leave + 0.8) * (1 - ramp(s, BYE.long - 0.3, BYE.long + 1.1));
   /** From surfing to standing, and back to surfing. */
-  const still = ramp(s, -0.7, 0.5) * (1 - ramp(s, BYE.long + 0.2, BYE.long + 1.1));
-  const arms = (r: Row, rig: Rig, mine: 1 | -1): Row => {
+  const ends = ramp(s, BYE.long + 0.2, BYE.long + 1.1);
+  const near = ramp(s, STEP.meet - 0.9, STEP.meet + 0.3);
+  // They stop at an arm's length, and only come together for the hug itself.
+  const close = ramp(s, STEP.hug - 0.5, STEP.hug + 0.2) * (1 - ramp(s, STEP.loose - 0.5, STEP.loose + 0.2));
+  const aside = ramp(s, STEP.leave, STEP.aside);
+  const pose = (r: Row, rig: Rig, mine: 1 | -1): Row => {
     const b = rig.person.build;
-    const own = still ? mixRows(r, stand(b, Math.sin(time * 2.1 + mine)), still) : r;
+    const still = ramp(s, -0.7, 0.5) * (mine > 0 ? 1 - ends : 1);
+    const stands = stand(b, Math.sin(time * 2.1 + mine));
+    // Three steps to the side.
+    const steps = mine < 0 ? window(aside, 0.08, 0.92, 0.08) : 0;
+    const own = still ? mixRows(r, steps ? mixRows(stands, walk(b, aside * 1.5), steps) : stands, still) : r;
     const chest = b.leg + b.torso * 0.72;
     if (hug) {
       // One arm goes over the shoulder, and the other one around the back.
@@ -147,60 +141,37 @@ function goodbye(set: LiveSet, m: Moment, s: number, gui: Rig, rafa: Rig): void 
       own[PART.NECK * 3] += 0.1 * hug;
       own[PART.NECK * 3 + 2] -= mine * 0.16 * hug;
     }
-    if (clap) arm(own, 1, [-0.05, chest + 0.42, 0.34], [-1, -0.6, -0.3], clap);
+    // A hand in the air: the one on the side of the camera, well away from the face.
+    const waves = mine > 0 ? ramp(s, STEP.aside + 0.1, STEP.aside + 0.7) * (1 - ramp(s, BYE.long - 1.1, BYE.long - 0.4)) : ramp(s, STEP.aside, STEP.aside + 0.6);
+    if (waves) arm(own, mine > 0 ? 0 : 1, [mine * (b.shoulder + 0.25 + Math.sin(time * 5 + (mine > 0 ? 0 : 1)) * 0.07), chest + 0.4, 0.1], [mine, -0.6, -0.3], waves);
     return own;
   };
-  // Where they stand while they hug: chest to chest, each head on its own side.
-  const near = ramp(s, STEP.meet - 0.9, STEP.meet + 0.3);
-  const back = ramp(s, STEP.loose - 0.4, STEP.loose + 0.3);
+  // Where they stand while they hug: each one looks over the shoulder of the other, so that their heads are side by side, and never face to face.
   if (x < 31.2) {
-    const facing = ramp(s, 0.1, STEP.hug - 0.5) * (1 - ramp(s, BYE.long - 0.2, BYE.long + 0.9));
-    const away = ramp(s, STEP.leave - 0.2, STEP.leave + 0.8);
-    travel(gui, track, x, m, { then: (r, rig) => { const own = arms(r, rig, 1); if (wave_) arm(own, 0, [0.24 + Math.sin(time * 6.5) * 0.09, rig.person.build.leg + 0.86, 0.04], [1, -0.4, -0.5], wave_); return own; } });
-    gui.root.position.x += lerp(0, lerp(0.05, 0.24, back), near) * (s < BYE.long ? 1 : 1 - ramp(s, BYE.long, BYE.long + 1.4));
-    gui.root.position.z += lerp(0, lerp(0.13, 0, back), near) * (s < BYE.long ? 1 : 1 - ramp(s, BYE.long, BYE.long + 1.4));
-    // He turns to his brother, follows him with his eyes, and at the end looks ahead again.
-    if (facing) gui.root.rotation.y = lerp(gui.root.rotation.y, lerp(-Math.PI / 2 + 0.12, -2.55, away), facing);
-    if (away * facing) gui.get('neck').rotation.y += 0.55 * away * facing;
+    const facing = ramp(s, 0.1, STEP.hug - 0.5) * (1 - ramp(s, BYE.long - 0.9, BYE.long + 0.1));
+    travel(gui, track, x, m, { then: (r, rig) => pose(r, rig, 1) });
+    const { position, rotation } = gui.root;
+    const off = near * (1 - ramp(s, BYE.long, BYE.long + 1.4));
+    position.x += lerp(0.45, 0.0, close) * off;
+    position.z += lerp(0.05, 0.12, Math.sqrt(close)) * off;
+    // He looks at his brother until the last wave, and then ahead.
+    if (facing) rotation.y = lerp(rotation.y, lerp(-Math.PI / 2 + 0.12, -0.72, ramp(s, STEP.leave, STEP.aside)), facing);
   }
   if (s > 19) return;
   const from = Math.min(x - 0.9, BYE.x - 0.9);
-  const p = ramp(s, STEP.leave, STEP.arrive);
-  const u = p && 0.15 + p * 0.85;
-  const top = ramp(s, STEP.arrive - 1.1, STEP.arrive);
   const z0 = lerp(lerp(-0.72, -1.7, ramp(from, INPUT.end, INPUT.end + 3.4)), -0.62, ramp(x, 11.4, 14.6));
   const joins = ramp(s, -0.4, STEP.meet);
-  travel(rafa, track, from, m, { z: z0, lift: hills(from, z0) - track.at(from).y, shift: 0.4, then: (r, rig) => arms(r, rig, -1) });
-  const { root } = rafa;
-  root.position.x = lerp(from, BYE.x + lerp(-0.39, -0.62, back), joins);
-  root.position.z = lerp(z0, lerp(-0.12, -0.2, back), joins);
-  root.position.y = lerp(root.position.y, wave(BYE.x), joins);
-  root.rotation.y = lerp(root.rotation.y, Math.PI / 2 - 0.12, joins);
-  if (u > 0) {
-    // Up his own cable, with his back to us, and at the top he turns around and plays.
-    const [here, next] = [branch(u), branch(u + 0.03)];
-    const k = ramp(p, 0, 0.1);
-    root.position.set(lerp(root.position.x, here.x, k), lerp(root.position.y, here.y + 0.05, k), lerp(root.position.z, here.z, k));
-    const way = Math.atan2(next.x - here.x, next.z - here.z);
-    root.rotation.y = lerp(lerp(root.rotation.y, way < 0 ? way + Math.PI * 2 : way, k), Math.PI * 2 + 0.36, top);
-    root.position.y += Math.sin(top * Math.PI) * 0.25;
-    root.rotation.x = 0;
-  }
-  if (top) {
-    settle(rafa, ramp(top, 0.35, 1));
-    rafa.get('neck').rotation.z += Math.sin(tick * Math.PI * 0.25) * 0.06 * top;
-    rafa.get('foreRight').rotation.x += Math.sin(tick * Math.PI * 0.5) * 0.09 * top;
-  }
-  const front = top > 0.5;
-  rafa.get('behind').scale.setScalar(front ? 1e-4 : 1);
-  rafa.get('ahead').scale.setScalar(front ? 1 : 1e-4);
-  // A ring of green light waits for him on top of his hill.
-  const stage = set.rig('palco-rafa');
-  const lit = ramp(s, STEP.leave, STEP.arrive - 0.6);
-  stage.visible = lit > 0;
-  stage.reset();
-  stage.root.position.set(HILL.x, hills(HILL.x, HILL.z) + 0.06, HILL.z);
-  stage.root.scale.set(lit, lit * (1 + m.pulse.kick * 0.04), lit);
+  const hugX = BYE.x + lerp(-0.6, -0.26, close);
+  travel(rafa, track, from, m, { z: z0, shift: 0.4, then: (r, rig) => pose(r, rig, -1) });
+  const { position, rotation } = rafa.root;
+  const px = lerp(lerp(from, hugX, joins), ASIDE.x, aside);
+  const pz = lerp(lerp(z0, lerp(-0.2, -0.5, Math.sqrt(close)), joins), ASIDE.z, aside);
+  position.set(px, lerp(lerp(hills(from, z0), wave(BYE.x), joins), hills(px, pz) + 0.02, ramp(aside, 0, 0.3)), pz);
+  // To the side he goes with his back almost to us, and then he turns to who leaves.
+  const walks = window(aside, 0.12, 0.8, 0.12);
+  rotation.set(0, lerp(lerp(rotation.y, Math.PI / 2 - 0.12, joins), lerp(0.72, -1.9, walks), ramp(aside, 0, 0.25)), 0);
+  rafa.get('behind').scale.setScalar(1);
+  rafa.get('ahead').scale.setScalar(1e-4);
 }
 
 function landscape(set: LiveSet, air: Air, fine: boolean): N {
@@ -422,43 +393,6 @@ function landscape(set: LiveSet, air: Air, fine: boolean): N {
     it.emissiveNode = color('#FFD21A').mul(cold(local).mul(1.6).mul(float(1).sub(day)).add(0.12).add(current.mul(1.5).mul(float(1).sub(day))));
     const mesh = new Mesh(g, it);
     mesh.castShadow = true;
-    extra.add(mesh);
-  }
-
-  // The other cable: a green one, that lights up behind who goes along it.
-  {
-    const [points, normals, along, index]: number[][] = [[], [], [], []];
-    const [n, sides, r] = [90, 8, 0.05];
-    for (let i = 0; i <= n; i++) {
-      const u = i / n;
-      const [a, b] = [branch(Math.max(0, u - 0.01)), branch(Math.min(1, u + 0.01))];
-      const here = branch(u);
-      const way = new Vector3(b.x - a.x, b.y - a.y, b.z - a.z).normalize();
-      const across = new Vector3(0, 1, 0).cross(way).normalize();
-      const up = way.clone().cross(across);
-      for (let k = 0; k < sides; k++) {
-        const t = (k / sides) * Math.PI * 2;
-        const q = across.clone().multiplyScalar(Math.cos(t)).addScaledVector(up, Math.sin(t));
-        points.push(here.x + q.x * r, here.y + r + q.y * r, here.z + q.z * r);
-        normals.push(q.x, q.y, q.z);
-        along.push(u);
-        if (i < n) { const [c, d] = [i * sides + k, i * sides + ((k + 1) % sides)]; index.push(c, c + sides, d, d, c + sides, d + sides); }
-      }
-    }
-    const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(new Float32Array(points), 3));
-    g.setAttribute('normal', new BufferAttribute(new Float32Array(normals), 3));
-    g.setAttribute('along', new BufferAttribute(new Float32Array(along), 1));
-    g.setIndex(index);
-    const it = new MeshStandardNodeMaterial();
-    const u: N = varying(attribute('along', 'float'));
-    const run: N = fract(u.mul(2.2).sub(step8.mul(0.125)));
-    it.colorNode = color('#2E9E4F');
-    it.roughnessNode = float(0.35);
-    it.emissiveNode = color('#3BE06E').mul(exp(run.mul(-7)).mul(1.3).add(0.32));
-    const mesh = new Mesh(g, it);
-    mesh.castShadow = true;
-    mesh.frustumCulled = false;
     extra.add(mesh);
   }
 

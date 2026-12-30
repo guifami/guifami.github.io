@@ -1,16 +1,16 @@
 import { Group, type Mesh, PlaneGeometry, Shape } from 'three';
 import { GATES, GRAD, JOURNEY } from '../../src/app/domain/journey.ts';
-import { BYTE, CAPS, COURSE, CRADLE, FRAME, SHEETS, bitAt } from '../../src/world/acts/formacao.ts';
+import { CAMERA, CAPS, COURSE, CRADLE, FRAME, STAGE, TRADE, topOf } from '../../src/world/acts/formacao.ts';
 import type { Look } from '../../src/world/look.ts';
 import type { Set3D } from '../build.ts';
-import { graduate } from '../cast/graduate.ts';
+import { graduate, photographer } from '../cast/graduate.ts';
 import { plain } from '../cast/people.ts';
 import { GUI, dressed } from '../cast/wardrobe.ts';
 import { NAVY, SHADE, STONE, tree } from '../civic.ts';
-import { cable, cableOn, floor, lamp, metal, partition, wall } from '../kit.ts';
+import { Q, cable, cableOn, floor, lamp, metal, partition, wall } from '../kit.ts';
 import { logo } from '../logos.ts';
 import type { P3 } from '../sculpt/sdf.ts';
-import { ball, block, fine, group, hose, letters, piece, pill, rod, slab } from '../sculpt/shapes.ts';
+import { ball, block, fine, group, hoop, hose, piece, pill, rod, slab } from '../sculpt/shapes.ts';
 
 const gloss = (color: string): Look => ({ ...plain(color, 0.3), coat: 0.5 });
 const TASSEL = gloss('#FFD21A');
@@ -43,20 +43,14 @@ export default (): Set3D => {
   mark('mit', 1.72, mit, lamp('#FFFFFF', 0.95));
   mark('insper', 1.36, insper, lamp('#FFFFFF', 0.95));
 
-  // Computer Science: a low stage of white stone. Its front is one byte, that counts while he comes: four bits, a step, and four more.
-  const { x: sx, high } = GRAD;
+  // Computer Science: a low stage of white stone, with a step, and who takes the picture beside it.
+  const { x: sx, z: sz, high } = GRAD;
   const front = -0.62;
-  world.add(piece(fine(block(BYTE.wide, high, 1.8, 0.03, 2), 0.3), STONE, [sx, high / 2, front - 0.94]), piece(fine(block(BYTE.step, high / 2, 0.4, 0.025, 2), 0.3), STONE, [sx, high / 4, front + 0.16]));
-  for (const s of [-1, 1]) world.add(piece(fine(block((BYTE.wide - BYTE.step) / 2 - 0.04, high - 0.03, 0.02, 0.006, 1), 0.3), plain('#0F2740', 0.4), [sx + s * (BYTE.wide + BYTE.step) / 4, high / 2, front - 0.045]));
-  const byte = group([sx, high / 2, front - 0.01]); byte.name = 'byte'; byte.userData.live = true;
-  const digit = (text: string, look: Look): Mesh => { const [{ shapes, x, width }] = letters(text, 0.2, 700, 100); return piece(slab(shapes, 0.008, 0.002, 1, 8), look, [-x - width / 2, -0.1, 0.03]); };
-  for (let i = 0; i < 8; i++) {
-    const it = group([bitAt(i), 0, 0]); it.name = `bit${i}`; it.userData.joint = true;
-    const back = group([0, 0, 0], digit('1', lamp('#7FF3E6', 1.5))); back.rotation.x = Math.PI;
-    it.add(piece(block(BYTE.tile, high - 0.075, 0.05, 0.02, 2), plain('#17395A', 0.35)), digit('0', plain('#8FB2C9', 0.5)), back);
-    byte.add(it);
-  }
-  world.add(byte);
+  world.add(piece(fine(block(STAGE.wide, high, 1.8, 0.03, 2), 0.3), STONE, [sx, high / 2, front - 0.94]), piece(fine(block(STAGE.step, high / 2, 0.4, 0.025, 2), 0.3), STONE, [sx, high / 4, front + 0.16]));
+  world.add(piece(fine(block(STAGE.wide + 0.04, 0.05, 1.84, 0.015, 2), 0.3), gloss('#24357F'), [sx, high - 0.07, front - 0.94]));
+  const { set: photo, glow } = photographer();
+  glow.name = 'clarao'; glow.userData.live = true;
+  for (const it of [photo, glow]) { it.position.set(sx + CAMERA.x, 0, CAMERA.z); it.rotation.y = Math.atan2(-CAMERA.x, sz - CAMERA.z); world.add(it); }
   world.add(graduate('gui-formando').root);
   // The caps of who finished go up after the picture.
   for (let i = 0; i < CAPS; i++) {
@@ -81,19 +75,42 @@ export default (): Set3D => {
   }
   world.add(cradle);
 
-  // Digital transformation: sheets of paper that turn, one after the other, into a screen with a chart that goes up.
-  const { cols, rows, cell, x: px, y: py, z: pz } = SHEETS;
-  world.add(piece(fine(block(cols * cell + 0.7, 0.16, 0.9, 0.05, 3), 0.25), STONE, [insper + px, 0.08, pz]));
-  for (const s of [-1, 1]) world.add(bar([insper + px + s * (cols * cell / 2 + 0.05), 0.14, pz], [insper + px + s * (cols * cell / 2 + 0.05), py + rows * cell / 2 + 0.05, pz], 0.03));
-  const panel = group([insper + px, py, pz]); panel.name = 'folhas'; panel.userData.live = true;
-  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
-    const it = group([(c - (cols - 1) / 2) * cell, (r - (rows - 1) / 2) * cell, 0]); it.name = `folha${c}-${r}`; it.userData.joint = true;
-    const on = r < SHEETS.chart[c];
-    it.add(piece(block(cell - 0.025, cell - 0.025, 0.03, 0.012, 1), plain('#F7F9FA', 0.8), [0, 0, 0.012]), piece(block(cell - 0.025, cell - 0.025, 0.02, 0.008, 1), on ? lamp(c === cols - 1 ? '#7FF3E6' : '#DDF7F5', 1.15) : plain('#12304A', 0.3), [0, 0, -0.018]));
-    for (const [y, w] of [[0.05, 0.6], [0, 0.6], [-0.05, 0.36]]) it.add(piece(block(cell * w, 0.012, 0.004, 0.001, 1), plain('#9DB2BF', 0.7), [-(0.6 - w) * cell / 2, y, 0.029]));
-    panel.add(it);
+  // Business: each column of coins is higher than the one before, the line over them goes up, and a case waits beside.
+  const { x: px, z: pz, base, gap, r, coin, columns } = TRADE;
+  const n = columns.length;
+  const colX = (c: number) => (c - (n - 1) / 2) * gap;
+  world.add(piece(fine(block(n * gap + 1.15, base, 1.15, 0.05, 3), 0.25), STONE, [insper + px - 0.12, base / 2, pz]));
+  const gold = plain('#FFC93C', 0.28, { coat: 0.8 });
+  const edge = plain('#E8A21F', 0.32, { coat: 0.6 });
+  const coins = group([insper + px, 0, pz]); coins.name = 'moedas'; coins.userData.live = true;
+  for (const [c, high_] of columns.entries()) for (let i = 0; i < high_; i++) {
+    const it = group([colX(c) + Math.sin(i * 5.1 + c) * 0.008, base + (i + 0.5) * coin, Math.cos(i * 3.7 + c) * 0.008]); it.name = `moeda${c}-${i}`; it.userData.joint = true;
+    it.add(piece(pill(r, coin * 0.9, 0.2, 28), i % 2 ? gold : edge, [0, -coin * 0.45, 0]));
+    if (i === high_ - 1) it.add(piece(hoop(r * 0.72, 0.009, 28), edge, [0, coin * 0.46, 0], [Q, 0, 0]));
+    coins.add(it);
   }
-  world.add(panel);
+  world.add(coins);
+  const over = (c: number): P3 => [colX(c), topOf(c) + 0.3, 0.02];
+  const line = group([insper + px, 0, pz]); line.name = 'alta'; line.userData.live = true;
+  const chalk = lamp('#FFFFFF', 0.95);
+  for (let c = 0; c < n; c++) {
+    const a = over(c);
+    const it = group(a); it.name = `trecho${c}`; it.userData.joint = true;
+    it.add(piece(ball(0.062, 16), chalk));
+    if (c < n - 1) { const b = over(c + 1); it.add(piece(hose([[0, 0, 0], [b[0] - a[0], b[1] - a[1], 0]], 0.034, 2, 10), chalk)); }
+    else {
+      const tip = group([0, 0, 0], piece(hose([[0, 0, 0], [0, 0.34, 0]], 0.034, 2, 10), chalk), piece(rod(0.1, 0.2, 20, 0.004), chalk, [0, 0.42, 0]));
+      const d = over(c - 1); tip.rotation.z = -Math.atan2(a[0] - d[0], a[1] - d[1]); it.add(tip);
+    }
+    line.add(it);
+  }
+  world.add(line);
+  // The case, of brown leather, with two clasps.
+  const leather: Look = plain('#7A4524', 0.5, { coat: 0.3 });
+  const bag = group([insper + px - (n * gap) / 2 - 0.12, base, pz + 0.3]); bag.rotation.y = 0.28;
+  bag.add(piece(fine(block(0.72, 0.5, 0.2, 0.05, 4), 0.1), leather, [0, 0.25, 0]), piece(fine(block(0.735, 0.03, 0.212, 0.01, 1), 0.2), plain('#4A2612', 0.6), [0, 0.34, 0]), piece(hose([[-0.13, 0.49, 0], [-0.12, 0.59, 0], [0.12, 0.59, 0], [0.13, 0.49, 0]], 0.02, 24, 8), plain('#4A2612', 0.5)));
+  for (const s of [-1, 1]) bag.add(piece(block(0.07, 0.09, 0.02, 0.008, 1), gold, [s * 0.2, 0.33, 0.108]));
+  world.add(bag);
 
   // On the right of each gate, what came out of it: two certificates, and a course that is still going on, with one piece of the ring for each month.
   const holder = (at: number, w: number, h: number): Group => {

@@ -1,0 +1,63 @@
+{
+  "id": "pokedex",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 56.1
+  },
+  "title": {
+    "pt": "Pokédex",
+    "en": "Pokédex",
+    "es": "Pokédex"
+  },
+  "short": {
+    "pt": "Os Pokémon da PokéAPI em cartões coloridos pelo tipo, com busca e ficha completa.",
+    "en": "Pokémon from PokéAPI on cards coloured by type, with search and full details.",
+    "es": "Los Pokémon de PokéAPI en tarjetas coloreadas por tipo, con búsqueda y ficha completa."
+  },
+  "points": {
+    "pt": [
+      "Busca por nome ou número",
+      "A lista cresce conforme a página rola",
+      "Atributos em barras e imagens animadas"
+    ],
+    "en": [
+      "Search by name or number",
+      "The list grows as the page scrolls",
+      "Stats in bars and animated pictures"
+    ],
+    "es": [
+      "Búsqueda por nombre o número",
+      "La lista crece mientras la página se desplaza",
+      "Atributos en barras e imágenes animadas"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "A tela e o estado só conhecem um contrato. Nos testes, uma versão em memória entra no lugar da API."
+    ],
+    "en": [
+      "The screen and the state only know a contract. In the tests, an in-memory version takes the place of the API."
+    ],
+    "es": [
+      "La pantalla y el estado solo conocen un contrato. En las pruebas, una versión en memoria ocupa el lugar de la API."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/pokedex-web/",
+  "repos": [
+    {
+      "name": "pokedex-web",
+      "side": "front"
+    }
+  ],
+  "color": "#D8483E",
+  "featured": true
+}

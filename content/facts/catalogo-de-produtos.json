@@ -1,0 +1,63 @@
+{
+  "id": "catalogo-de-produtos",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 67.7
+  },
+  "title": {
+    "pt": "Catálogo de produtos",
+    "en": "Product catalogue",
+    "es": "Catálogo de productos"
+  },
+  "short": {
+    "pt": "O mesmo cadastro com outro desenho: um menu lateral e uma página para cada ação.",
+    "en": "The same idea with another design: a side menu and one page for each action.",
+    "es": "La misma idea con otro diseño: un menú lateral y una página para cada acción."
+  },
+  "points": {
+    "pt": [
+      "Cada ação tem o próprio endereço, para guardar ou recarregar",
+      "Avisos de sucesso e de erro ao salvar",
+      "No celular, o menu vira uma barra no topo"
+    ],
+    "en": [
+      "Each action has its own address, to keep or reload",
+      "Success and error notices when saving",
+      "On a phone, the menu becomes a bar at the top"
+    ],
+    "es": [
+      "Cada acción tiene su dirección, para guardar o recargar",
+      "Avisos de éxito y de error al guardar",
+      "En el móvil, el menú pasa a ser una barra superior"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "Cada página só é carregada quando alguém a abre."
+    ],
+    "en": [
+      "Each page is only loaded when somebody opens it."
+    ],
+    "es": [
+      "Cada página solo se carga cuando alguien la abre."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/product-catalog-web/",
+  "repos": [
+    {
+      "name": "product-catalog-web",
+      "side": "front"
+    }
+  ],
+  "color": "#3949AB",
+  "featured": true
+}

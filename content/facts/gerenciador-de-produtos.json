@@ -1,0 +1,63 @@
+{
+  "id": "gerenciador-de-produtos",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 61.9
+  },
+  "title": {
+    "pt": "Gerenciador de produtos",
+    "en": "Product manager",
+    "es": "Gestor de productos"
+  },
+  "short": {
+    "pt": "Um cadastro de produtos em uma tela só, com edição em janela.",
+    "en": "Product management on a single screen, with editing in a window.",
+    "es": "Una gestión de productos en una sola pantalla, con edición en ventana."
+  },
+  "points": {
+    "pt": [
+      "Filtra por qualquer coluna, ordena e divide em páginas",
+      "Confere o formulário antes de salvar",
+      "Pede confirmação antes de excluir"
+    ],
+    "en": [
+      "Filters by any column, sorts and splits into pages",
+      "Checks the form before saving",
+      "Asks for confirmation before deleting"
+    ],
+    "es": [
+      "Filtra por cualquier columna, ordena y divide en páginas",
+      "Revisa el formulario antes de guardar",
+      "Pide confirmación antes de eliminar"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "A tela não sabe onde os produtos ficam: no site publicado, no seu navegador, e no Docker, em uma API REST."
+    ],
+    "en": [
+      "The screen does not know where the products live: in your browser on the published site, and in a REST API on Docker."
+    ],
+    "es": [
+      "La pantalla no sabe dónde están los productos: en tu navegador en el sitio publicado, y en una API REST en Docker."
+    ]
+  },
+  "tech": [
+    "angular",
+    "typescript",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/product-manager-web/",
+  "repos": [
+    {
+      "name": "product-manager-web",
+      "side": "front"
+    }
+  ],
+  "color": "#3F51B5",
+  "featured": true
+}

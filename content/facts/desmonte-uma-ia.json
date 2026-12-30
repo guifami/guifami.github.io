@@ -15,6 +15,23 @@
     "en": "A neural network runs on a 3D board. Pull out a memory chip and it starts to stutter.",
     "es": "Una red neuronal funciona en una placa 3D. Arráncale una memoria y empieza a trabarse."
   },
+  "points": {
+    "pt": [
+      "Cada memória arrancada apaga um oitavo da rede",
+      "Dá para ver a atenção e escolher a próxima palavra",
+      "O robô Pino explica cada peça"
+    ],
+    "en": [
+      "Each memory you pull out erases an eighth of the network",
+      "You can see the attention and choose the next word",
+      "Pino, the robot, explains every part"
+    ],
+    "es": [
+      "Cada memoria arrancada borra un octavo de la red",
+      "Puedes ver la atención y elegir la próxima palabra",
+      "El robot Pino explica cada pieza"
+    ]
+  },
   "detail": {
     "pt": [
       "A decisão que define o projeto: fazer o estrago ser real. Os números da rede ficam espalhados pelas oito memórias, e arrancar uma zera de verdade um oitavo deles.",

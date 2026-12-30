@@ -1,0 +1,62 @@
+{
+  "id": "mudancas-climaticas",
+  "kind": "project",
+  "place": {
+    "set": "loja",
+    "x": 73.5
+  },
+  "title": {
+    "pt": "Trabalho, Consumo e Mudanças Climáticas",
+    "en": "Work, Consumption and Climate Change",
+    "es": "Trabajo, Consumo y Cambio Climático"
+  },
+  "short": {
+    "pt": "As pesquisas de cinco grupos sobre o clima, no Projeto Integrador do Colégio Universitário USCS.",
+    "en": "Climate research by five student groups, for a school project at Colégio Universitário USCS.",
+    "es": "Las investigaciones de cinco grupos sobre el clima, en un proyecto del Colégio Universitário USCS."
+  },
+  "points": {
+    "pt": [
+      "Pesquisas, empresas sustentáveis, esporte e notícias",
+      "Páginas prontas antes da publicação, com Astro",
+      "Imagens no tamanho de cada tela"
+    ],
+    "en": [
+      "Research, sustainable companies, sport and news",
+      "Pages built before publishing, with Astro",
+      "Pictures in the size of each screen"
+    ],
+    "es": [
+      "Investigaciones, empresas sostenibles, deporte y noticias",
+      "Páginas generadas antes de publicar, con Astro",
+      "Imágenes en el tamaño de cada pantalla"
+    ]
+  },
+  "detail": {
+    "pt": [
+      "Os textos ficam separados do código: uma pesquisa nova é um arquivo, e o menu, o cartão e a página aparecem sozinhos."
+    ],
+    "en": [
+      "The texts live apart from the code: a new piece of research is one file, and its menu entry, card and page appear on their own."
+    ],
+    "es": [
+      "Los textos están separados del código: una investigación nueva es un archivo, y el menú, la tarjeta y la página aparecen solos."
+    ]
+  },
+  "tech": [
+    "typescript",
+    "docker"
+  ],
+  "sources": [
+    "github"
+  ],
+  "site": "https://guifami.github.io/climate-change-web/",
+  "repos": [
+    {
+      "name": "climate-change-web",
+      "side": "front"
+    }
+  ],
+  "color": "#D9801F",
+  "featured": true
+}

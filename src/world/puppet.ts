@@ -129,32 +129,40 @@ export const ankle = (b: Build): number => b.foot * 1.22;
 /** Length of a whole cycle, two steps, for a figure of this size. */
 export const cycle = (b: Build, gait: 'walk' | 'run'): number => b.leg * (gait === 'walk' ? 1.75 : 3.1);
 
-/** One moment of the walk. `phase` is in cycles: the left foot lands on whole numbers. */
-export function walk(b: Build, phase: number, floor: Floor = flat, energy = 1): Row {
+const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+const soft = (t: number): number => t * t * (3 - 2 * t);
+/** One moment of the walk. `phase` is in cycles: the left foot lands on whole numbers. `hurry` goes from a stroll, 0, to long light steps, 1. */
+export function walk(b: Build, phase: number, floor: Floor = flat, energy = 1, hurry = 0): Row {
   const r = row();
-  const stance = 0.58;
-  const reach = cycle(b, 'walk') * stance * 0.5;
-  const bob = cos(phase * 4 * PI) * -0.018 * b.leg * energy;
-  const swing = cos(phase * 2 * PI);
-  put(r, HIPS, 0, b.leg * 0.975 + bob + min(floor(reach * 0.8), floor(-reach * 0.6), 0) * 0.55 + max(0, floor(reach)) * 0.18, 0);
-  put(r, LEAN, 0.04, -swing * 0.14, sin(phase * 2 * PI) * 0.035);
-  put(r, SPINE, 0.05 + 0.02 * energy, swing * 0.24, -sin(phase * 2 * PI) * 0.03);
-  put(r, NECK, -0.06, -swing * 0.1, 0);
+  const stance = mix(0.6, 0.43, hurry);
+  const reach = b.leg * mix(0.52, 0.6, hurry);
+  const turn = phase * 2 * PI;
+  // On a stroll the body is lowest when a heel lands. In a hurry it floats for a moment between one foot and the other.
+  const bob = b.leg * energy * (mix(-0.017, 0, hurry) * cos(turn * 2) + 0.026 * hurry * cos(turn * 2 - 0.92 * 2 * PI));
+  const swing = cos(turn);
+  const side = sin(turn);
+  put(r, HIPS, side * 0.012 * b.leg * (1 - hurry * 0.5), b.leg * mix(0.975, 0.95, hurry) + bob + min(floor(reach * 0.8), floor(-reach * 0.6), 0) * 0.55 + max(0, floor(reach)) * 0.18, 0);
+  put(r, LEAN, mix(0.03, 0.09, hurry), -swing * 0.13, side * 0.03);
+  put(r, SPINE, 0.045 + 0.02 * energy + 0.02 * hurry, swing * 0.22, -side * 0.035);
+  put(r, NECK, -0.06 - 0.05 * hurry, -swing * 0.09, side * 0.012);
   for (const i of [0, 1]) {
     const s = i ? -1 : 1;
     const u = frac(phase + i * 0.5);
     const down = u < stance;
     const t = down ? u / stance : (u - stance) / (1 - stance);
-    const z = down ? reach * (1 - 2 * t) : -reach * cos(t * PI);
-    const lift = down ? 0 : sin(t * PI) * 0.17 * b.leg * energy;
-    const roll = down ? (t < 0.18 ? -0.3 * (1 - t / 0.18) : t > 0.68 ? 0.75 * ((t - 0.68) / 0.32) : 0) : 0.75 * (1 - t) ** 2 - 0.3 * t ** 3;
-    const heel = down && t > 0.68 ? ((t - 0.68) / 0.32) * b.foot * 0.75 : !down ? (1 - t) ** 3 * b.foot * 0.75 : 0;
+    // In the air the foot leaves slowly, passes fast under the body, and waits a little before it lands.
+    const z = down ? reach * (1 - 2 * t) : reach * (2 * soft(t) - 1);
+    const lift = down ? 0 : sin(t * PI) ** 1.4 * mix(0.11, 0.2, hurry) * b.leg * energy;
+    const land = 0.26;
+    const roll = down ? (t < 0.2 ? -land * (1 - soft(t / 0.2)) : t > 0.6 ? 0.72 * soft((t - 0.6) / 0.4) : 0) : mix(0.72, -land, soft(min(1, t * 1.15)));
+    const heel = (down ? (t > 0.6 ? soft((t - 0.6) / 0.4) : 0) : (1 - soft(min(1, t * 1.6)))) * b.foot * 0.72;
     const k = LEG0 + i * 3;
     put(r, k, s * b.hipW * 0.95, ankle(b) + floor(z) + lift + heel, z);
     put(r, k + 1, s * 0.12, 0, 1);
     put(r, k + 2, roll, s * 0.08, 0);
-    const a = i ? swing : -swing;
-    armSwing(r, b, i, a, 0.5 * energy, 0.12);
+    // The arms come a little after the legs.
+    const a = (i ? 1 : -1) * cos(turn - 0.28);
+    armSwing(r, b, i, a, mix(0.42, 0.56, hurry) * energy, mix(0.09, 0.2, hurry));
   }
   return b.pack ? around(r, b) : r;
 }

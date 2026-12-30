@@ -3,7 +3,8 @@ import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BRANDS, brandOf } from '../../domain/brands';
 import { type Fact, writeDate } from '../../domain/content';
-import { FACTS, SOURCES } from '../../generated/content';
+import { MARKS } from '../../domain/themes';
+import { FACTS, SKILLS, SOURCES } from '../../generated/content';
 import { Book } from '../../state/book';
 import { Brand } from '../brand/brand';
 import { Repos } from '../repos/repos';
@@ -17,7 +18,7 @@ import { Video } from './video';
   imports: [Brand, Video, NgOptimizedImage, RouterLink, Repos, Paper],
   templateUrl: './fact-card.html',
   styleUrl: './fact-card.css',
-  host: { '[class.small]': 'fact().small', '[class.mine]': 'mine()', '[class.deed]': "fact().kind === 'career' || fact().kind === 'education'", '[style.--own]': 'fact().color ?? own()' },
+  host: { '[class.small]': 'fact().small', '[class.mine]': 'mine()', '[class.deed]': "fact().kind === 'career' || fact().kind === 'education'", '[style.--own]': 'fact().color ?? own()', '[style.--mark]': 'mark()' },
 })
 export class FactCard {
   protected readonly book = inject(Book);
@@ -26,6 +27,9 @@ export class FactCard {
   protected readonly short = computed(() => this.book.say(this.fact().short));
   protected readonly brand = computed(() => brandOf(this.fact()));
   protected readonly own = computed(() => { const id = this.brand(); return id ? BRANDS[id].color : null; });
+  protected readonly mark = computed(() => { const id = this.brand(); return (this.fact().kind === 'career' && id && MARKS[id]) || null; });
+  protected readonly points = computed(() => { const it = this.fact().points; return it ? this.book.say(it) : []; });
+  protected readonly tech = computed(() => (this.fact().points ? SKILLS.filter((s) => s.group && this.fact().tech?.includes(s.id)) : []));
   protected readonly metric = computed(() => { const it = this.fact().metric; return it ? { value: this.book.say(it.value), label: this.book.say(it.label) } : null; });
   protected readonly detail = computed(() => { const it = this.fact().detail; return it ? this.book.say(it) : []; });
   /** The repository of this very site: its card is a sign, and the code is the only door. */

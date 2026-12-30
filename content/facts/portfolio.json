@@ -15,6 +15,23 @@
     "en": "A résumé you can play: a 3D world in the browser, with no server. All of its code is on GitHub.",
     "es": "Un currículum jugable: un mundo 3D en el navegador, sin servidor. Todo su código está en GitHub."
   },
+  "points": {
+    "pt": [
+      "Mundo 3D esculpido por código, sem modelos prontos",
+      "Trilha composta e tocada na hora, no seu aparelho",
+      "Tudo também em texto, em três línguas"
+    ],
+    "en": [
+      "A 3D world sculpted in code, with no ready-made models",
+      "A soundtrack composed for it and played live on your device",
+      "Everything is also there as text, in three languages"
+    ],
+    "es": [
+      "Un mundo 3D esculpido con código, sin modelos listos",
+      "Una banda sonora compuesta y tocada al momento en tu dispositivo",
+      "Todo está también en texto, en tres idiomas"
+    ]
+  },
   "detail": {
     "pt": [
       "Angular e Three.js, com WebGPU e volta para WebGL 2. Cada boneco, instrumento e cenário é esculpido por código, e a música é calculada na hora, no seu aparelho.",

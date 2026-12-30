@@ -85,16 +85,11 @@ test.describe('the game @gpu', () => {
     }
   });
 
-  test('keeps a pick', async ({ page }) => {
+  test('has nothing hidden to collect', async ({ page }) => {
     await open(page, '/#dupla');
-    await page.evaluate(() => scrollBy(0, 150));
-    await page.waitForTimeout(700);
-    await page.locator('.spot button').first().click();
-    await expect(page.locator('.told.on')).toContainText('Palheta 1 de 12');
-    await page.reload();
-    await page.waitForSelector('app-game.drawn', { timeout: 30_000 });
+    await expect(page.locator('app-marks button')).toHaveCount(0);
     await page.getByRole('button', { name: /Setlist/ }).click();
-    await expect(page.getByRole('dialog', { name: 'Setlist' })).toContainText('Palhetas: 1/12');
+    await expect(page.getByRole('dialog', { name: 'Setlist' })).not.toContainText('Palheta');
   });
 
   for (const at of ['', '#gemeo', '#dupla', '#cidade', '#estagio', '#skill-java', '#skill-lambda', '#skill-kafka', '#skill-datadog', '#incidente', '#formacao', '#uscs', '#insper', '#portfolio', '#contato']) test(`is accessible at "${at}"`, async ({ page }) => {
@@ -156,7 +151,7 @@ test.describe('the game @gpu', () => {
     await expect(panel.getByRole('link', { name: /Gmail/ })).toHaveAttribute('href', /^https:\/\/mail\.google\.com\/mail\/\?view=cm.*su=Vaga%20%26%20caf%C3%A9/);
   });
 
-  test('the music goes on after a pick', async ({ page }) => {
+  test('the music goes on from one phase to the next', async ({ page }) => {
     await page.addInitScript(() => {
       const connect = AudioNode.prototype.connect as (...a: unknown[]) => unknown;
       (AudioNode.prototype as { connect: unknown }).connect = function (this: AudioNode, to: unknown, ...rest: unknown[]) {
@@ -182,9 +177,10 @@ test.describe('the game @gpu', () => {
     await page.evaluate(() => scrollBy(0, 150));
     await page.waitForTimeout(700);
     expect(await loud()).toBeGreaterThan(0.01);
-    await page.locator('.spot button').first().click();
-    await expect(page.locator('.told.on')).toContainText('Palheta 1 de 12');
-    await page.waitForTimeout(2500);
-    expect(await loud()).toBeGreaterThan(0.01);
+    for (const phase of ['cidade', 'portfolio']) {
+      await page.evaluate((to) => (location.hash = to), phase);
+      await page.waitForTimeout(2500);
+      expect(await loud()).toBeGreaterThan(0.01);
+    }
   });
 });

@@ -16,7 +16,7 @@ for (const [name, it] of who.filter(([name]) => !only.length || only.includes(na
   const inst = (it.spine.getObjectByName('behind') ?? it.spine).children.find((c) => c.userData['pins'] || c.userData['load'])!;
   const b = it.build; const flat = () => 0;
   const rows: [string, any][] = [['parado', stand(b, 0, flat)]];
-  for (let i = 0; i < 12; i++) rows.push([`anda ${i}`, walk(b, i / 12, flat, 1)], [`corre ${i}`, run(b, i / 12, flat, 1)]);
+  for (let i = 0; i < 12; i++) rows.push([`anda ${i}`, walk(b, i / 12, flat, 1)], [`aperta ${i}`, walk(b, i / 12, flat, 1, 1)], [`corre ${i}`, run(b, i / 12, flat, 1)]);
   for (let i = 0; i <= 8; i++) rows.push([`salta ${i}`, leap(b, i / 8)]);
   // Nobody surfs with a violão: it stays at the stand, long before the cables.
   if (!name.endsWith('-licao')) for (const t of [-0.5, 0, 0.5]) rows.push([`surfa ${t}`, surf(b, t, 0.5)]);

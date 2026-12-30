@@ -1,4 +1,4 @@
-import type { Crate, Fact, Language, Skill } from './content.ts';
+import { type Crate, type Fact, type Language, type Skill, others } from './content.ts';
 import { PATHS, SITE } from './head.ts';
 import { CERTIFICATES } from './panels.ts';
 import { WORDS } from './words.ts';
@@ -37,8 +37,8 @@ export function exportResume(l: Language, facts: readonly Fact[], skills: readon
     ],
     languages: [['Português', 'pt'], ['English', 'en'], ['Español', 'es']].map(([language, id]) => ({ language, fluency: id === 'pt' ? { pt: 'Nativo', en: 'Native', es: 'Nativo' }[l] : { pt: 'Profissional', en: 'Professional', es: 'Profesional' }[l] })),
     projects: [
-      ...facts.filter((f) => f.kind === 'project' && f.featured).map((f) => ({ name: f.title[l], description: f.short[l], highlights: f.detail?.[l] ?? [], keywords: f.tech ?? [], url: f.site ?? SITE })),
-      ...crates.map((c) => ({ name: c.name, description: c.about[l], keywords: [c.language, ...c.tech], url: `https://github.com/guifami/${c.repo}` })),
+      ...facts.filter((f) => f.kind === 'project' && f.featured).map((f) => ({ name: f.title[l], description: f.short[l], highlights: [...(f.points?.[l] ?? []), ...(f.detail?.[l] ?? [])], keywords: f.tech ?? [], url: f.site ?? SITE })),
+      ...others(facts, crates).map((c) => ({ name: c.name, description: c.about[l], keywords: [c.language, ...c.tech], url: `https://github.com/guifami/${c.repo}` })),
     ],
     interests: [{ name: words.page.music, summary: words.page.musicText }],
     meta: { canonical: `${SITE}${l === 'pt' ? '' : `${l}/`}resume.json`, human: SITE + PATHS.resume[l] },

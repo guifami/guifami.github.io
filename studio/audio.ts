@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { Band } from '../src/audio/band.ts';
-import { MARKS, mixAt } from '../src/app/domain/score.ts';
+import { MARKS, mixAt, movementAt } from '../src/app/domain/score.ts';
 import type { SetId } from '../src/app/domain/journey.ts';
 
 await build({ entryPoints: ['src/audio/worklet.ts'], bundle: true, minify: true, format: 'iife', target: 'es2022', outfile: 'public/audio/band.js', logLevel: 'info' });
@@ -13,7 +13,7 @@ if (at > 0) {
   mkdirSync('studio/out', { recursive: true });
   const rate = 44100;
   for (const set of (process.argv.slice(at + 1).length ? process.argv.slice(at + 1) : Object.keys(MARKS)) as SetId[]) {
-    const seconds = 40;
+    const seconds = 45;
     const band = new Band(rate);
     band.volume = 1;
     const out = new Int16Array(rate * seconds * 2);
@@ -22,7 +22,9 @@ if (at > 0) {
     let [peak, sum, zero, bad] = [0, 0, 0, 0];
     const t0 = performance.now();
     for (let i = 0; i + 128 <= rate * seconds; i += 128) {
-      Object.assign(band.want, mixAt(set, (i / rate / seconds) * length));
+      const x = (i / rate / seconds) * length;
+      Object.assign(band.want, mixAt(set, x));
+      band.conductor.want = movementAt(set, x);
       band.render(l, r);
       for (let k = 0; k < 128; k++) {
         if (!Number.isFinite(l[k])) bad++;

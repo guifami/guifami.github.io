@@ -15,6 +15,23 @@
     "en": "Take down a real Java shop and watch AI agents find out why.",
     "es": "Tumba una tienda Java de verdad y mira cómo agentes de IA encuentran la causa."
   },
+  "points": {
+    "pt": [
+      "Você escolhe a falha, e a loja cai de verdade",
+      "Agentes de IA investigam ao vivo, com métricas e código",
+      "Nada é corrigido sem uma pessoa aprovar"
+    ],
+    "en": [
+      "You pick the failure, and the shop really goes down",
+      "AI agents investigate live, with metrics and code",
+      "Nothing gets fixed without a person’s approval"
+    ],
+    "es": [
+      "Tú eliges la falla, y la tienda se cae de verdad",
+      "Agentes de IA investigan en vivo, con métricas y código",
+      "Nada se corrige sin que una persona lo apruebe"
+    ]
+  },
   "detail": {
     "pt": [
       "A decisão que define o projeto: nada é corrigido sem uma pessoa aprovar. O modelo só recebe ferramentas de leitura, e a correção vem de uma lista fechada de ações, nunca de texto gerado.",

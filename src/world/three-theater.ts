@@ -98,7 +98,7 @@ export class ThreeTheater {
     this.visit(frame.place);
     let drawn = false;
     try {
-      drawn = world.frame(frame.place, { pulse: frame.pulse, rest: frame.rest, way: frame.way, tall: this.tall }, frame.states as Record<string, Record<string, number>>);
+      drawn = world.frame(frame.place, { pulse: frame.pulse, rest: frame.rest, way: frame.way, speed: frame.speed, tall: this.tall }, frame.states as Record<string, Record<string, number>>);
       this.faults = 0;
     } catch (error) {
       if (++this.faults === 20) this.fall(error);

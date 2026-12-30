@@ -5,16 +5,15 @@ import { clamp, hide, lerp, mixShots, ramp, side, travel, window } from './commo
 
 const { track } = JOURNEY.find((s) => s.id === 'formacao')!;
 export const CAPS = 5;
-/** The front of the stage at USCS: one byte, in tiles that turn. */
-export const BYTE = { wide: 4.9, step: 0.98, tile: 0.43 } as const;
-/** From the middle of the stage to the middle of each bit, the biggest one first. */
-export const bitAt = (i: number): number => (i < 4 ? -1 : 1) * (BYTE.step / 2 + 0.055 + (BYTE.wide - BYTE.step) / 8 * ((i < 4 ? 3 - i : i - 4) + 0.45));
-/** What the byte says at the end: the letter G. */
-const NAME = 'G'.charCodeAt(0);
+/** The stage at USCS, and the step in front of it. */
+export const STAGE = { wide: 4.9, step: 0.98 } as const;
+/** Who takes the picture: beside the stage, turned to it. */
+export const CAMERA = { x: 1.55, z: 1.0 } as const;
 /** The five balls of MIT, from the middle of its gate. */
 export const CRADLE = { x: -0.95, z: -1.35, high: 1.78, wide: 2.5, deep: 0.8, long: 1.16 } as const;
-/** The sheets of Insper, and how high the chart goes in each column. */
-export const SHEETS = { cols: 7, rows: 5, cell: 0.29, x: -0.95, y: 1.13, z: -1.6, chart: [1, 2, 2, 3, 3, 4, 5] } as const;
+/** Business, at Insper: columns of coins that go up from one year to the next, a line over them, and the case of who works with it. */
+export const TRADE = { x: -0.95, z: -1.5, base: 0.16, gap: 0.5, r: 0.205, coin: 0.085, columns: [3, 5, 8, 12, 17] } as const;
+export const topOf = (c: number): number => TRADE.base + TRADE.columns[c] * TRADE.coin;
 /** What came out of each gate, on its right. */
 export const FRAME = { x: 2.06, y: 1.5, z: -2.2, w: 2.5 } as const;
 /** From June 2026 to December 2027, in months, and how many of them have already started for who visits today. */
@@ -38,7 +37,7 @@ export const formacao: Act = {
     // In front of a gate the camera waits for the eyes to read the name.
     const gate = mixShots(walk, side(lerp(gx, at - 1.4, 0.55), 0, tall, { wide: 10.4, fov: 32, height: 1.9 }), window(gx, at - 3, at - 0.4, 1) * (1 - tall));
     // On the stage it comes near, a little below his eyes.
-    const c = GRAD.x + lerp(-0.25, 1.4, tall);
+    const c = GRAD.x + lerp(-0.85, 0.5, tall);
     const near = { at: [c, lerp(1.55, 2.55, tall), lerp(6.5, 8.6, tall)], look: [c, lerp(1.72, 2.75, tall), GRAD.z], fov: lerp(31, 36, tall), focus: [lerp(7.8, 9.9, tall), 4.2, 0.8] } as ReturnType<typeof side>;
     return mixShots(gate, near, window(x, GRAD.up + 0.2, GRAD.down + 0.7, 1.3));
   },
@@ -69,11 +68,14 @@ export const formacao: Act = {
         return mixRows(r, s, poses);
       } : undefined,
     });
-    // He turns around once, and comes back dressed for the day. After the caps he does it again.
+    // He turns around once, and comes back dressed for the day. After the picture he does it again.
     const spin = ramp(x, robe - 0.5, robe + 0.5) + ramp(x, plain - 0.5, plain + 0.5);
     const { rotation } = gui.root;
     rotation.y = lerp(rotation.y, 0.16, on) + spin * Math.PI * 2;
-    // The degree is done: the caps go up, and stay in the air.
+    // The light of the click is seen on the umbrella and then on the whole picture, once.
+    const since = x - click;
+    set.rig('clarao').visible = since > -0.2 && since < 0.7;
+    // The degree is done: after the picture the caps go up, and stay in the air.
     const air = ramp(x, click + 0.25, click + 1.5);
     for (let i = 0; i < CAPS; i++) {
       const it = set.rig(`capelo${i}`).root;
@@ -84,24 +86,25 @@ export const formacao: Act = {
       it.rotation.set(0.35 * a * air, air * (2 + i) + pulse.time * 0.12, 0.4 * b * air);
       it.scale.setScalar(Math.max(0.001, ramp(air, 0.02, 0.3)));
     }
-    // The byte counts with his steps. It stops at the first letter of his name.
-    const count = NAME * clamp((x - 4.6) / (click - 4.6));
-    const byte = set.rig('byte');
-    for (let i = 0; i < 8; i++) {
-      const bit = (n: number) => (Math.min(NAME, n) >> (7 - i)) & 1;
-      byte.get(`bit${i}`).rotation.x = Math.PI * lerp(bit(Math.floor(count)), bit(Math.floor(count) + 1), ramp(count % 1, 0.62, 1));
-    }
-
     // He passes, and the first ball falls. What it does arrives at the last one.
     const swing = Math.sin(pulse.time * 2.7) * 0.72 * ramp(gx, GATES[1] - 4.2, GATES[1] - 2.8);
     const balls = set.rig('pendulo');
     balls.get('bola0').rotation.z = -Math.max(0, swing);
     balls.get('bola4').rotation.z = Math.max(0, -swing);
 
-    // One column after the other, the paper turns into the screen.
-    const sheets = set.rig('folhas');
-    const turned = clamp((gx - GATES[2] + 4.4) / 3.6) * (SHEETS.cols + 2.4);
-    for (let c = 0; c < SHEETS.cols; c++) for (let r = 0; r < SHEETS.rows; r++) sheets.get(`folha${c}-${r}`).rotation.y = Math.PI * ramp(turned, c + r * 0.22, c + r * 0.22 + 1.3);
+    // The coins fall into their columns, from the lowest to the highest one, and then the line goes up over them.
+    const near = clamp((gx - GATES[2] + 5.4) / 3.2);
+    const coins = set.rig('moedas');
+    let n = 0;
+    const all = TRADE.columns.reduce((a, b) => a + b, 0);
+    for (const [c, high] of TRADE.columns.entries()) for (let i = 0; i < high; i++, n++) {
+      const t = clamp((near * 1.18 - (n / all) * 0.86) / 0.14);
+      const it = coins.get(`moeda${c}-${i}`);
+      it.position.y = TRADE.base + (i + 0.5) * TRADE.coin + (1 - t * t) * 1.3;
+      it.scale.setScalar(Math.max(0.001, ramp(t, 0, 0.25)));
+    }
+    const line = set.rig('alta');
+    for (let i = 0; i < TRADE.columns.length; i++) line.get(`trecho${i}`).scale.setScalar(Math.max(0.001, ramp(near, 0.62 + i * 0.075, 0.72 + i * 0.075)));
     // The months of the course that is still going on. The last one is the one of today.
     const months = set.rig('meses');
     const done = started();
@@ -110,5 +113,6 @@ export const formacao: Act = {
       months.get(`mes${i}`).scale.set(1, 1, Math.max(0.0001, on * (i === done - 1 && done < COURSE ? 1.5 + Math.sin(pulse.time * 3) : 1)));
       months.get(`mes${i}`).position.z = on > 0 ? 0 : -0.06;
     }
+    return { flash: since > -0.12 && since < 0.8 ? (since < 0 ? 1 + since / 0.12 : clamp(1 - since / 0.8) ** 2) * 0.6 : 0 };
   },
 };

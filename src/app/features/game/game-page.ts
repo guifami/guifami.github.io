@@ -17,6 +17,7 @@ import { Contact } from '../contact/contact';
 import { Crates } from '../crates/crates';
 import { FactCard } from '../fact/fact-card';
 import { IncidentPanel } from '../incident/incident-panel';
+import { styleOf } from '../../domain/themes';
 import { Skills } from '../skills/skills';
 import { Hud } from '../hud/hud';
 import { Marks } from '../marks/marks';
@@ -49,7 +50,7 @@ export class GamePage {
   private readonly marks = viewChild(Marks);
 
   protected readonly languages = LANGUAGES.map((id) => ({ id, path: '/' + PATHS.game[id].replace(/\/$/, '') }));
-  protected readonly phases = ORDER.map((phase) => ({ ...phase, brands: brandsOf(phase.id), facts: this.game.facts.filter((f) => f.place && phase.sets.includes(f.place.set)) }));
+  protected readonly phases = ORDER.map((phase) => ({ ...phase, style: styleOf(phase.id), brands: brandsOf(phase.id), facts: this.game.facts.filter((f) => f.place && phase.sets.includes(f.place.set)) }));
   protected readonly name = NAME;
   protected readonly loose = this.game.facts.filter((f) => !f.place && (f.kind === 'education' || f.kind === 'profile'));
   protected readonly contact = this.game.facts.find((f) => f.action === 'contact')!;
@@ -100,7 +101,6 @@ export class GamePage {
     this.document.documentElement.classList.add('game');
     this.reading.set(null);
     this.game.playing.set(true);
-    this.game.recall();
     // The height of the page exists from now on, so the browser can go back to where the visitor was.
     this.document.documentElement.style.setProperty('--road', `${this.game.road.height}px`);
     const hash = window.location.hash.slice(1);
