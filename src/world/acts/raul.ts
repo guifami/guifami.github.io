@@ -1,6 +1,7 @@
-import { Mesh, MeshBasicNodeMaterial, PlaneGeometry, Quaternion, Vector3 } from 'three/webgpu';
+import { Mesh, MeshBasicNodeMaterial, PlaneGeometry } from 'three/webgpu';
 import { abs, cameraPosition, color, dot, exp, float, max, mix, normalize, positionGeometry, positionWorld, pow, saturate, smoothstep, step, uniform, vec2, vec3 } from 'three/tsl';
 import { SCREENS, SCREEN_FLOOR as F } from '../../app/domain/journey.ts';
+import { nudge, plays } from '../puppet.ts';
 import type { LiveSet, Moment } from '../world.ts';
 import { GIGS, singing } from './gigs.ts';
 
@@ -24,7 +25,6 @@ export const RAUL = {
   /** Where the four of the band stand: across, and in depth. */
   band: [[-1.98, -1.35, 0.16], [-0.62, -1.62, 0.08], [0.5, -1.66, -0.04], [2.12, -1.35, -0.2]],
 } as const;
-const [Q1, V1] = [new Quaternion(), new Vector3()];
 export function playRaul(set: LiveSet, m: Moment): void {
   const { x } = m;
   const { tick } = m.pulse;
@@ -46,14 +46,14 @@ export function playRaul(set: LiveSet, m: Moment): void {
     rig.get('neck').rotation.x += Math.cos(beat * Math.PI * 2 + own) * 0.03;
     rig.get('spine').rotation.z += Math.sin(beat * Math.PI + own) * 0.028;
     rig.get('spine').rotation.y += Math.sin(beat * Math.PI * 0.5 + own) * 0.05;
-    if (i === 1) rig.get('foreRight').rotation.x += Math.sin(tick * Math.PI * 0.5) * 0.08;
+    // The one of the bass is left-handed, and that hand holds the microphone.
+    if (i < 2) plays(rig.person, tick, 1, { busy: !i, side: i ? 1 : -1, shift: i * 0.4 });
     if (i === 2) {
       // The tambourine shakes twice in each beat, and meets the open hand on the second one.
       const shake = Math.sin(tick * Math.PI);
       const meet = Math.max(0, Math.sin(beat * Math.PI * 2 - 1));
-      rig.get('foreRight').quaternion.premultiply(Q1.setFromAxisAngle(V1.set(0, 0, 1), shake * 0.05));
-      rig.get('handRight').rotation.z += shake * 0.1;
-      rig.get('armLeft').quaternion.premultiply(Q1.setFromAxisAngle(V1.set(0, 1, 0), 0.22 - meet * 0.26));
+      nudge(rig.person, 1, [0.014 * shake, 0.006 * Math.cos(tick * Math.PI * 2), 0], [0, 0, 0.13 * shake]);
+      nudge(rig.person, 0, [0.085 * (1 - meet), -0.02 * (1 - meet), 0.02 * (1 - meet)], [0, 0.25 * (1 - meet), 0]);
     }
   });
 

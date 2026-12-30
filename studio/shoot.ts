@@ -14,7 +14,7 @@ const ENTRY = `
 import { World } from './src/world/world.ts';
 import { TIERS } from './src/world/print.ts';
 import { PLACES } from './src/world/places.ts';
-window.shoot = async ({ set, x, w, h, ratio, tier, gl, state, rest, way }) => {
+window.shoot = async ({ set, x, w, h, ratio, tier, gl, state, rest, way, time }) => {
   const canvas = document.querySelector('canvas');
   canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
   const t0 = performance.now();
@@ -26,7 +26,7 @@ window.shoot = async ({ set, x, w, h, ratio, tier, gl, state, rest, way }) => {
   const ids = PLACES.filter((p) => s > p.from - 14 && s < p.from + p.act.length + 14).map((p) => p.id);
   await Promise.all(ids.map((id) => world.load(id)));
   const loaded = performance.now() - t0;
-  const still = { pulse: { time: 3.3, tick: 32.2, kick: 0.6, snare: 0, tune: 0.6 }, rest: rest ?? 0, way: way ?? 1, speed: 0, tall: Math.max(0, Math.min(1, (1.25 - w / h) / 0.6)) };
+  const still = { pulse: { time: time ?? 3.3, tick: time === undefined ? 32.2 : time * 9.75, kick: 0.6, snare: 0, tune: 0.6 }, rest: rest ?? 0, way: way ?? 1, speed: 0, tall: Math.max(0, Math.min(1, (1.25 - w / h) / 0.6)) };
   for (let i = 0; i < 3; i++) { world.frame(s, still, { [set]: state ?? {} }); await new Promise(requestAnimationFrame); }
   await new Promise((r) => setTimeout(r, 250));
   const t = performance.now();
@@ -68,7 +68,7 @@ await Promise.all([...groups].map(async ([key, list]) => {
   for (const text of list) {
     const [set, x] = text.split(':');
     try {
-      const facts = await page.evaluate((a) => (window as any).shoot(a), { set, x: +x, w: +w, h: +h, ratio: +ratio, tier, gl: !!flag('gl'), state: JSON.parse(flag('state') ?? 'null'), rest: flag('rest') ? +flag('rest')! : 0, way: flag('way') ? +flag('way')! : 1 });
+      const facts = await page.evaluate((a) => (window as any).shoot(a), { set, x: +x, w: +w, h: +h, ratio: +ratio, tier, gl: !!flag('gl'), time: flag('time') ? +flag('time')! : undefined, state: JSON.parse(flag('state') ?? 'null'), rest: flag('rest') ? +flag('rest')! : 0, way: flag('way') ? +flag('way')! : 1 });
       const file = `studio/out/${set}-${x}-${+w < +h ? 'tall' : 'wide'}${flag('tag') ?? ''}.png`;
       await page.screenshot({ path: join(ROOT, file) });
       console.log(text, JSON.stringify(facts));

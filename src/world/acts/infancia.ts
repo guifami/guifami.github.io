@@ -5,6 +5,7 @@ import type { Shot } from '../look.ts';
 import { PART, type Row, ankle, cheer, mixRows, put, sit, stand, wear } from '../puppet.ts';
 import type { Act, Moment, Rig } from '../world.ts';
 import { flight } from './avenida.ts';
+import { lawn } from './lawn.ts';
 import { clamp, hide, lerp, mixShots, ramp, side, travel, window } from './common.ts';
 
 const { track } = JOURNEY.find((s) => s.id === 'infancia')!;
@@ -45,7 +46,7 @@ function plays(rig: Rig, time: number): Row {
     put(r, PART.LEG0 + i * 3 + 2, -0.75, s * 0.35, 0);
   }
   const y = b.thigh * 0.52 + b.torso * 0.62;
-  put(r, PART.ARM0, b.shoulder * 0.55, y - 0.02 + 0.13 * put_, b.depth + (b.arm + b.fore) * 0.66); put(r, PART.ARM0 + 1, 1, -0.7, -0.4);
+  put(r, PART.ARM0, b.shoulder * 0.95, y - 0.1 + 0.1 * put_, b.depth + (b.arm + b.fore) * 0.66); put(r, PART.ARM0 + 1, 1, -0.7, -0.4);
   put(r, PART.ARM1, -b.shoulder * 0.6, y - 0.1, b.depth + (b.arm + b.fore) * 0.6); put(r, PART.ARM1 + 1, -1, -0.7, -0.4);
   return r;
 }
@@ -119,7 +120,7 @@ export const infancia: Act = {
         const b = gui.person.build;
         gui.visible = true;
         gui.root.scale.setScalar(SIZE);
-        gui.root.position.set(HOME.seat, 0, 0.12);
+        gui.root.position.set(HOME.seat, 0.055 * (1 - up), 0.12);
         gui.root.rotation.set(0, lerp(-0.6, (Math.PI / 2) * 0.74, up), 0);
         wear(gui.person, mixRows(plays(gui, time), stand(b), up));
       } else {
@@ -223,7 +224,18 @@ export const infancia: Act = {
       brick.root.rotation.set(0, 0.5, 0.12 * held);
     } else { brick.root.position.set(HOME.seat - 0.5, 0.19, 0.62); brick.root.rotation.set(0, 0.5, 0); }
   },
-  dress(set) {
+  dress(set, air, _fine, tier) {
+    // The grass is short on the way and under the swings, and does not grow on the sand, on the stones or over the cable.
+    const free = (x: number, z: number): number => {
+      if (Math.abs(x - 28.2) < 1.34 && Math.abs(z + 2.75) < 1.08) return 0;
+      if (Math.abs(z - 0.62) < 0.14) return 0;
+      const stone = ((x - HOME.wall - 0.7) / 0.92) % 1;
+      if (Math.min(stone, 1 - stone) < 0.36 && Math.abs(z - 0.12 - Math.sin(x * 1.3) * 0.16) < 0.3) return 0;
+      const worn = 1 - 0.75 * Math.exp(-(((x - 14.95) / 1.1) ** 2) - ((z + 2.35) / 0.5) ** 2);
+      const way = 1 - 0.5 * Math.exp(-(((z - 0.15) / 0.6) ** 2));
+      return 0.135 * worn * way * (z > 1.4 ? 1.15 : 1);
+    };
+    set.extra.add(...lawn(air, [HOME.wall + 0.25, HOME.end - 0.2], [-5.35, 4.6], tier === 'high' ? 15000 : tier === 'middle' ? 9000 : 5000, free));
     // The wall in front of the room is only there for who comes in through the window: from the side it has no back.
     const paper = new MeshBasicNodeMaterial({ side: FrontSide });
     paper.color.set('#C4DFE8');

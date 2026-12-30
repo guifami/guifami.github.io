@@ -25,7 +25,7 @@
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "520kB", "maximumError": "1MB" },
+                { "type": "initial", "maximumWarning": "540kB", "maximumError": "1MB" },
                 { "type": "anyComponentStyle", "maximumWarning": "12kB", "maximumError": "16kB" }
               ],
               "outputHashing": "all"

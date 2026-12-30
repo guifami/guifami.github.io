@@ -1,7 +1,7 @@
-import { Color, Quaternion, Vector3 } from 'three/webgpu';
+import { Color } from 'three/webgpu';
 import { JOURNEY, STAGE } from '../../app/domain/journey.ts';
 import { type Shot, mixInfo } from '../look.ts';
-import { PART, put, stand, strumming, wear } from '../puppet.ts';
+import { PART, plays, put, stand, strumming, wear, wrist } from '../puppet.ts';
 import type { Act, Moment, Rig } from '../world.ts';
 import { type Lights, arena } from './arena.ts';
 import { calm, lerp, mixShots, ramp, side, travel } from './common.ts';
@@ -51,12 +51,9 @@ const place = (x: number): number => Math.min(x, MARK);
 const TONES = [['#BFDcFF', '#3F8CFF'], ['#FFC27A', '#4FA8FF'], ['#FF8436', '#6AC3FF']].map((pair) => pair.map((c) => new Color(c)));
 const tone = (out: Color, k: 0 | 1, x: number): Color => out.copy(TONES[0][k]).lerp(TONES[1][k], ramp(x, 13, 19)).lerp(TONES[2][k], ramp(x, 27, 32));
 
-const [Q1, Q2, V1, S1, UP] = [new Quaternion(), new Quaternion(), new Vector3(), new Vector3(), new Vector3(1, 0, 0)];
-/** Turns one joint a little from how it was sculpted. */
-function turnFrom(rig: Rig, name: string, by: number): void {
-  const joint = rig.get(name);
-  rig.rest[rig.joints.indexOf(joint)].decompose(V1, Q1, S1);
-  joint.quaternion.copy(Q1).multiply(Q2.setFromAxisAngle(UP, by));
+/** The arms go back to how they were sculpted, around the instrument. */
+function freeArms(rig: Rig): void {
+  rig.joints.forEach((joint, i) => /^(arm|fore|hand)/.test(joint.name) && rig.rest[i].decompose(joint.position, joint.quaternion, joint.scale));
 }
 
 export const show: Act = {
@@ -109,14 +106,14 @@ export const show: Act = {
     const still: Moment = { ...m, rest: Math.max(m.rest, ramp(x, MARK - 0.6, MARK + 0.1)) };
     travel(set.rig('gui-show'), track, place(x), still, {
       z: lerp(lerp(0.12, 1.2, ramp(x, 13.2, 15.6)), 0.5, ramp(x, 20.2, 22.2)), aside: lerp(lerp(0.74, 0.5, ramp(x, 14, 18)), 0.02, ramp(x, 20, 22.4)),
-      then: (r, rig) => strumming(r, rig.person.build, beat),
+      then: (r, rig) => strumming(r, rig.person.build, pulse.tick, { bass: true }),
     });
     // Rafa by the stairs, looking back, and then a few steps ahead until his place on the stage.
     const rafa = ahead(x);
     const wait = 1 - ramp(x, 5.5, 5.9);
     const there = ramp(rafa, RAFA[0] - 0.7, RAFA[0]);
     travel(set.rig('rafa-hoje'), track, rafa, { ...m, rest: Math.max(m.rest, wait, there) }, {
-      z: lerp(-0.35, RAFA[1], ramp(rafa, 14, 20)), aside: lerp(lerp(0.6, -0.5, wait), -0.12, there), then: (r, rig) => strumming(r, rig.person.build, -beat, Math.floor(pulse.tick / 16) % 3),
+      z: lerp(-0.35, RAFA[1], ramp(rafa, 14, 20)), aside: lerp(lerp(0.6, -0.5, wait), -0.12, there), then: (r, rig) => strumming(r, rig.person.build, pulse.tick, { shift: 0.4 }),
     });
     // The grandfather greets him with the twelve strings, and goes up behind the two.
     const old = set.rig('avo');
@@ -124,7 +121,8 @@ export const show: Act = {
     const come = ramp(grandpa, GRANDPA[0] - 0.7, GRANDPA[0]);
     const stay = 1 - ramp(x, 6.3, 6.8);
     travel(old, track, grandpa, { ...m, rest: Math.max(m.rest, stay, come) }, { size: 1.06, z: lerp(lerp(-0.62, -1.0, ramp(grandpa, 13, 15)), GRANDPA[1], ramp(grandpa, 18.2, 19.9)), aside: lerp(lerp(0.6, -0.1, stay), 0.12, come), arms: false, shift: 0.4 });
-    turnFrom(old, 'foreRight', Math.sin(pulse.tick * Math.PI * 0.5) * 0.09);
+    freeArms(old);
+    plays(old.person, pulse.tick, 1, { shift: 0.3 });
 
     // Father and mother stay by the way, and cheer until he is up there. The grandmother is there too, one step from them.
     for (const [name, at, z, turn, time] of [['pai', 2.68, -1.28, 0.1, 0], ['mae', 1.98, -1.1, 0.24, 1.9], ['vo', 3.72, -1.2, 0, 0.8]] as const) {

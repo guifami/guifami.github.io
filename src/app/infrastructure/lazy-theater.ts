@@ -15,10 +15,14 @@ export class LazyTheater extends Theater {
   private readonly keeper = inject(Keeper);
   private host?: HTMLElement;
   private stage?: ThreeTheater;
+  /** The same one, before its first picture. */
+  private coming?: ThreeTheater;
   private gone: (error: unknown) => void = () => undefined;
   private place = 0;
   private falls = 0;
   private drew = false;
+  /** The part of the wait that is the script of the 3D. */
+  private script = 0;
 
   async open(host: HTMLElement, place: number, gone: (error: unknown) => void): Promise<void> {
     [this.host, this.gone, this.place, this.falls, this.drew] = [host, gone, place, 0, false];
@@ -32,12 +36,14 @@ export class LazyTheater extends Theater {
   private async raise(webgl: boolean): Promise<void> {
     const { host } = this;
     const { ThreeTheater } = await import('../../world/three-theater');
+    this.script = 1;
     // Closed in the meantime.
     if (!host || host !== this.host) return;
     // A canvas that was already used one way does not accept the other.
     const canvas = this.document.createElement('canvas');
     host.replaceChildren(canvas);
     const stage: ThreeTheater = new ThreeTheater(canvas, this.document.baseURI, this.keeper.read('level'), (level) => this.keeper.write('level', level), (error) => void this.rebuild(stage, webgl, error));
+    this.coming = stage;
     try {
       await stage.open(this.place, webgl);
     } catch (error) {
@@ -77,11 +83,14 @@ export class LazyTheater extends Theater {
     }
     return drawn;
   }
+  progress(place: number, ahead: boolean): number {
+    return 0.1 * this.script + 0.9 * ((this.stage ?? this.coming)?.progress(place, ahead) ?? 0);
+  }
   point(set: SetId, at: readonly [number, number, number]): { x: number; y: number } | null {
     return this.stage?.point(set, at) ?? null;
   }
   close(): void {
     this.stage?.close();
-    this.stage = this.host = undefined;
+    this.stage = this.coming = this.host = undefined;
   }
 }

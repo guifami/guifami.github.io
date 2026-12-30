@@ -11,6 +11,19 @@
 @if (game.playing()) {<app-marks [started]="started()" (plugged)="start()" />}
 
 <p class="notice" role="status">{{ note() }}</p>
+@if (loading()) {
+  <div class="wait" role="progressbar" [attr.aria-label]="w.notes.waiting" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="part()">
+    <p><span>{{ w.notes.waiting }}</span><b>{{ part() }}%</b></p>
+    <i><i [style.transform]="'translateX(' + (part() - 100) + '%)'"></i></i>
+  </div>
+}
+@if (game.playing()) {
+  <p class="hint" [class.on]="hint()" [attr.aria-hidden]="hint() ? null : true">
+    <svg class="finger" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-3.500l-2.800-3.300a1.500 1.500 0 0 1 2.200-2l1.600 1.500V6.500a1.500 1.500 0 0 1 3 0V11l4 .8a2 2 0 0 1 1.600 2.200L18 18v3" /></svg>
+    <svg class="mouse" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.500" y="3" width="11" height="18" rx="5.500" /><path class="wheel" d="M12 7v3" /></svg>
+    <span class="finger">{{ w.scroll.finger }}</span><span class="mouse">{{ w.scroll.mouse }}</span>
+  </p>
+}
 
 <main id="conteudo" tabindex="-1">
   <section class="hero" id="titulo">

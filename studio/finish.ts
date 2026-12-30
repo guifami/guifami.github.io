@@ -8,6 +8,7 @@ import { GROUPS } from '../src/app/domain/panels.ts';
 import { exportResume } from '../src/app/domain/resume.ts';
 import { WORDS } from '../src/app/domain/words.ts';
 import { CRATES, FACTS, SKILLS, SOURCES } from '../src/app/generated/content.ts';
+import { FILES } from '../src/app/generated/files.ts';
 import { RESUME } from '../src/app/generated/resume.ts';
 import { SHEETS, markOf } from './papers.ts';
 
@@ -18,6 +19,16 @@ const put = (path: string, text: string) => writeFileSync(join(DIST, path), text
 const marks = JSON.parse(readFileSync(new URL('./papers.json', import.meta.url), 'utf8')) as Record<string, string>;
 const old = SHEETS.filter((sheet) => marks[sheet.file] !== markOf(sheet) || !existsSync(join(DIST, `pdf/${sheet.file}.pdf`)));
 if (old.length) throw new Error(`Print again with "node studio/print.ts pdf": ${old.map((sheet) => sheet.file).join(', ')}`);
+
+// The cover asks for its 3D before the page is awake. Only the build knows the names.
+const heavy = readdirSync(DIST).find((name) => /^chunk-.*\.js$/.test(name) && readFileSync(join(DIST, name), 'utf8').includes('WebGPURenderer'));
+if (!heavy) throw new Error('Where is the 3D?');
+for (const l of LANGUAGES) {
+  const page = `${PATHS.game[l]}index.html`;
+  const text = readFileSync(join(DIST, page), 'utf8');
+  if (!text.includes('var ahead = [];')) throw new Error(`${page} has no place for the 3D`);
+  put(page, text.replace('var ahead = [];', `var ahead = ${JSON.stringify([heavy, `world/titulo.bin?v=${FILES['world/titulo.bin']}`])};`));
+}
 
 // GitHub Pages only looks for this name.
 copyFileSync(join(DIST, '404/index.html'), join(DIST, '404.html'));

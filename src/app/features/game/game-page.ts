@@ -9,7 +9,7 @@ import { layPanels, tileAt } from '../../domain/panels';
 import { SKILLS } from '../../generated/content';
 import { NAME } from '../../generated/name';
 import { Keeper } from '../../ports/keeper';
-import { Theater } from '../../ports/theater';
+import { type Frame, Theater } from '../../ports/theater';
 import { Book } from '../../state/book';
 import { Game } from '../../state/game';
 import { Brand } from '../brand/brand';
@@ -35,7 +35,7 @@ const ORDER: readonly { id: PhaseId; sets: readonly SetId[] }[] = [
   providers: [Controls],
   templateUrl: './game-page.html',
   styleUrl: './game-page.css',
-  host: { '[class.game]': 'game.playing()', '[class.drawn]': 'drawn()', '[class.started]': 'started() && drawn()' },
+  host: { '[class.game]': 'game.playing()', '[class.drawn]': 'drawn()', '[class.started]': 'started() && drawn()', '[class.loading]': 'loading()' },
 })
 export class GamePage {
   protected readonly book = inject(Book);
@@ -73,8 +73,18 @@ export class GamePage {
   protected readonly note = computed(() => {
     const { notes } = this.book.words();
     const why = this.reading();
-    return why ? notes[why] : this.game.playing() && this.waiting() ? notes.waiting : '';
+    return why ? notes[why] : this.game.playing() && this.waiting() && !this.loading() ? notes.waiting : '';
   });
+  /** Everything that the beginning needs is here: this place and the next one. */
+  private readonly full = signal(false);
+  /** From 0 to 100, for who is waiting. */
+  protected readonly part = signal(0);
+  /** Who wants to go before the 3D is ready sees how much is missing. Who is still reading the cover is left alone. */
+  protected readonly loading = computed(() => this.game.playing() && (this.full() ? this.waiting() : this.started() && (!this.drawn() || this.game.place() < 1.2 || this.waiting())));
+  /** A few metres with their own hands, and nobody needs the hint anymore. */
+  private readonly learned = signal(false);
+  private readonly calm = signal(true);
+  protected readonly hint = computed(() => this.game.playing() && this.drawn() && !this.loading() && !this.learned() && (!this.started() || this.calm()) && this.game.place() < this.game.road.length - 3);
   /** The photograph of the first frame, for who arrives at the beginning of the story. */
   protected readonly door = signal(true);
   /** What waits for the first picture. */
@@ -128,17 +138,48 @@ export class GamePage {
     this.wheel = window.requestAnimationFrame((t) => this.turn(t));
     const dt = Math.min(0.1, (now - (this.last || now)) / 1000);
     this.last = now;
-    this.controls.push(dt);
+    if (!this.loading()) this.controls.push(dt);
     const frame = this.game.turn(window.scrollY, dt, this.drawn());
+    this.wait(frame.place, dt);
+    this.teach(frame, dt);
     const drew = this.theater.draw(frame);
     this.still = drew ? 0 : this.still + dt;
     if (this.waiting() !== this.still > 0.7) this.waiting.set(this.still > 0.7);
     if (!drew) return;
     if (!this.drawn()) {
       this.drawn.set(true);
-      this.then?.();
+    }
+    if (this.then && this.full()) {
+      this.then();
+      this.then = undefined;
     }
     this.marks()?.follow(this.theater, frame.place);
+  }
+  private waited = 0;
+  /** Counts what has arrived. The picture that is already there goes on being drawn. */
+  private wait(place: number, dt: number): void {
+    if (this.full() && !this.waiting()) return;
+    const ahead = !this.full() && place < 1.2;
+    const done = this.theater.progress(place, ahead);
+    this.waited = this.loading() ? this.waited + dt : 0;
+    // The network may lose the next place. What is already here is enough to begin, and the rest is asked for again.
+    if (done >= 0.999 || (this.drawn() && this.waited > 15)) this.full.set(true);
+    // While the graphics card prepares the colours it tells nothing, so the line goes on a little by itself.
+    const alive = Math.min(0.07, (1 - done) * 0.4) * (1 - Math.exp(-this.waited / 4));
+    const part = Math.round(Math.min(0.99, done + alive) * 100);
+    if (part !== this.part() && (part > this.part() || this.waited <= dt)) this.part.set(part);
+  }
+  private walked = 0;
+  private quiet = 0;
+  private was = NaN;
+  private teach({ place }: Frame, dt: number): void {
+    if (this.learned()) return;
+    const gone = Math.abs(place - this.was);
+    this.was = place;
+    if (gone < 1.5 && !this.controls.gliding) this.walked += gone;
+    this.quiet = gone > 0.002 || this.controls.gliding ? 0 : this.quiet + dt;
+    if (this.calm() !== this.quiet > 1.2) this.calm.set(this.quiet > 1.2);
+    if (this.walked > 14) this.learned.set(true);
   }
   /** Without the photograph, that is only of the beginning. */
   private shut(): void {
@@ -180,7 +221,7 @@ export class GamePage {
     // First the lights of the city come on, once there is something to see. Then the camera goes along the avenue and in through the window,
     // unless the visitor is already moving.
     const go = () => void setTimeout(() => this.game.place() < 1.2 && this.controls.glide(this.game.road.startOf('violao') + 5), 1900);
-    if (this.drawn()) go();
+    if (this.drawn() && this.full()) go();
     else this.then = go;
   }
   /** The world went away: the page goes on as text. */
@@ -189,6 +230,8 @@ export class GamePage {
     this.document.documentElement.classList.remove('game');
     this.drawn.set(false);
     this.waiting.set(false);
+    this.full.set(false);
+    this.part.set(0);
     this.reading.set('failed');
     this.document.defaultView?.scrollTo({ top: 0, behavior: 'instant' });
   }

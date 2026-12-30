@@ -1,4 +1,5 @@
 import { JOURNEY } from './journey';
+import { cadence, haste } from './gait';
 import { FACTS } from '../generated/content';
 import { JUMP, Road, follow, layCheckpoints, standAt } from './road';
 import { Conductor, MARKS, MOVEMENTS, type Movement, type MovementId, chordAt, mixAt, movementAt, pulseAt, stepNote, touched, voicing } from './score';
@@ -21,6 +22,15 @@ describe('road', () => {
   });
   it('jumps instead of running when it is too far', () => expect(follow(standAt(0), JUMP + 1, 1 / 60)).toEqual(standAt(JUMP + 1)));
   it('stands still when nobody moves', () => { let s = follow(standAt(0), 3, 1 / 60); expect(s.rest).toBeLessThan(1); for (let i = 0; i < 300; i++) s = follow(s, 3, 1 / 60); expect(s.rest).toBe(1); });
+});
+
+describe('gait', () => {
+  it('walks at the pace of the keys, and runs at the pace of two presses', () => { expect(haste(3.6)).toBe(0); expect(haste(-6.4)).toBe(1); });
+  it('takes more steps in a second when it goes faster, and never fewer', () => {
+    let last = 0;
+    for (let v = 0.2; v < 14; v += 0.1) { const now = cadence(v, 1, 0.42); expect(now).toBeGreaterThan(last); last = now; }
+    expect(last).toBeLessThan(2.6);
+  });
 });
 
 describe('checkpoints', () => {

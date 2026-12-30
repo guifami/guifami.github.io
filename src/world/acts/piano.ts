@@ -42,7 +42,7 @@ export const piano: Act = {
       z, aside,
       then: (r, rig) => {
         const b = rig.person.build;
-        if (has) return strumming(r, b, Math.sin(Math.floor(pulse.tick) * (Math.PI / 4)));
+        if (has) return strumming(r, b, pulse.tick, { bass: true });
         if (reach > 0) {
           const s = r.slice() as Row;
           const y = b.leg + b.torso;

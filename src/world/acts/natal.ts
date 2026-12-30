@@ -1,5 +1,5 @@
 import { HALL, JOURNEY, NOEL, SOFA, STRINGS } from '../../app/domain/journey.ts';
-import { PART, type Row, mixRows, put } from '../puppet.ts';
+import { PART, type Row, mixRows, nudge, plays, put } from '../puppet.ts';
 import type { Act, Moment, Rig } from '../world.ts';
 import { calm, clamp, ease, lerp, mixShots, ramp, side, travel, window } from './common.ts';
 
@@ -66,8 +66,7 @@ export const natal: Act = {
       noel.get('neck').rotation.x += listen * 0.1 - laugh * 0.16 + Math.sin(pulse.time * 1.3) * 0.025;
       noel.get('neck').rotation.y += lerp(clamp((gx - NOEL.at) * 0.16, -0.42, 0.42), 0.5, send);
       noel.get('neck').rotation.z += Math.sin(pulse.tick * (Math.PI / 8)) * 0.04;
-      noel.get('armLeft').rotation.z += send * 0.5 + Math.sin(pulse.time * 1.7) * 0.03;
-      noel.get('foreLeft').rotation.x += ho * 0.06;
+      nudge(noel.person, 0, [0.12 * send + 0.012 * Math.sin(pulse.time * 1.7), 0.2 * send + 0.014 * Math.sin(pulse.time * 1.3) + ho * 0.012, 0.03 * send], [0, 0, 0.3 * send + 0.05 * Math.sin(pulse.time * 1.7 - 0.5)]);
     }
 
     // The dream grows from three small clouds, and becomes true when he sends the presents.
@@ -105,6 +104,6 @@ export const natal: Act = {
     old.visible = true;
     old.get('neck').rotation.y += lerp(-0.45, 0.35, ramp(x, HALL + 20.5, HALL + 25)) - 0.2;
     old.get('neck').rotation.x += Math.sin(pulse.tick * (Math.PI / 8)) * 0.05;
-    old.get('armRight').rotation.x += pulse.kick * 0.07;
+    plays(old.person, pulse.tick * 0.5, 1);
   },
 };

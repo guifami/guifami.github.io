@@ -1,6 +1,6 @@
 import { BoxGeometry, Color, CylinderGeometry, type Group, PlaneGeometry, RingGeometry, Shape } from 'three';
 import { SCREEN_FLOOR as F } from '../../src/app/domain/journey.ts';
-import { GIGS, REACH } from '../../src/world/acts/gigs.ts';
+import { COUCH, GIGS, REACH } from '../../src/world/acts/gigs.ts';
 import { JO, RATINHO } from '../../src/world/acts/hosts.ts';
 import type { Look } from '../../src/world/look.ts';
 import { stand } from '../cast/guests.ts';
@@ -54,16 +54,17 @@ export function lateNight({ world, rnd, screen, shine }: Place): void {
   world.add(piece(fine(new CylinderGeometry(3.3, 3.3, 0.05, 64), 0.4), plain('#20222B', 0.16, { coat: 1 }), [cx, F + 0.005, cz], [0, 0, 0], [1, 1, 0.5]), piece(hoop(3.3, 0.018, 96), STEEL, [cx, F + 0.022, cz], [Q, 0, 0], [1, 0.5, 1]));
 
   // The couch: caramel leather, low, on legs of steel. It ends beside the desk.
-  const { x: sx, z: sz, seat } = { x: x - 0.9, z: -1.72, seat: 0.42 };
+  const { x: sx, z: sz, seat } = { x: x - 0.9, z: -1.8, seat: COUCH.seat };
   const hide = plain('#B07A45', 0.42, { coat: 0.25 });
-  const [w, deep] = [2.55, 0.86];
+  // Not deep: who sits on it is small, and the knees have to go over its edge.
+  const [w, deep] = [2.55, 0.66];
   for (const s of [-1, 0, 1]) {
-    world.add(piece(fine(block(w / 3 - 0.02, 0.2, deep, 0.07, 4), 0.35), hide, [sx + (s * w) / 3, F + seat - 0.1, sz + 0.02]));
-    world.add(piece(fine(block(w / 3 - 0.02, 0.5, 0.2, 0.08, 4), 0.35), hide, [sx + (s * w) / 3, F + seat + 0.22, sz - 0.4], [-0.16, 0, 0]));
+    world.add(piece(fine(block(w / 3 - 0.02, 0.2, deep, 0.07, 4), 0.35), hide, [sx + (s * w) / 3, F + seat - 0.1, sz]));
+    world.add(piece(fine(block(w / 3 - 0.02, 0.5, 0.2, 0.08, 4), 0.35), hide, [sx + (s * w) / 3, F + seat + 0.22, sz - 0.27], [-0.16, 0, 0]));
   }
   world.add(piece(fine(block(w + 0.02, 0.09, deep - 0.06, 0.02, 1), 0.5), DARK, [sx, F + seat - 0.235, sz]));
   world.add(piece(fine(block(0.15, 0.36, deep, 0.07, 4), 0.35), hide, [sx - w / 2 - 0.06, F + seat + 0.06, sz]));
-  for (const s of [-1, 1]) for (const d of [-0.32, 0.34]) world.add(piece(rod(0.02, seat - 0.24, 12), STEEL, [sx + s * (w / 2 - 0.12), F + (seat - 0.24) / 2, sz + d]));
+  for (const s of [-1, 1]) for (const d of [-0.24, 0.24]) world.add(piece(rod(0.02, seat - 0.24, 12), STEEL, [sx + s * (w / 2 - 0.12), F + (seat - 0.24) / 2, sz + d]));
 
   // The desk goes around the host: dark wood with varnish, bands of steel, and a top that shines.
   const [dx, dz, R, half] = [JO.x + 0.04, JO.z - 0.55, 1.62, 0.92];

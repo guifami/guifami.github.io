@@ -10,12 +10,14 @@ const breaks = async (page: Page, what: RegExp, times = Infinity) => {
   await page.route(what, (route) => (count.asked++ < times ? route.fulfill({ status: 404, body: 'gone' }) : route.continue()));
   return count;
 };
+/** Nothing on the page asks to wait anymore. */
+const arrived = (page: Page) => expect.poll(() => page.evaluate(() => document.querySelector('.wait') ? 'waiting' : document.querySelector('.notice')?.textContent), { timeout: 20_000 }).toBe('');
 /** The world really follows the visitor: a figure frozen on the screen would not do. */
 const walks = async (page: Page) => {
   const sign = page.locator('app-hud .set span').first();
   await page.evaluate(() => (location.hash = 'cidade'));
   await expect(sign).toHaveText('Carreira Profissional', { timeout: 15_000 });
-  await expect.poll(() => page.evaluate(() => document.querySelector('.notice')?.textContent), { timeout: 20_000 }).toBe('');
+  await arrived(page);
 };
 
 test.describe('the game opens @gpu', () => {
@@ -79,6 +81,31 @@ test.describe('the game opens @gpu', () => {
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 15_000 }).toBeGreaterThan(100);
   });
 
+  test('with a line that says how much is missing, for who starts before everything is there', async ({ page }) => {
+    let arrive = (): void => undefined;
+    const late = new Promise<void>((done) => (arrive = done));
+    // The cover is there, and the first room is still on its way.
+    await page.route(/world\/infancia/, async (route) => { await late; await route.continue(); });
+    await page.goto('/');
+    const line = page.getByRole('progressbar', { name: 'Montando o palco' });
+    await drawn(page);
+    await expect(line).toHaveCount(0);
+    await start(page).click();
+    await expect(line).toBeVisible();
+    await expect(page.locator('.hero')).toBeHidden();
+    const part = async () => Number(await line.getAttribute('aria-valuenow'));
+    expect(await part()).toBeGreaterThan(20);
+    await page.keyboard.down('ArrowRight');
+    await page.waitForTimeout(1200);
+    await page.keyboard.up('ArrowRight');
+    expect(await part()).toBeLessThan(100);
+    // Nobody walks into a room that is not there.
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    arrive();
+    await expect(line).toHaveCount(0, { timeout: 20_000 });
+    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 15_000 }).toBeGreaterThan(100);
+  });
+
   test('without the photograph of the cover for who arrives in the middle of the story', async ({ page }) => {
     await page.goto('/#cidade');
     await drawn(page);
@@ -107,7 +134,7 @@ test.describe('the game opens @gpu', () => {
     await expect.poll(() => other.asked, { timeout: 20_000 }).toBeGreaterThan(4);
     expect(title.asked).toBe(3);
     await page.evaluate(() => (location.hash = 'violoes'));
-    await expect.poll(() => page.evaluate(() => document.querySelector('.notice')?.textContent), { timeout: 20_000 }).toBe('');
+    await arrived(page);
   });
 
   test('when WebGPU does not answer', async ({ page }) => {

@@ -105,13 +105,13 @@ export class Print {
     this.lens.high.value = this.renderer.getDrawingBufferSize(SIZE).y;
   }
   /** Prepares only what is new, for the same target and the same scene that will draw it. */
-  async compile(group: Object3D): Promise<void> {
+  async compile(group: Object3D, tell: (part: number) => void): Promise<void> {
     const { renderer, shot } = this;
     if (!this.ready) { this.ready = true; return shot.compileAsync(renderer); }
     const [target, outputs] = [renderer.getRenderTarget(), renderer.getMRT()];
     renderer.setRenderTarget(shot.renderTarget);
     renderer.setMRT(shot.getMRT());
-    const work = renderer.compileAsync(group, this.camera, this.scene);
+    const work = renderer.compileAsync(group, this.camera, this.scene, (e: ProgressEvent) => tell(e.loaded / e.total));
     renderer.setRenderTarget(target);
     renderer.setMRT(outputs);
     await work;

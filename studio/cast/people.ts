@@ -487,7 +487,8 @@ function brim(r: number, out: number): Sdf {
 }
 
 function makeHand(r: number, side: number, grip: Grip, look: Look): Group {
-  const s = side;
+  // A left hand that hangs with its palm to the front has the thumb away from the body.
+  const s = -side;
   const fingers: Sdf[] = [];
   for (let i = 0; i < 4; i++) {
     const x = (i - 1.5) * 0.4;

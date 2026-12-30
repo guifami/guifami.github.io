@@ -4,7 +4,7 @@ export type SetId = 'titulo' | 'infancia' | 'natal' | 'troca' | 'teatro' | 'tv' 
 export type PhaseId = 'titulo' | 'violao' | 'noar' | 'conversor' | 'cidade' | 'habilidades' | 'pix' | 'formacao' | 'loja' | 'piano' | 'show';
 
 /** The landscape of sound inside the cable: waves, then steps, then blocks. */
-export const WAVES = { calm: 5, wave: 19, step: 33, block: 44, end: 52 } as const;
+export const WAVES = { calm: 5, measure: 16, wave: 19, step: 33, block: 44, end: 52 } as const;
 
 /** Height of the sound at a place, before anyone measures it. */
 export function wave(x: number): number {
@@ -15,17 +15,23 @@ export function wave(x: number): number {
 export const INPUT = { y: 1.72, r: 2.25, end: 6.6 } as const;
 /** How coarse the measure is: nothing at first, and half a metre at the end. */
 export function grain(x: number): number {
-  if (x < WAVES.wave) return 0;
+  if (x < WAVES.measure) return 0;
   return x < 22.4 ? 0.2 : x < 26.4 ? 0.4 : 0.8;
 }
-/** The same wave, measured: each step keeps the height of its first sample. */
+/** How much of the measure is already seen: the wave turns into steps little by little. */
+export function measured(x: number): number {
+  const t = Math.min(1, Math.max(0, (x - 16.6) / 6));
+  return t * t * (3 - 2 * t);
+}
+/** The same wave, measured: at first each piece still follows the wave, and at the end it keeps the height of its first sample. */
 export function stepped(x: number): number {
   const g = grain(x);
   if (!g) return wave(x);
   const from = Math.floor(x / g + 1e-6) * g;
   const v = wave(from + g / 2);
   const rise = g * 0.5;
-  return Math.round(v / rise) * rise;
+  const k = measured(from + g / 2);
+  return wave(x) * (1 - k) + Math.round(v / rise) * rise * k;
 }
 const drop = (x: number): number => (x < 41 ? stepped(x) : stepped(41) + ((x - 41) / (WAVES.end - 41)) * (0 - stepped(41)));
 

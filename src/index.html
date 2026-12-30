@@ -22,7 +22,19 @@
         root.classList.add(!able ? 'unable' : reads ? 'reading' : 'game');
 
         // The photograph of the cover arrived: the plain letters under it can go.
-        document.addEventListener('load', function (e) { if (e.target.id === 'foto') root.classList.add('pictured'); }, true);
+        // And the 3D of the cover can start to come, while the page is still waking up. The names are written here after the build.
+        var ahead = [];
+        document.addEventListener('load', function (e) {
+          if (e.target.id !== 'foto') return;
+          root.classList.add('pictured');
+          if (root.classList.contains('game') && !location.hash) ahead.splice(0).forEach(function (href) {
+            var link = document.createElement('link');
+            if (/js$/.test(href)) link.rel = 'modulepreload';
+            else { link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous'; }
+            link.href = href;
+            document.head.appendChild(link);
+          });
+        }, true);
 
         // An old copy of the page asks for files that a new version has replaced. A fresh copy solves it. Only once, until the game is drawn again.
         window.plugadoFresh = function () {

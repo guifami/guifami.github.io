@@ -1,5 +1,6 @@
 import { JOURNEY, SWAP } from '../../app/domain/journey.ts';
 import type { Shot } from '../look.ts';
+import { plays } from '../puppet.ts';
 import type { Act, Moment, Rig } from '../world.ts';
 import { ease, lerp, mixShots, ramp, side, travel, window } from './common.ts';
 
@@ -55,6 +56,6 @@ export const troca: Act = {
     old.get('neck').rotation.y += lerp(-0.4, 0.45, ramp(x, 1.5, 7.5));
     old.get('neck').rotation.x += Math.sin(beat * Math.PI * 2) * 0.05;
     old.get('spine').rotation.z += Math.sin(beat * Math.PI) * 0.035;
-    old.get('foreRight').rotation.x += Math.sin(pulse.tick * Math.PI * 0.5) * 0.08;
+    plays(old.person, pulse.tick, 1, { bass: true });
   },
 };

@@ -2,6 +2,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { SCREENS, SCREEN_FLOOR as F } from '../../app/domain/journey.ts';
 import type { Track } from '../../app/domain/track.ts';
 import type { Shot } from '../look.ts';
+import { nudge, plays } from '../puppet.ts';
 import type { LiveSet, Moment, Rig } from '../world.ts';
 import { clamp, lerp, mixShots, ramp, travel, window } from './common.ts';
 
@@ -16,7 +17,7 @@ export const REACH = 0.38;
 const middle = (id: GigId): number => (SCREENS[id][0] + SCREENS[id][1]) / 2;
 const [RAUL, TODO, JO, RATINHO, TELETON, FILM] = (['raul', 'todo', 'jo', 'ratinho', 'teleton', 'filme'] as const).map(middle);
 /** How high the couch of the talk is, and where the two instruments wait. */
-export const COUCH = { x: JO - 0.86, z: -1.72, seat: 0.42, cort: [JO + 0.62, 0, -1.02], strat: [JO - 2.62, 0, -1.2] } as const;
+export const COUCH = { x: JO - 0.86, z: -1.55, seat: 0.42, cort: [JO + 0.62, 0, -1.02], strat: [JO - 2.62, 0, -1.2] } as const;
 /** In the studio they are in the room behind the glass, at the right side of the screen. */
 const ROOM = 24.35;
 const DESK = SCREENS.estudio[0] + 3.3;
@@ -130,19 +131,30 @@ function sings(rig: Rig, track: Track, at: number, z: number, m: Moment, mark: M
   rig.get('neck').rotation.x += Math.sin(beat * Math.PI * 2) * 0.05 * go;
   rig.get('neck').rotation.z += Math.sin(beat * Math.PI + shift * 4) * 0.055 * go;
   rig.get('spine').rotation.z += Math.sin(beat * Math.PI + shift * 4) * 0.025 * go;
-  rig.get('foreRight').rotation.x += Math.sin(m.pulse.tick * Math.PI * 0.5 + shift) * 0.085 * go;
+  plays(rig.person, m.pulse.tick, go, { bass: !shift, shift: shift * 3 });
 }
 
 /** On the couch: who talks moves the hands, who listens nods, and the feet never reach the floor. */
 function chats(rig: Rig, m: Moment, go: number, shift: number): void {
   const { time } = m.pulse;
   const says = clamp(0.5 + Math.sin(time * 0.62 + shift * 9) * 1.7);
-  for (const [i, side] of ['Left', 'Right'].entries()) rig.get(`shin${side}`).rotation.x += Math.sin(time * 2.1 + i * 2.4 + shift * 5) * 0.2 * go;
+  for (const [i, side] of ['Left', 'Right'].entries()) rig.get(`shin${side}`).rotation.x += (Math.sin(time * 1.7 + i * 2.4 + shift * 5) * 0.16 - 0.1) * go;
   rig.get('neck').rotation.x += (Math.sin(time * 5.2 + shift) * 0.035 * says + Math.sin(time * 1.6) * 0.03) * go;
   rig.get('neck').rotation.z += Math.sin(time * 1.15 + shift * 3) * 0.05 * go;
-  rig.get('foreRight').rotation.x += (Math.sin(time * 3.4 + shift) * 0.24 - 0.12) * says * go;
-  rig.get('foreRight').rotation.z += Math.sin(time * 2.6 + shift) * 0.14 * says * go;
-  rig.get('spine').rotation.x += Math.sin(time * 1.2 + shift) * 0.018 * go;
+  rig.get('spine').rotation.x += (Math.sin(time * 1.2 + shift) * 0.018 + 0.05 * says) * go;
+  rig.get('spine').rotation.y += Math.sin(time * 0.9 + shift * 4) * 0.05 * says * go;
+  // The hand that tells the story draws small circles in the air, now wider and now shorter, and comes back to the leg when the other one talks.
+  const t = time * 1.9 + shift * 6;
+  const wide = 0.6 + 0.4 * Math.sin(time * 0.47 + shift);
+  const quiet = 1 - says;
+  nudge(rig.person, 1, [
+    ((0.035 * Math.sin(t) + 0.018 * Math.sin(t * 1.7)) * wide * says + 0.09 * quiet) * go,
+    ((0.05 * Math.sin(t * 1.3 + 0.8) + 0.02) * wide * says - 0.185 * quiet) * go,
+    (0.04 * Math.cos(t) * wide * says - 0.1 * quiet) * go,
+  ], [(0.18 * Math.sin(t * 1.3 + 0.2) * says + 0.95 * quiet) * go, 0.2 * Math.sin(t - 0.4) * says * go, 0.14 * Math.sin(t * 0.9) * says * go]);
+  // The other one stays on the knee, and rises a little with the best parts.
+  const best = says * clamp(Math.sin(time * 0.8 + shift * 7) * 2 - 0.9);
+  nudge(rig.person, 0, [0.02 * best * go, (0.09 * best + 0.004 * Math.sin(time * 1.2)) * go, 0.03 * best * go], [-0.35 * best * go, 0, 0.25 * best * go]);
 }
 /** What was on the back goes down to its stand, while who carried it sits down. */
 function rests(set: LiveSet, name: string, from: Rig | undefined, to: readonly number[], on: number): void {

@@ -60,6 +60,48 @@ test.describe('the game @gpu', () => {
     await page.keyboard.up('KeyA');
   });
 
+  test('runs with two presses on the same key, and walks again after that', async ({ page }) => {
+    await open(page, '/#cidade');
+    /** Pixels in a second with the key held, once the pace is steady. */
+    const pace = async (key: string) => {
+      await page.waitForTimeout(500);
+      return page.evaluate(() => new Promise<number>((done) => {
+        const [y, t] = [scrollY, performance.now()];
+        setTimeout(() => done(Math.abs(scrollY - y) / (performance.now() - t) * 1000), 700);
+      })).finally(() => page.keyboard.up(key));
+    };
+    for (const key of ['ArrowRight', 'KeyA']) {
+      await page.keyboard.down(key);
+      const walk = await pace(key);
+      await page.waitForTimeout(500);
+      await page.keyboard.press(key);
+      await page.keyboard.down(key);
+      const run = await pace(key);
+      expect(run / walk).toBeGreaterThan(1.5);
+      await page.waitForTimeout(500);
+      await page.keyboard.down(key);
+      expect((await pace(key)) / walk).toBeLessThan(1.2);
+    }
+  });
+
+  test('says how to walk, quietly, until the visitor has done it', async ({ page, isMobile }) => {
+    await open(page);
+    const hint = page.locator('.hint');
+    await expect(hint).toBeVisible();
+    await expect(hint).toContainText(isMobile ? 'Deslize o dedo' : 'Role a página ou use as setas');
+    expect(await page.evaluate(() => { const [a, b] = ['.hint', '.ways a'].map((q) => document.querySelector(q)!.getBoundingClientRect()); return a.top >= b.bottom || a.left >= b.right; })).toBe(true);
+    await page.getByRole('button', { name: 'Começar' }).click();
+    await expect.poll(() => place(page), { timeout: 15_000 }).toBeGreaterThan(200);
+    // The camera goes the whole avenue alone before it is their turn.
+    await expect(hint).toBeVisible({ timeout: 20_000 });
+    await page.keyboard.down('ArrowRight');
+    await expect(hint).toBeHidden();
+    await page.waitForTimeout(5000);
+    await page.keyboard.up('ArrowRight');
+    await page.waitForTimeout(2200);
+    await expect(hint).toBeHidden();
+  });
+
   test('opens every link at the right place, and has no error on the way', async ({ page }) => {
     test.slow();
     const errors = await open(page, '/#violoes');

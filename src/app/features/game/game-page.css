@@ -23,6 +23,27 @@ h1 .beam { fill: #5fe0d2; }
 .notice { position: absolute; z-index: 11; left: clamp(1.2rem, 6vw, 6rem); right: 1.2rem; bottom: 0.7rem; margin: 0; font-size: 0.95rem; line-height: 1.2; font-weight: 600; pointer-events: none; }
 :host-context(html.game) .notice { position: fixed; color: #fff; text-shadow: 0 0 0.9rem rgb(4 18 30 / 0.9), 0 0 0.25rem rgb(4 18 30 / 0.9); }
 
+/* The wait of who is in a hurry: the same cable of the story, coming in from the left. */
+.wait { position: fixed; z-index: 12; left: 50%; bottom: clamp(3.2rem, 12vh, 7rem); translate: -50% 0; width: min(24rem, calc(100vw - 2.4rem)); padding: 0.95rem 1.2rem 1.15rem; border-radius: 0.65rem; background: #0b2536; color: #f4f8f9; pointer-events: none; animation: come 0.25s ease-out; }
+.wait p { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.7rem; font-weight: 650; }
+.wait b { font-variant-numeric: tabular-nums; }
+.wait > i { display: block; height: 0.42rem; border-radius: 1rem; background: #1d4257; overflow: hidden; }
+.wait > i > i { display: block; height: 100%; border-radius: 1rem; background: #ffc53d; transition: transform 0.35s ease-out; }
+@keyframes come { from { opacity: 0; } }
+:host-context(html.game).loading .hero { opacity: 0; visibility: hidden; }
+
+/* How to walk, said quietly at the foot of the screen, until the visitor has done it. */
+.hint { position: fixed; z-index: 11; left: 50%; bottom: 0.55rem; translate: -50% 0.4rem; display: flex; align-items: center; gap: 0.5rem; width: max-content; max-width: calc(100vw - 1.2rem); margin: 0; padding: 0.4rem 0.85rem 0.4rem 0.6rem; border-radius: 0.6rem; background: rgb(6 26 40 / 0.78); color: #f4f8f9; font-size: 0.92rem; line-height: 1.25; font-weight: 600; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.5s, translate 0.5s, visibility 0.5s; }
+.hint.on { opacity: 1; visibility: visible; translate: -50% 0; }
+.hint svg { flex: none; width: 1.45rem; height: 1.45rem; fill: none; stroke: #5fe0d2; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hint .finger { display: none; }
+.hint.on svg.finger { animation: swipe 1.9s ease-in-out infinite; }
+.hint.on .wheel { animation: roll 1.9s ease-in-out infinite; }
+@media (pointer: coarse) { .hint .finger { display: block; } .hint .mouse { display: none; } }
+@keyframes swipe { 0%, 100% { translate: 0 0.16rem; } 45% { translate: 0 -0.2rem; } }
+@keyframes roll { 0%, 100% { translate: 0 0; opacity: 1; } 55% { translate: 0 4px; opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .hint.on svg.finger, .hint.on .wheel, .wait { animation: none; } }
+
 .phase { padding: clamp(2.5rem, 7vw, 5.500rem) clamp(1.2rem, 6vw, 6rem); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1.1rem; align-items: start; }
 .lead { grid-column: 1 / -1; }
 h2 { margin: 0; font: 640 clamp(1.75rem, 4.6vw, 3.5rem) / 1.02 var(--sign); font-stretch: 116%; letter-spacing: -0.012em; text-wrap: balance; }
@@ -80,8 +101,12 @@ footer { padding: 2rem clamp(1.2rem, 6vw, 6rem) 4rem; font-size: 0.95rem; max-wi
 @media (min-width: 701px) and (max-height: 760px) {
   :host-context(html.game) .hero .role { max-width: none; margin-bottom: 0.2rem; }
   :host-context(html.game) .hero .pitch { max-width: 50ch; }
+  :host-context(html.game):not(.started) .hint { left: auto; right: 1.2rem; translate: 0 0; }
 }
 @media (max-width: 700px) {
+  /* Room for the hint under the buttons. */
+  :host-context(html.game) .hero { padding-bottom: 3.4rem; }
+  .hint { bottom: 0.45rem; }
   :host-context(html.game) .lead { left: 1rem; right: 1rem; width: auto; padding: 0.95rem 1.15rem 1.1rem; }
   :host-context(html.game) .lead:has(.brands) { grid-template-columns: auto; }
   :host-context(html.game) .lead .brands { grid-area: auto; flex-direction: row; margin-top: 0.8rem; }
@@ -89,5 +114,9 @@ footer { padding: 2rem clamp(1.2rem, 6vw, 6rem) 4rem; font-size: 0.95rem; max-wi
   :host-context(html.game) app-fact, :host-context(html.game) app-fact.deed, :host-context(html.game) .panel { top: 4.6rem; left: 1rem; right: 1rem; width: auto; max-height: calc(58svh - 4.6rem); }
   :host-context(html.game) app-contact.panel { max-height: calc(100svh - 9rem); padding: 0.85rem 1rem; }
 }
-@media print { .world, app-hud, .notice { display: none; } }
+/* Where the sign and the words do not fit together, the sign wins. */
+@media (max-height: 460px), (max-width: 350px) {
+  :host-context(html.game) .hero .pitch { display: none; }
+}
+@media print { .world, app-hud, .hint, .wait, .notice { display: none; } }
 :host-context(html.game) .lead img { display: none; }

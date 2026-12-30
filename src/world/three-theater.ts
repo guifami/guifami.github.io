@@ -148,6 +148,10 @@ export class ThreeTheater {
     if (this.step < RATIOS.length - 1) { this.step++; this.fit(); }
     else if (this.level !== 'low') { this.level = this.level === 'high' ? 'middle' : 'low'; this.keep(this.level); }
   }
+  progress(place: number, ahead: boolean): number {
+    const wanted = this.around(place).slice(0, ahead ? 2 : 1);
+    return wanted.reduce((sum, id) => sum + (this.world?.done.get(id) ?? 0), 0) / wanted.length;
+  }
   point(set: string, at: readonly [number, number, number]): { x: number; y: number } | null {
     const out = { x: 0, y: 0, depth: 0 };
     return this.world?.project(set, at, out) ? out : null;

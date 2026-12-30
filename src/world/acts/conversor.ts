@@ -1,7 +1,7 @@
-import { Vector3, BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, InstancedBufferAttribute, InstancedMesh, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, BackSide, CircleGeometry, DoubleSide, TorusGeometry } from 'three/webgpu';
-import { Fn, abs, attribute, cameraPosition, color, dot, exp, float, floor, fract, max, min, mix, mod, normalLocal, normalWorld, normalize, positionGeometry, positionWorld, pow, saturate, sin, smoothstep, step, texture, uniform, varying, vec2, vec3, vec4 } from 'three/tsl';
+import { Sphere, Vector3, BoxGeometry, BufferAttribute, BufferGeometry, Color, CylinderGeometry, InstancedBufferAttribute, InstancedMesh, Mesh, MeshBasicNodeMaterial, MeshStandardNodeMaterial, BackSide, CircleGeometry, DoubleSide, TorusGeometry } from 'three/webgpu';
+import { Fn, abs, attribute, cameraPosition, color, dot, exp, float, floor, fract, max, min, mix, mod, normalLocal, normalWorld, normalize, positionGeometry, positionWorld, pow, saturate, sign, sin, smoothstep, step, texture, transformNormalToView, uniform, varying, vec2, vec3, vec4 } from 'three/tsl';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BYE, INPUT, JOURNEY, ROAD as track, WAVES, grain, inCable, stepped, wave } from '../../app/domain/journey.ts';
+import { BYE, INPUT, JOURNEY, ROAD as track, WAVES, grain, inCable, measured, stepped, wave } from '../../app/domain/journey.ts';
 import { type SceneInfo, type Shot, mixInfo } from '../look.ts';
 import type { Air } from '../paint.ts';
 import { sky } from '../sky.ts';
@@ -21,6 +21,15 @@ export function hills(x: number, z: number): number {
   if (z > 0) return wave(x) * (1 - k * 0.6) - k * 0.9;
   return wave(x + z * 0.32) * (1 + k * 0.45) + k * (0.55 * Math.sin(x * 0.42 + z * 0.9) + -z * 0.21);
 }
+
+/** The same hills for the graphics card, from where the wave starts to be measured. */
+const hillsHere = (x: N, z: N): N => {
+  const w = (v: N): N => sin(v.sub(1).mul(0.83)).mul(0.95).add(sin(v.sub(1).mul(1.9).add(0.7)).mul(0.34)).add(v.sub(1).mul(0.02)).add(max(v.sub(WAVES.wave), 0).mul(0.045));
+  const k: N = saturate(abs(z).sub(0.75).div(2.2));
+  const front: N = w(x).mul(float(1).sub(k.mul(0.6))).sub(k.mul(0.9));
+  const behind: N = w(x.add(z.mul(0.32))).mul(k.mul(0.45).add(1)).add(k.mul(sin(x.mul(0.42).add(z.mul(0.9))).mul(0.55).sub(z.mul(0.21))));
+  return mix(behind, front, step(0, z));
+};
 
 /** Where Rafa stays: at the side of the way, a step behind. */
 export const ASIDE = { x: 13.55, z: -0.95 } as const;
@@ -113,6 +122,10 @@ function arm(r: Row, i: 0 | 1, to: readonly [number, number, number], bend: read
   to.forEach((v, c) => (r[p + c] += (v - r[p + c]) * k));
   bend.forEach((v, c) => (r[p + 3 + c] += (v - r[p + 3 + c]) * k));
 }
+function hand(r: Row, i: 0 | 1, turn: readonly [number, number, number], k: number): void {
+  const p = (i ? PART.WRIST1 : PART.WRIST0) * 3;
+  turn.forEach((v, c) => (r[p + c] += (v - r[p + c]) * k));
+}
 /** The two of them surf until here, stop and hug. Then Rafa steps to the side and stays, waving, and Gui goes on alone. */
 function goodbye(set: LiveSet, m: Moment, s: number, gui: Rig, rafa: Rig): void {
   const { time } = m.pulse;
@@ -136,6 +149,10 @@ function goodbye(set: LiveSet, m: Moment, s: number, gui: Rig, rafa: Rig): void 
       // One arm goes over the shoulder, and the other one around the back.
       arm(own, mine > 0 ? 0 : 1, [mine * 0.15, chest + 0.1, 0.4], [mine, 0.3, -0.2], hug);
       arm(own, mine > 0 ? 1 : 0, [-mine * 0.2, chest - 0.13, 0.36], [-mine, -0.5, -0.2], hug);
+      // The hands lie on the back, and pat it a little.
+      const pat = 0.12 * Math.max(0, Math.sin(time * 4.4));
+      hand(own, mine > 0 ? 0 : 1, [0.2 + pat, mine * 0.9, 0], hug);
+      hand(own, mine > 0 ? 1 : 0, [0.35, -mine * 0.9, 0], hug);
       own[PART.SPINE * 3] += 0.1 * hug;
       own[PART.SPINE * 3 + 2] += mine * (0.05 + Math.sin(time * 1.5) * 0.02) * hug;
       own[PART.NECK * 3] += 0.1 * hug;
@@ -143,7 +160,12 @@ function goodbye(set: LiveSet, m: Moment, s: number, gui: Rig, rafa: Rig): void 
     }
     // A hand in the air: the one on the side of the camera, well away from the face.
     const waves = mine > 0 ? ramp(s, STEP.aside + 0.1, STEP.aside + 0.7) * (1 - ramp(s, BYE.long - 1.1, BYE.long - 0.4)) : ramp(s, STEP.aside, STEP.aside + 0.6);
-    if (waves) arm(own, mine > 0 ? 0 : 1, [mine * (b.shoulder + 0.25 + Math.sin(time * 5 + (mine > 0 ? 0 : 1)) * 0.07), chest + 0.4, 0.1], [mine, -0.6, -0.3], waves);
+    if (waves) {
+      // It goes from the elbow, and the wrist comes a little after it. The palm looks at who leaves.
+      const t = time * 4.6 + (mine > 0 ? 0 : 1);
+      arm(own, mine > 0 ? 0 : 1, [mine * (b.shoulder + 0.3 + Math.sin(t) * 0.06), chest + 0.33 + Math.cos(t * 2) * 0.008, 0.16], [mine, -1, -0.25], waves);
+      hand(own, mine > 0 ? 0 : 1, [-0.2, mine * -1.25, mine * Math.sin(t - 0.7) * 0.28], waves);
+    }
     return own;
   };
   // Where they stand while they hug: each one looks over the shoulder of the other, so that their heads are side by side, and never face to face.
@@ -191,9 +213,15 @@ function landscape(set: LiveSet, air: Air, fine: boolean): N {
   const current: N = exp(wire.mul(-9)).mul(smoothstep(0, 0.06, wire)).mul(1.4).mul(air.kick.mul(0.6).add(0.55));
   const under: N = exp(abs(local.sub(walker)).mul(-1.15)).mul(smoothstep(1.5, 0, abs(positionWorld.z)));
 
+  /** The hills breathe with the music, and the path never does. */
+  const breath = (x: N, z: N): N => sin(x.mul(1.7).add(air.time.mul(1.3)).add(z)).mul(0.1).mul(air.tune.mul(0.9).add(0.35)).mul(smoothstep(0.75, 2.95, abs(z)));
+  const groove: N = smoothstep(0.86, 0.98, sin(positionWorld.z.mul(17)).mul(0.5).add(0.5));
+  const glint: N = pow(saturate(float(1).sub(dot(normalWorld, normalize(cameraPosition.sub(positionWorld))))), 3);
+  const smooth: N = ground.mul(current.mul(0.8).add(0.12)).add(color('#FFD21A').mul(under.mul(0.5))).add(ground.mul(glint).mul(0.7)).add(color('#FFE0A0').mul(groove).mul(current).mul(0.5));
+
   // The waves: one smooth skin, with grooves like a record. Inside the first metres of the cable it is only a road.
   {
-    const parts = [[INPUT.end - 1.5, WAVES.wave + 0.2, -11, 3.6, fine ? 210 : 140, fine ? 84 : 56], [-0.35, INPUT.end + 1.2, -1.5, 1.5, fine ? 60 : 40, 26]] as const;
+    const parts = [[INPUT.end - 1.5, WAVES.measure + 0.01, -11.2, 3.6, fine ? 176 : 118, fine ? 84 : 56], [-0.35, INPUT.end + 1.2, -1.5, 1.5, fine ? 60 : 40, 26]] as const;
     /** The land comes up from the dark around the end of the pipe. */
     const land = (x: number, z: number): number => hills(x, z) - 7.5 * (1 - ramp(x, INPUT.end - 1.5, INPUT.end + 2.6)) ** 1.6;
     const [ps, ns, index]: number[][] = [[], [], []];
@@ -216,13 +244,10 @@ function landscape(set: LiveSet, air: Air, fine: boolean): N {
     g.setAttribute('normal', new BufferAttribute(n, 3));
     g.setIndex(index);
     const it = new MeshStandardNodeMaterial();
-    const far: N = smoothstep(0.75, 2.95, abs(positionGeometry.z));
-    it.positionNode = positionGeometry.add(vec3(0, (sin(positionGeometry.x.mul(1.7).add(air.time.mul(1.3)).add(positionGeometry.z)).mul(0.1).mul(air.tune.mul(0.9).add(0.35)).mul(far)) as N, 0));
-    const groove: N = smoothstep(0.86, 0.98, sin(positionWorld.z.mul(17)).mul(0.5).add(0.5));
+    it.positionNode = positionGeometry.add(vec3(0, breath(positionGeometry.x, positionGeometry.z), 0));
     it.colorNode = ground.mul(float(1).sub(groove.mul(0.3)));
     it.roughnessNode = float(0.42);
-    const glint: N = pow(saturate(float(1).sub(dot(normalWorld, normalize(cameraPosition.sub(positionWorld))))), 3);
-    it.emissiveNode = ground.mul(current.mul(0.8).add(0.12)).add(color('#FFD21A').mul(under.mul(0.5))).add(ground.mul(glint).mul(0.7)).add(color('#FFE0A0').mul(groove).mul(current).mul(0.5));
+    it.emissiveNode = smooth;
     const mesh = new Mesh(g, it);
     mesh.receiveShadow = true;
     mesh.castShadow = true;
@@ -230,55 +255,89 @@ function landscape(set: LiveSet, air: Air, fine: boolean): N {
     extra.add(mesh);
   }
 
-  // The steps: the same skin, now in columns, coarser and coarser, until the columns let go.
+  // The steps: the same skin, now in columns. The first ones fit so well that nobody sees them; then, one here and another
+  // there, they get flat, apart and coarser, until the columns let go. There is no line where one thing ends and the other starts.
   {
     const cells: number[][] = [];
-    let x = 19.2;
-    while (x < 47) {
-      const g = grain(x + 0.01);
-      for (let z = -11; z < 3.4; z += g) {
-        const [cx, cz] = [x + g / 2, z + g / 2];
-        const rise = g * 0.5;
-        const own = Math.abs(cz) < 0.8;
-        const h = own ? (cx < 41 ? stepped(cx) : track.at(cx).y) : Math.round(hills(cx, cz) / rise) * rise;
-        const seed = Math.abs(Math.sin(cx * 91.7 + cz * 47.3) * 43758.5453) % 1;
-        // From here on some of them are missing: they are already on their way.
-        const gone = ramp(cx, 33, 42);
-        if (!own && seed < gone) continue;
-        if (own && cx > 41) continue;
-        cells.push([cx, h, cz, g, seed]);
-      }
-      x += g;
-    }
-    const box = new RoundedBoxGeometry(1, 1, 1, 2, 0.06);
-    const mesh = new InstancedMesh(box, undefined as any, cells.length);
-    box.setAttribute('cell', new InstancedBufferAttribute(new Float32Array(cells.flatMap((c) => c.slice(0, 4))), 4));
-    box.setAttribute('seed', new InstancedBufferAttribute(new Float32Array(cells.map((c) => c[4])), 1));
+    const luck = (x: number, z: number): number => Math.abs(Math.sin(x * 91.7 + z * 47.3) * 43758.5453) % 1;
+    /** The change does not come in a row: it goes ahead in some places, and is late in others. */
+    const drift = (z: number): number => 0.95 * Math.sin(z * 1.31 + 0.6) + 0.6 * Math.sin(z * 2.9 + 2);
+    const cut = (x: number, z: number, g: number): void => {
+      const [cx, cz] = [x + g / 2, z + g / 2];
+      const own = Math.abs(cz) < 0.8;
+      const seed = luck(cx, cz);
+      const size = own ? grain(cx) : [0.2, 0.4, 0.8][[22.6, 26.6].filter((from) => cx + drift(cz) + (seed - 0.5) * 2.4 > from).length];
+      if (g > size + 0.01) { for (const i of [0, 1]) for (const j of [0, 1]) cut(x + (i * g) / 2, z + (j * g) / 2, g / 2); return; }
+      // From here on some of them are missing: they are already on their way.
+      if (own ? cx > 41 : seed < ramp(cx, 33, 42)) return;
+      const rise = g * 0.5;
+      const flat = Math.round((own ? wave(cx) : hills(cx, cz)) / rise) * rise;
+      cells.push([cx, flat, cz, g, seed, own ? measured(cx) : ease(clamp((cx + drift(cz) + (seed - 0.5) * 2.2 - 18.7) / 4.4))]);
+    };
+    for (let x = WAVES.measure; x < 47; x += 0.8) for (let z = -11.2; z < 3.4; z += 0.8) cut(x, z, 0.8);
     const it = new MeshStandardNodeMaterial();
     const cell: N = attribute('cell', 'vec4');
-    const seed: N = attribute('seed', 'float');
+    const seed: N = (attribute('seed', 'vec2') as N).x;
+    /** 0 is still a piece of the wave, and 1 is a block. */
+    const block: N = (attribute('seed', 'vec2') as N).y;
     const free: N = smoothstep(33, 44, cell.x.add(seed.mul(3)));
     const back: N = smoothstep(0.8, 2.4, abs(cell.z));
     // Columns are long below the ground. Blocks are not.
     const tall: N = mix(float(5), cell.w.mul(0.9), smoothstep(31, 35, cell.x));
     const float_: N = free.mul(back).mul(sin(air.time.mul(1.1).add(seed.mul(20))).mul(0.5).add(seed.mul(2.6)));
-    const beat: N = back.mul(air.kick).mul(step(0.55, seed)).mul(cell.w).mul(0.5);
+    const beat: N = back.mul(air.kick).mul(step(0.55, seed)).mul(cell.w).mul(0.5).mul(block);
     it.positionNode = Fn(() => {
       const wide: N = cell.w.mul(mix(float(1.0), float(0.9), smoothstep(22, 33, cell.x)));
       const p: N = positionGeometry;
-      return vec3(cell.x.add(p.x.mul(wide)), cell.y.sub(tall.mul(0.5)).add(p.y.mul(tall)).add(float_).add(beat), cell.z.add(p.z.mul(wide)));
+      const [x, z]: N[] = [p.x, p.z].map((v: N, i) => (i ? cell.z : cell.x).add(mix(sign(v).mul(0.5).mul(cell.w), v.mul(wide), block)));
+      const y: N = cell.y.sub(tall.mul(0.5)).add(p.y.mul(tall));
+      return vec3(x, mix(y, mix(hillsHere(x, z).add(breath(x, z)), y, block), step(0, p.y)).add(float_).add(beat), z);
     })();
+    // On top it shines like the wave, and little by little like the lid of a box.
+    it.normalNode = normalize(varying(Fn(() => {
+      const [x, z]: N[] = [cell.x.add(sign(positionGeometry.x).mul(0.5).mul(cell.w)), cell.z.add(sign(positionGeometry.z).mul(0.5).mul(cell.w))];
+      const h = 0.04;
+      const wavy: N = normalize(vec3(hillsHere(x.sub(h), z).sub(hillsHere(x.add(h), z)), 2 * h, hillsHere(x, z.sub(h)).sub(hillsHere(x, z.add(h)))));
+      return transformNormalToView(normalize(mix(normalLocal, mix(wavy, normalLocal, block), step(0, positionGeometry.y)))) as N;
+    })())) as N;
+    const made: N = varying(block);
     const topSide: N = varying(smoothstep(0.42, 0.5, positionGeometry.y));
     const s: N = varying(seed);
     const lit: N = step(0.9, fract(s.mul(7.3).add(floor(step8).mul(0.137))));
-    it.colorNode = ground.mul(mix(float(0.8), float(1.12), s));
-    it.roughnessNode = float(0.38);
-    it.emissiveNode = ground.mul(current.mul(0.55).add(0.1)).add(mix(color('#FFC45E'), color('#9FE4FF'), cold(local)).mul(topSide).mul(lit).mul(1.5)).add(color('#FFD21A').mul(under.mul(topSide).mul(1.1)));
-    mesh.material = it as any;
-    mesh.castShadow = mesh.receiveShadow = true;
-    mesh.frustumCulled = false;
-    for (let i = 0; i < cells.length; i++) mesh.setMatrixAt(i, IDENTITY);
-    extra.add(mesh);
+    it.colorNode = ground.mul(mix(float(1).sub(groove.mul(0.3)), mix(float(0.8), float(1.12), s), made));
+    it.roughnessNode = mix(float(0.42), float(0.38), made);
+    it.emissiveNode = mix(smooth, ground.mul(current.mul(0.55).add(0.1)).add(mix(color('#FFC45E'), color('#9FE4FF'), cold(local)).mul(topSide).mul(lit).mul(smoothstep(0.3, 0.9, made)).mul(1.5)).add(color('#FFD21A').mul(under.mul(topSide).mul(1.1))), made);
+    // In groups, so that only the ones in the picture are drawn. The edge of the smallest ones is thinner than a point of the screen, so a
+    // simple one is enough. And nobody sees the ground from below, before the blocks let go.
+    const groups = new Map<string, number[][]>();
+    for (const c of cells) {
+      const key = `${Math.floor(c[0] / 4)}/${c[3] < 0.3 ? 1 : 2}/${c[0] > 30 ? 1 : 0}`;
+      const list = groups.get(key);
+      if (list) list.push(c);
+      else groups.set(key, [c]);
+    }
+    for (const [key, list] of groups) {
+      const [strip, edge, whole] = key.split('/').map(Number);
+      const box = new RoundedBoxGeometry(1, 1, 1, edge, 0.06);
+      if (!whole) {
+        const { start, count } = box.groups[3];
+        for (const name of ['position', 'normal', 'uv']) {
+          const { array, itemSize } = box.attributes[name];
+          box.setAttribute(name, new BufferAttribute(Float32Array.from([...array.slice(0, start * itemSize), ...array.slice((start + count) * itemSize)]), itemSize));
+        }
+        box.clearGroups();
+      }
+      box.setAttribute('cell', new InstancedBufferAttribute(new Float32Array(list.flatMap((c) => c.slice(0, 4))), 4));
+      box.setAttribute('seed', new InstancedBufferAttribute(new Float32Array(list.flatMap((c) => c.slice(4))), 2));
+      const mesh = new InstancedMesh(box, it as any, list.length);
+      const [low, high] = [Math.min, Math.max].map((of) => list.reduce((n, c) => of(n, c[1]), list[0][1]));
+      mesh.boundingSphere = new Sphere(new Vector3(strip * 4 + 2, (low + high) / 2 - 0.5, -4), Math.hypot(2.5, 7.7, (high - low) / 2 + 5.5));
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      mesh.userData['later'] = true;
+      for (let i = 0; i < list.length; i++) mesh.setMatrixAt(i, IDENTITY);
+      extra.add(mesh);
+    }
   }
 
   // The skyline: the last blocks fall into line, and go up one after another while he walks by.
@@ -353,15 +412,16 @@ function landscape(set: LiveSet, air: Air, fine: boolean): N {
     const points: number[] = [];
     // Along the wave it is a curve. Along the steps it only knows two directions, like everything else there.
     const way: [number, number][] = [];
-    for (let x = -0.4; x < 19.2; x += 0.07) way.push([x, wave(x)]);
-    let edge = 19.2;
+    for (let x = -0.4; x < WAVES.measure; x += 0.07) way.push([x, wave(x)]);
+    let edge: number = WAVES.measure;
     let last = way.at(-1)![1];
     while (edge < 41) {
       const g = grain(edge + 0.01);
-      const h = stepped(edge + g / 2);
-      const slip = h > last ? -0.055 : 0.055;
-      if (h !== last) way.push([edge + slip, last], [edge + slip, h]);
-      last = h;
+      const [h, end] = [stepped(edge + 1e-4), stepped(edge + g - 1e-4)];
+      const slip = Math.sign(last - h) * Math.min(0.055, Math.abs(h - last));
+      if (Math.abs(h - last) > 1e-3) way.push([edge + slip, last], [edge + slip, h]);
+      else way.push([edge, h]);
+      last = end;
       edge += g;
     }
     for (let x = 41; x <= L; x += 0.5) way.push([x, track.at(Math.min(x, L - 0.001)).y]);

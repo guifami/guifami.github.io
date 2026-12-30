@@ -3,6 +3,10 @@ import { Game } from '../../state/game';
 
 /** Metres per second with a key held down. */
 const PACE = 3.6;
+/** The same, for who pressed twice and kept it held. */
+const RUN = 6.4;
+/** Two presses closer than this, in milliseconds, are one gesture. */
+const TWICE = 320;
 const FORWARD = new Set(['ArrowRight', 'KeyD']);
 const BACK = new Set(['ArrowLeft', 'KeyA']);
 
@@ -17,6 +21,10 @@ export class Controls {
   private fling = 0;
   private rest = 0;
   private aim: number | null = null;
+  /** The last key that went down, and when: the second time in a row makes everybody run. */
+  private tap = { code: '', at: -Infinity };
+  private runs = false;
+  private speed = PACE;
   private pressed = false;
   private touch: (what: string) => void = () => undefined;
 
@@ -31,7 +39,15 @@ export class Controls {
     const busy = (target: EventTarget | null) => target instanceof HTMLElement && !!target.closest('input, textarea, select, dialog, [role=slider]');
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || busy(e.target)) return;
-      if (FORWARD.has(e.code) || BACK.has(e.code)) { this.held.add(e.code); this.aim = null; e.preventDefault(); }
+      if (FORWARD.has(e.code) || BACK.has(e.code)) {
+        if (!e.repeat && !this.held.has(e.code)) {
+          this.runs = this.tap.code === e.code && e.timeStamp - this.tap.at < TWICE;
+          this.tap = { code: e.code, at: e.timeStamp };
+        }
+        this.held.add(e.code);
+        this.aim = null;
+        e.preventDefault();
+      }
       if (e.code === 'Space' && (e.target === document.body || (e.target as HTMLElement).id === 'conteudo')) { e.preventDefault(); if (!e.repeat) touch('act'); }
     }, { signal });
     document.addEventListener('keyup', (e) => this.held.delete(e.code), { signal });
@@ -64,6 +80,11 @@ export class Controls {
     this.aim = this.game.road.scrollTo(this.game.place() + metres);
   }
 
+  /** Whether the page is walking alone. */
+  get gliding(): boolean {
+    return this.aim !== null;
+  }
+
   push(dt: number): void {
     const window = this.document.defaultView!;
     let way = ([...this.held].some((k) => FORWARD.has(k)) ? 1 : 0) - ([...this.held].some((k) => BACK.has(k)) ? 1 : 0);
@@ -77,7 +98,10 @@ export class Controls {
       if (now && !this.pressed) this.touch('act');
       this.pressed = now;
     }
-    if (way) this.move(way * PACE * this.game.leg().pace * dt);
+    if (!way) this.runs = false;
+    // From the walk to the run, and back, in a fraction of a second.
+    this.speed += ((this.runs ? RUN : PACE) - this.speed) * (1 - Math.exp(-dt * 7));
+    if (way) this.move(way * this.speed * this.game.leg().pace * dt);
     else if (this.aim !== null) {
       const gap = this.aim - window.scrollY;
       if (gap < 3) this.aim = null;

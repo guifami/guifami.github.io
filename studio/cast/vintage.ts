@@ -73,6 +73,7 @@ export class Luthier {
   readonly nut: number;
   private edge: At[] = [];
   private arch = 0;
+  private carved = false;
   /** `nut` is the height of the nut from the middle of the body, in millimetres. */
   constructor(nut: number) {
     this.nut = nut;
@@ -82,15 +83,16 @@ export class Luthier {
   add(...parts: (Group | ReturnType<typeof piece>)[]): void { this.it.add(...parts); }
 
   /** The body: its front rises from the edge to the middle, and its colour goes from the edge inwards. */
-  body(runs: At[][], { thick, soft = 3, arch = 0, stops, coat = 1, binding, flame = 0 }: { thick: number; soft?: number; arch?: number; stops: readonly Stop[]; coat?: number; binding?: Look; flame?: number }): void {
+  body(runs: At[][], { thick, soft = 3, arch = 0, stops, coat = 1, binding, flame = 0, carved = false }: { thick: number; /** Cut from thick wood, as a Les Paul: a dip all around the edge, a slope, a level middle, and a flat back. */ carved?: boolean; soft?: number; arch?: number; stops: readonly Stop[]; coat?: number; binding?: Look; flame?: number }): void {
     this.edge = line(runs);
     this.arch = arch;
-    const g = fine(slab(this.at.path(this.edge), mm(thick), mm(soft), 3), flame ? 0.0085 : 0.026);
+    this.carved = carved;
+    const g = fine(slab(this.at.path(this.edge), mm(thick), mm(soft), 3), flame ? 0.0085 : carved ? 0.012 : 0.026);
     const p = g.attributes['position'];
     for (let i = 0; i < p.count; i++) {
       const front = p.getZ(i) > 0;
       const rise = this.rise(p.getX(i), p.getY(i));
-      p.setZ(i, FACE - mm(arch + thick / 2) + p.getZ(i) + mm(arch) * rise * (front ? 1 : -0.6));
+      p.setZ(i, FACE - mm(arch + thick / 2) + p.getZ(i) + mm(arch) * rise * (front ? 1 : carved ? 0 : -0.6));
     }
     const smooth = crease(g, 0.6);
     const [q, n] = [smooth.attributes['position'], smooth.attributes['normal']];
@@ -119,7 +121,13 @@ export class Luthier {
     g.setIndex(rows.slice(1).flatMap((_, r) => outer.flatMap((_p, i) => { const [a, b] = [r * n + i, r * n + ((i + 1) % n)]; return way ? [a, b, a + n, b, b + n, a + n] : [a, a + n, b, b, a + n, b + n]; })));
     return crease(g, 0.5);
   }
-  private rise(x: number, y: number): number { return this.arch ? 1 - Math.exp(-((away(this.edge, x / mm(1), y / mm(1) - this.nut) / 46) ** 1.6)) : 0; }
+  private rise(x: number, y: number): number {
+    if (!this.arch) return 0;
+    const d = away(this.edge, x / mm(1), y / mm(1) - this.nut);
+    if (!this.carved) return 1 - Math.exp(-((d / 46) ** 1.6));
+    const t = Math.min(1, Math.max(0, (d - 7) / 62));
+    return t * t * t * (t * (t * 6 - 15) + 10) - 0.1 * Math.exp(-(((d - 13) / 8) ** 2));
+  }
   /** Height of the front at some place, over which small things stand. */
   skin(x: number, y: number): number { return over(this.arch * (this.rise(mm(x), this.at.up(y)) - 1)); }
   /** Lays something flat on the curve of the front. */
@@ -293,10 +301,10 @@ export function viola(size = 1): Group {
 }
 
 /** The blue Les Paul that Rafa played then, in the colours of the picture. The name on the head is the one of the model. */
-const BLUE: [number, string][] = [[0, '#070C18'], [6, '#0A1730'], [22, '#17497F'], [46, '#2A78BC'], [90, '#3587CC']];
+const BLUE: [number, string][] = [[0, '#070C18'], [6, '#0A1730'], [22, '#17497F'], [46, '#2A78BC'], [90, '#3C93D8']];
 export function lespaul(size = 1, stops = BLUE): Group {
   const it = new Luthier(585);
-  it.body(SINGLE, { thick: 46, arch: 11, binding: CREAM, stops });
+  it.body(SINGLE, { thick: 48, arch: 17, carved: true, binding: CREAM, stops });
   const { up, path } = it.at;
   const { top, inlay, wide } = it.neck({ scale: 628, frets: 22, end: -453, nut: 43, last: 56.5, top: 11, wood: plain('#0E1322', 0.25, { coat: 0.8 }), binding: CREAM });
   // Pale trapezoids, wider on the side of the low strings.
@@ -325,7 +333,7 @@ export function lespaul(size = 1, stops = BLUE): Group {
     it.add(piece(pill(mm(13.5), mm(5), 0.3, 24, mm(11.5)), plain('#DCE4EA', 0.16, { coat: 1 }), [mm(x), up(y), z], [Q, 0, 0]), piece(pill(mm(9.6), mm(14), 0.22, 22, mm(8)), plain('#EEF2F4', 0.14, { coat: 1 }), [mm(x), up(y), z + mm(1)], [Q, 0, 0]), piece(rod(mm(6), mm(0.6), 16), GOLD, [mm(x), up(y), z + mm(15.2)], [Q, 0, 0]));
   }
   const z = it.skin(-76, -412);
-  it.add(piece(pill(mm(18), mm(1.8), 0.5, 26), plain('#EEF0EE', 0.3), [mm(-76), up(-412), z], [Q, 0, 0]), piece(pill(mm(6), mm(4), 0.4, 14), CHROME, [mm(-76), up(-412), z + mm(1)], [Q, 0, 0]), piece(rod(mm(1.8), mm(12), 8), CHROME, [mm(-76), up(-414), z + mm(9)], [Q - 0.3, 0, 0]), piece(pill(mm(3.6), mm(9), 0.45, 12), plain('#EADFB6', 0.35), [mm(-76), up(-415.5), z + mm(13)], [Q - 0.3, 0, 0]));
+  it.add(piece(pill(mm(18), mm(4.6), 0.3, 26), plain('#EEF0EE', 0.3), [mm(-76), up(-412), z - mm(0.6)], [Q, 0, 0]), piece(pill(mm(6), mm(4), 0.4, 14), CHROME, [mm(-76), up(-412), z + mm(3.4)], [Q, 0, 0]), piece(rod(mm(1.8), mm(12), 8), CHROME, [mm(-76), up(-414), z + mm(9)], [Q - 0.3, 0, 0]), piece(pill(mm(3.6), mm(9), 0.45, 12), plain('#EADFB6', 0.35), [mm(-76), up(-415.5), z + mm(13)], [Q - 0.3, 0, 0]));
   it.strings(own, top, { tail: [-666, 13], bridge: [-628, 16.6], half: [26, 26, 17.5], pegs: places, radii: [0.75, 0.62, 0.5, 0.42, 0.34, 0.28] });
   return it.done([[-74, -356, over(-30)], [0, -797, over(-30)]], size);
 }

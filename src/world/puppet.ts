@@ -1,4 +1,4 @@
-import { Matrix4, Object3D, Quaternion, Vector3 } from 'three';
+import { Euler, Matrix4, Object3D, Quaternion, Vector3 } from 'three';
 
 export type P3 = readonly [number, number, number];
 
@@ -95,12 +95,11 @@ export const inRoot = (root: Object3D, node: Object3D, out = new Quaternion()): 
   node.getWorldQuaternion(out);
   return out.premultiply(root.getWorldQuaternion(QR).invert());
 };
-void V6;
 
 /** A pose as a row of numbers, so that two of them can be mixed. */
 export type Row = Float64Array;
-const PARTS = 14;
-const [HIPS, LEAN, SPINE, NECK, ARM0, ARM1, LEG0, LEG1] = [0, 1, 2, 3, 4, 6, 8, 11];
+const PARTS = 16;
+const [HIPS, LEAN, SPINE, NECK, ARM0, ARM1, LEG0, LEG1, WRIST0, WRIST1] = [0, 1, 2, 3, 4, 6, 8, 11, 14, 15];
 
 export const row = (): Row => new Float64Array(PARTS * 3);
 export function put(out: Row, part: number, x: number, y: number, z: number): void {
@@ -117,7 +116,96 @@ export function wear(person: Person, r: Row, arms = true): void {
     arms: arms ? [{ to: read(r, ARM0), bend: read(r, ARM0 + 1) }, { to: read(r, ARM1), bend: read(r, ARM1 + 1) }] : undefined,
     legs: [{ to: read(r, LEG0), bend: read(r, LEG0 + 1), turn: read(r, LEG0 + 2) }, { to: read(r, LEG1), bend: read(r, LEG1 + 1), turn: read(r, LEG1 + 2) }],
   });
+  if (arms) for (const i of [0, 1]) { const w = (WRIST0 + i) * 3; person.arms[i].end.rotation.set(r[w], r[w + 1], r[w + 2]); }
 }
+
+export interface Swing {
+  /** Radians from hanging straight down: the upper arm to the front, the bend of the elbow, and the arm away from the body. */
+  fore: number; elbow: number; out: number;
+  /** How much the forearm goes to the middle of the body. Below zero it goes away from it. */
+  cross?: number;
+  /** The hand bends to the front, and to the side. */
+  flex?: number; tip?: number;
+  /** How much the palm looks to the thigh, and not to the back. */
+  palm?: number;
+}
+const [EU, QA, QB] = [new Euler(), new Quaternion(), new Quaternion()];
+const [SH, UP_, LOW] = Array.from({ length: 3 }, () => new Vector3());
+/** Hangs an arm from its shoulder by its angles, as arms are moved, wherever the chest has taken that shoulder. */
+export function hang(r: Row, b: Build, i: number, { fore, elbow, out, cross = 0.1, flex = 0.12, tip = 0, palm = 1.15 }: Swing): void {
+  const s = i ? -1 : 1;
+  QA.setFromEuler(EU.set(...read(r, LEAN)));
+  QB.setFromEuler(EU.set(...read(r, SPINE)));
+  SH.set(s * b.shoulder * 0.93, b.torso * 0.8, 0).applyQuaternion(QB);
+  SH.y += 0.02;
+  SH.applyQuaternion(QA).add(V6.set(...read(r, HIPS)));
+  const bent = max(0.06, elbow);
+  UP_.set(s * sin(out), -cos(fore) * cos(out), sin(fore) * cos(out)).multiplyScalar(b.arm);
+  LOW.set(-s * sin(cross), -cos(fore + bent) * cos(cross), sin(fore + bent) * cos(cross)).multiplyScalar(b.fore);
+  const yaw = (r[LEAN * 3 + 1] + r[SPINE * 3 + 1]) * 0.6;
+  EU.set(0, yaw, 0);
+  UP_.applyEuler(EU);
+  LOW.applyEuler(EU);
+  const way = V6.copy(UP_).add(LOW);
+  put(r, ARM0 + i * 2, SH.x + way.x, SH.y + way.y, SH.z + way.z);
+  way.normalize();
+  UP_.addScaledVector(way, -UP_.dot(way)).normalize();
+  put(r, ARM0 + i * 2 + 1, UP_.x, UP_.y, UP_.z);
+  put(r, WRIST0 + i, flex, s * palm, s * tip);
+}
+/** Turns a hand on its own forearm: bends it, turns the palm, and tips it to the side. */
+export const wrist = (r: Row, i: 0 | 1, flex: number, palm: number, tip = 0): void => put(r, WRIST0 + i, flex, (i ? -1 : 1) * palm, (i ? -1 : 1) * tip);
+
+const [N1, N2, N3, N4] = Array.from({ length: 4 }, () => new Vector3());
+const [NQ, NT] = [new Quaternion(), new Quaternion()];
+/**
+ * Takes a hand of a figure that was sculpted in a pose a little to another place, and the whole arm goes with it: the
+ * elbow and the shoulder follow, as they do in people. `turn` turns the hand on top of that. Both in the space of the figure.
+ */
+export function nudge(person: Person, i: 0 | 1, [x, y, z]: P3, turn?: P3): void {
+  const { root } = person;
+  const limb = person.arms[i];
+  root.updateMatrixWorld(true);
+  const from = root.worldToLocal(limb.top.getWorldPosition(N1));
+  const hand = root.worldToLocal(limb.end.getWorldPosition(N2));
+  const elbow = root.worldToLocal(limb.mid.getWorldPosition(N3)).sub(from);
+  const way = N4.copy(hand).sub(from).normalize();
+  elbow.addScaledVector(way, -elbow.dot(way));
+  if (elbow.lengthSq() < 1e-6) elbow.set(i ? -1 : 1, -0.5, -0.5);
+  inRoot(root, limb.end, NQ);
+  bend(root, limb, { to: [hand.x + x, hand.y + y, hand.z + z], bend: [elbow.x, elbow.y, elbow.z] });
+  if (turn) NQ.premultiply(NT.setFromEuler(EU.set(...turn)));
+  limb.end.quaternion.copy(inRoot(root, limb.mid, NT).invert().multiply(NQ));
+}
+
+/** The hand of a strum: quick down, softer up, and never on the same line. From -1 to 1, twice in each beat. */
+const stroke = (tick: number): number => { const u = frac(tick / 4); return u < 0.4 ? -cos((u / 0.4) * PI) : cos(((u - 0.4) / 0.6) * PI); };
+/** Someone who holds an instrument plays it: one hand crosses the strings, and the other one goes from chord to chord along the neck. `side` is the hand on the neck. */
+export function plays(person: Person, tick: number, go: number, { bass = false, side = 1, shift = 0, busy = false }: { bass?: boolean; side?: 1 | -1; shift?: number; /** The hand of the strings has something else to hold. */ busy?: boolean } = {}): void {
+  if (go <= 0) return;
+  const { root, arms, build } = person;
+  const [neck, pick] = side > 0 ? ([0, 1] as const) : ([1, 0] as const);
+  root.updateMatrixWorld(true);
+  const a = root.worldToLocal(arms[pick].end.getWorldPosition(N1));
+  const c = root.worldToLocal(arms[neck].end.getWorldPosition(N2)).sub(a);
+  const [ax, ay] = [c.x / Math.hypot(c.x, c.y), c.y / Math.hypot(c.x, c.y)];
+  const k = build.arm * go;
+  // Across the strings, down first.
+  const [dx, dy] = side > 0 ? [ay, -ax] : [-ay, ax];
+  const t = tick + shift;
+  const s = bass ? -cos(frac(t / 2) * 2 * PI) : stroke(t);
+  const lift = bass ? 0 : max(0, -sin(frac(t / 4) * 2 * PI)) * 0.07;
+  const wide = bass ? 0.045 : 0.2 + 0.05 * sin(t * 0.39);
+  const drift = 0.05 * sin(t * 0.13);
+  if (!busy) nudge(person, pick, [(dx * s * wide + ax * drift) * k, (dy * s * wide + ay * drift) * k, lift * k], [0, 0, side * s * (bass ? -0.05 : -0.22) * go]);
+  // A new chord in each bar, with a short way between them.
+  const place = (n: number): number => [0, 0.16, -0.1, 0.07][((n % 4) + 4) % 4];
+  const bar = floorOf(t / 16);
+  const move = mix(place(bar - 1), place(bar), soft(min(1, frac(t / 16) * 7)));
+  const press = 0.02 * sin(t * PI * 0.5);
+  nudge(person, neck, [ax * move * k, ay * move * k, press * k], [0, 0, 0.05 * sin(t * 0.5) * go]);
+}
+const floorOf = Math.floor;
 
 /** How high the floor is ahead of the figure, compared with where it stands. */
 export type Floor = (ahead: number) => number;
@@ -160,9 +248,14 @@ export function walk(b: Build, phase: number, floor: Floor = flat, energy = 1, h
     put(r, k, s * b.hipW * 0.95, ankle(b) + floor(z) + lift + heel, z);
     put(r, k + 1, s * 0.12, 0, 1);
     put(r, k + 2, roll, s * 0.08, 0);
-    // The arms come a little after the legs.
-    const a = (i ? 1 : -1) * cos(turn - 0.28);
-    armSwing(r, b, i, a, mix(0.42, 0.56, hurry) * energy, mix(0.09, 0.2, hurry));
+    // The arms come a little after the legs, the elbow after the shoulder, and the hand after everything.
+    const way = i ? 1 : -1;
+    const late = 0.5 + 0.5 * way * cos(turn - 0.75);
+    hang(r, b, i, {
+      fore: way * cos(turn - 0.25) * mix(0.34, 0.5, hurry) * energy + mix(0.0, -0.06, hurry), out: 0.15,
+      elbow: mix(0.24, 0.72, hurry) + mix(0.3, 0.42, hurry) * soft(late), cross: 0.05 + 0.13 * late,
+      flex: 0.16 - 0.2 * way * cos(turn - 1.5) * energy, palm: 1.05 + 0.2 * late,
+    });
   }
   return b.pack ? around(r, b) : r;
 }
@@ -187,15 +280,6 @@ function around(r: Row, b: Build, open = 0.1): Row {
   return r;
 }
 
-function armSwing(r: Row, b: Build, i: number, a: number, amount: number, bentBy: number): void {
-  const s = i ? -1 : 1;
-  const len = (b.arm + b.fore) * (1 - bentBy);
-  const angle = a * amount + 0.08;
-  const y = b.leg + b.torso * 0.8;
-  put(r, ARM0 + i * 2, s * (b.shoulder * 1.12 + 0.02), y - cos(angle) * len, sin(angle) * len + (a > 0 ? a * 0.06 : 0));
-  put(r, ARM0 + i * 2 + 1, s * 0.35, 0.1, -1);
-}
-
 export function run(b: Build, phase: number, floor: Floor = flat, energy = 1): Row {
   const r = row();
   const stance = 0.36;
@@ -218,11 +302,11 @@ export function run(b: Build, phase: number, floor: Floor = flat, energy = 1): R
     put(r, k, s * b.hipW * 0.85, ankle(b) + floor(z) + lift + (down ? max(0, t - 0.4) * b.foot : 0.6 * b.foot * (1 - t)), z);
     put(r, k + 1, s * 0.1, 0.1, 1);
     put(r, k + 2, roll, s * 0.05, 0);
-    const a = i ? swing : -swing;
-    const y = b.leg + b.torso * 0.8;
-    // Bent elbows, that pump.
-    put(r, ARM0 + i * 2, s * (b.shoulder * 1.05), y - b.arm * 0.78 + max(0, a) * b.arm * 0.95, a * b.fore * 1.05 + b.fore * 0.45);
-    put(r, ARM0 + i * 2 + 1, s * 0.45, -0.2, -1);
+    // Bent elbows that pump: from beside the hip to the height of the chest, a little across it.
+    const way = i ? 1 : -1;
+    const a = way * cos(phase * 2 * PI - 0.2);
+    const late = way * cos(phase * 2 * PI - 0.55);
+    hang(r, b, i, { fore: a * 0.72 * mix(0.8, 1, energy) - 0.04, elbow: 1.38 + 0.3 * late, out: 0.2, cross: 0.24 + 0.16 * max(0, a), flex: 0.12 - 0.16 * late, palm: 1.2 });
   }
   return b.pack ? around(r, b, 0.6) : r;
 }
@@ -234,15 +318,15 @@ export function surf(b: Build, tilt: number, sway: number): Row {
   put(r, LEAN, 0.12, 0.75, sway * 0.06);
   put(r, SPINE, 0.18, -0.35, sway * -0.12);
   put(r, NECK, -0.1, -0.35, 0);
-  const y = b.leg + b.torso * 0.8;
   for (const i of [0, 1]) {
     const s = i ? -1 : 1;
     const z = s * b.leg * 0.42;
     put(r, LEG0 + i * 3, s * b.hipW * 0.5, ankle(b) + tilt * z, z);
     put(r, LEG0 + i * 3 + 1, 0.9, 0.2, 0.7);
     put(r, LEG0 + i * 3 + 2, -Math.atan(tilt), 0.9, 0);
-    put(r, ARM0 + i * 2, s * b.shoulder * 1.2, y + 0.02 + s * sway * 0.12 - (i ? 0.08 : 0), s * (b.arm + b.fore) * 0.8);
-    put(r, ARM0 + i * 2 + 1, 0.2, -1, -0.2);
+    // Open for the balance, with soft elbows: when one goes up the other one comes down.
+    const tilts = s * sway;
+    hang(r, b, i, { fore: 0.35 + 0.1 * tilts, elbow: 0.62 - 0.18 * tilts, out: 0.98 + 0.2 * tilts, cross: -0.62 - 0.16 * tilts, flex: -0.12, tip: -0.2 + 0.1 * tilts, palm: 0.25 });
   }
   return b.pack ? around(r, b, 0.8) : r;
 }
@@ -255,16 +339,15 @@ export function leap(b: Build, t: number): Row {
   put(r, LEAN, 0.12 - 0.1 * t, 0, 0);
   put(r, SPINE, 0.12 - 0.22 * open, 0.1, 0);
   put(r, NECK, -0.14, 0, 0);
-  const y = b.leg + b.torso * 0.8;
-  const len = b.arm + b.fore;
   for (const i of [0, 1]) {
     const s = i ? -1 : 1;
     const ahead = i ? -1 : 1;
     put(r, LEG0 + i * 3, s * b.hipW, ankle(b) + open * b.leg * (i ? 0.2 : 0.34), ahead * b.leg * 0.4 * (0.35 + 0.65 * open));
     put(r, LEG0 + i * 3 + 1, s * 0.2, 0.1, 1);
     put(r, LEG0 + i * 3 + 2, i ? 0.7 * open : -0.25 * open, s * 0.1, 0);
-    put(r, ARM0 + i * 2, s * (b.shoulder + len * 0.5), y + len * (0.62 * open - 0.35), len * 0.25 * ahead);
-    put(r, ARM0 + i * 2 + 1, s * 0.4, -1, -0.4);
+    // They help the jump: up with it, the one of the other leg more, and down before the floor.
+    const rise = sin(min(1, t * 1.12) * PI);
+    hang(r, b, i, { fore: (i ? 0.95 : -0.1) * rise + (i ? 0.1 : -0.15), elbow: 0.45 + (i ? 0.55 : 0.75) * rise, out: 0.2 + (i ? 0.42 : 0.72) * rise, cross: 0.12 - 0.5 * rise, flex: 0.2 - 0.4 * rise, palm: 1.1 - 0.5 * rise });
   }
   return b.pack ? around(r, b) : r;
 }
@@ -280,18 +363,25 @@ export function stand(b: Build, breath = 0, floor: Floor = flat): Row {
     put(r, LEG0 + i * 3, s * (b.hipW * 1.1), ankle(b) + floor(z), z);
     put(r, LEG0 + i * 3 + 1, s * 0.15, 0, 1);
     put(r, LEG0 + i * 3 + 2, 0, s * 0.18, 0);
-    armSwing(r, b, i, i ? -0.1 : 0.1, 0.5, 0.05 + breath * 0.01);
+    hang(r, b, i, { fore: (i ? -0.03 : 0.05) + breath * 0.008, elbow: 0.27 + (i ? 0 : 0.07) + breath * 0.02, out: 0.14 + breath * 0.008, cross: 0.12, flex: 0.18, palm: 1.05 });
   }
   return r;
 }
 
-/** Hands on an instrument that hangs in front. `strum` goes from -1 to 1, and `fret` moves the other hand. */
-export function strumming(r: Row, b: Build, strum: number, fret = 0): Row {
+/** Hands on an instrument that hangs in front: one goes over the strings, and the other one from chord to chord. */
+export function strumming(r: Row, b: Build, tick: number, { bass = false, shift = 0 }: { bass?: boolean; shift?: number } = {}): Row {
   const y = b.leg + b.torso;
-  put(r, ARM0, b.shoulder * 1.35 + b.arm * 0.55 + fret * 0.05, y - b.torso * 0.28 + fret * 0.04, b.depth + b.fore * 0.75);
+  const t = tick + shift;
+  const place = (n: number): number => [0, 0.05, -0.04, 0.02][((n % 4) + 4) % 4];
+  const bar = floorOf(t / 16);
+  const move = mix(place(bar - 1), place(bar), soft(min(1, frac(t / 16) * 7)));
+  const s = bass ? -cos(frac(t / 2) * 2 * PI) * 0.3 : stroke(t);
+  const lift = bass ? 0 : max(0, -sin(frac(t / 4) * 2 * PI)) * 0.018;
+  put(r, ARM0, b.shoulder * 1.35 + b.arm * 0.55 + move, y - b.torso * 0.28 + move * 0.8, b.depth + b.fore * 0.75 + 0.004 * sin(t * PI * 0.5));
   put(r, ARM0 + 1, 1, -1, -0.2);
-  put(r, ARM1, -b.shoulder * 0.28, y - b.torso * 0.66 + strum * 0.05, b.depth + b.fore * 0.52);
+  put(r, ARM1, -b.shoulder * 0.28 + s * 0.018 + 0.01 * sin(t * 0.13), y - b.torso * 0.66 - s * 0.042, b.depth + b.fore * 0.52 + lift);
   put(r, ARM1 + 1, -1, -0.1, -0.6);
+  put(r, WRIST1, 0.05, 0, s * 0.2);
   return r;
 }
 
@@ -302,10 +392,13 @@ export function cheer(r: Row, b: Build, k = 1): Row {
   for (const i of [0, 1]) {
     const s = i ? -1 : 1;
     const p = (ARM0 + i * 2) * 3;
-    const goal = [s * (b.shoulder + len * 0.42), y + len * 0.86, 0.06];
+    // The elbows stay soft, so that the arms are open and not two sticks.
+    const goal = [s * (b.shoulder + len * (i ? 0.26 : 0.32)), y + len * (i ? 0.8 : 0.74), 0.1];
     for (let c = 0; c < 3; c++) r[p + c] += (goal[c] - r[p + c]) * k;
-    const away = [s, -0.4, -0.6];
+    const away = [s, -0.1, -0.35];
     for (let c = 0; c < 3; c++) r[p + 3 + c] += (away[c] - r[p + 3 + c]) * k;
+    const w = (WRIST0 + i) * 3;
+    [-0.25, s * -1.2, s * 0.15].forEach((v, c) => (r[w + c] += (v - r[w + c]) * k));
   }
   return r;
 }
@@ -323,4 +416,4 @@ export function sit(b: Build, seat: number): Row {
   }
   return r;
 }
-export const PART = { HIPS, LEAN, SPINE, NECK, ARM0, ARM1, LEG0, LEG1 } as const;
+export const PART = { HIPS, LEAN, SPINE, NECK, ARM0, ARM1, LEG0, LEG1, WRIST0, WRIST1 } as const;

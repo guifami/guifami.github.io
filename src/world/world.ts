@@ -1,5 +1,5 @@
 import {
-  BufferAttribute, BufferGeometry, Color, DataTexture, DataUtils, DirectionalLight, FloatType, Group, type Material, Matrix4, Mesh, NearestFilter, NeutralToneMapping, Object3D, PCFShadowMap, PMREMGenerator,
+  BufferAttribute, BufferGeometry, Color, DataTexture, DataUtils, DirectionalLight, FloatType, Frustum, Group, type Material, Matrix4, Mesh, NearestFilter, NeutralToneMapping, Object3D, PCFShadowMap, PMREMGenerator,
   PerspectiveCamera, RGBAFormat, Scene, Sphere, type Texture, TextureLoader, Vector3, WebGPURenderer,
 } from 'three/webgpu';
 import { uniform } from 'three/tsl';
@@ -119,6 +119,8 @@ export class LiveSet {
   paint?: Paint;
   readonly figures: Mesh[] = [];
   readonly stills: Mesh[] = [];
+  /** Everything that never moves, with the light in the air too. */
+  private readonly fixed: Mesh[] = [];
   /** What its floor shows, when it is wet. */
   pond?: Pond;
 
@@ -133,7 +135,7 @@ export class LiveSet {
     return it;
   }
 
-  fill(file: SetFile, bytes: ArrayBuffer, start: number, air: Air, photos: Record<string, Texture>, blank: Texture, fine: boolean): void {
+  async fill(file: SetFile, bytes: ArrayBuffer, start: number, air: Air, photos: Record<string, Texture>, blank: Texture, fine: boolean): Promise<void> {
     this.info = file.info;
     const total = Math.max(1, file.rigs.reduce((n, r) => n + r.joints.length, 0));
     this.table = new Float32Array(JOINT_WIDTH * total * 4);
@@ -145,23 +147,34 @@ export class LiveSet {
     this.probes = { ...probes, light: new Float32Array(bytes.slice(start + probes.at, start + probes.at + n * 4)) };
     for (const r of file.rigs) this.rigs.set(r.name, new Rig(r.name, r.first, r.joints, r.data));
     const add = (chunk: Chunk, live: boolean) => {
-      const mesh = new Mesh(geometry(chunk, bytes, start), this.paint!.material(chunk.family, chunk.photo, live ? this.joints! : null));
-      mesh.userData = { k: chunk.k, o: chunk.o, rig: chunk.rig };
-      if (live) {
+      const whole = geometry(chunk, bytes, start);
+      const paint = this.paint!.material(chunk.family, chunk.photo, live ? this.joints! : null);
+      for (const it of live || this.act.length < LONG ? [whole] : pieces(whole, chunk)) {
+        const mesh = new Mesh(it, paint);
+        mesh.userData = { k: chunk.k, o: chunk.o, rig: chunk.rig };
         mesh.frustumCulled = false;
-        this.figures.push(mesh);
-      } else {
-        mesh.scale.setScalar(chunk.k);
-        mesh.position.set(...chunk.o);
-        if (chunk.family !== 'beam') this.stills.push(mesh);
+        if (live) {
+          whole.boundingSphere = new Sphere();
+          mesh.userData['holds'] = holds(whole, chunk);
+          this.figures.push(mesh);
+        } else {
+          mesh.scale.setScalar(chunk.k);
+          mesh.position.set(...chunk.o);
+          this.fixed.push(mesh);
+          if (chunk.family !== 'beam') this.stills.push(mesh);
+        }
+        mesh.castShadow = chunk.shadow;
+        mesh.receiveShadow = chunk.family !== 'beam';
+        if (chunk.family === 'beam') mesh.renderOrder = 5;
+        this.group.add(mesh);
       }
-      mesh.castShadow = chunk.shadow;
-      mesh.receiveShadow = chunk.family !== 'beam';
-      if (chunk.family === 'beam') mesh.renderOrder = 5;
-      this.group.add(mesh);
     };
-    for (const chunk of file.stills) add(chunk, false);
-    for (const chunk of file.figures) add(chunk, true);
+    // It opens a set while another one is on the screen, so it gives way before the next frame is late.
+    let since = performance.now();
+    for (const [i, chunk] of [...file.stills, ...file.figures].entries()) {
+      add(chunk, i >= file.stills.length);
+      if (performance.now() - since > 5) { await breath(); since = performance.now(); }
+    }
   }
 
   /** Writes where each joint is, and the light that gets to each figure. */
@@ -169,7 +182,9 @@ export class LiveSet {
     if (!this.table) return;
     const t = this.table;
     for (const rig of this.rigs.values()) {
-      if (rig.visible) rig.root.updateMatrixWorld(true);
+      // Who is not here was already taken out of the table.
+      if (!rig.visible && this.away.has(rig)) continue;
+      if (rig.visible) { rig.root.updateMatrixWorld(true); this.away.delete(rig); } else this.away.add(rig);
       const sides = this.lightAt(rig.root.position);
       rig.joints.forEach((joint, i) => {
         const o = (rig.first + i) * JOINT_WIDTH * 4;
@@ -180,11 +195,61 @@ export class LiveSet {
       });
     }
     this.joints!.needsUpdate = true;
-    // Who is not here costs nothing. In the first frames everybody is drawn, so that nobody has to be prepared later.
-    if (this.group.visible && this.fresh > 0) this.fresh--;
-    else for (const mesh of this.figures) { const rig = mesh.userData['rig']; mesh.visible = !rig || this.rigs.get(rig)!.visible; }
   }
+  private readonly away = new Set<Rig>();
   private fresh = 3;
+  /**
+   * What nobody sees costs nothing. A thing has to be drawn when it is in the picture, and it has to stop the light when its shadow
+   * may fall there. In the first frames everything is drawn, so that nothing has to be prepared later.
+   */
+  cull(lens: Frustum, lamp: Frustum, from: Vector3): void {
+    if (this.fresh > 0) return void this.fresh--;
+    const { y } = this.group.position;
+    if (y !== this.stood) { this.stood = y; this.group.updateMatrixWorld(); }
+    if (!this.settled) { this.settled = true; for (const mesh of [...this.fixed, ...this.figures, ...this.extra.children.filter((it) => it.userData['later'])]) mesh.frustumCulled = true; }
+    for (const mesh of this.figures) {
+      const { rig: name, holds } = mesh.userData as { rig?: string; holds: Float32Array };
+      mesh.visible = !name || this.rigs.get(name)!.visible;
+      if (!mesh.visible) continue;
+      this.wrap(mesh.geometry.boundingSphere!, holds);
+      this.lit(mesh, lens, lamp, from);
+    }
+    for (const mesh of this.fixed) this.lit(mesh, lens, lamp, from);
+  }
+  private lit(mesh: Mesh, lens: Frustum, lamp: Frustum, from: Vector3): void {
+    if (!(mesh.userData['shade'] ??= mesh.castShadow)) return;
+    const { center, radius } = BALL.copy(mesh.geometry.boundingSphere!).applyMatrix4(mesh.matrixWorld);
+    let falls = this.shades && lamp.intersectsSphere(BALL);
+    for (let i = 0; falls && i < 6; i++) {
+      const side = lens.planes[i];
+      const d = side.distanceToPoint(center);
+      falls = Math.max(d, d - side.normal.dot(from) * FALL) >= -radius;
+    }
+    mesh.castShadow = falls;
+  }
+  /** The ball around what a figure is now, wherever its joints have gone. */
+  private wrap(ball: Sphere, holds: Float32Array): void {
+    const middle = ball.center.set(0, 0, 0);
+    let count = 0;
+    for (let i = 0; i < holds.length; i += 2) {
+      const e = this.joint(holds[i]).matrixWorld.elements;
+      if (e[0] || e[1] || e[2]) { middle.x += e[12]; middle.y += e[13]; middle.z += e[14]; count++; }
+    }
+    middle.multiplyScalar(1 / Math.max(1, count));
+    ball.radius = 0;
+    for (let i = 0; i < holds.length; i += 2) {
+      const e = this.joint(holds[i]).matrixWorld.elements;
+      const big = Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
+      if (big > 1e-3) ball.radius = Math.max(ball.radius, Math.hypot(e[12] - middle.x, e[13] - middle.y, e[14] - middle.z) + holds[i + 1] * big);
+    }
+  }
+  private settled = false;
+  private stood = NaN;
+  private readonly rows: Object3D[] = [];
+  private joint(row: number): Object3D {
+    if (!this.rows.length) for (const rig of this.rigs.values()) rig.joints.forEach((it, i) => (this.rows[rig.first + i] = it));
+    return this.rows[row];
+  }
 
   private readonly sides = new Float32Array(18);
   private lightAt(at: Vector3): Float32Array {
@@ -241,6 +306,52 @@ function geometry(chunk: Chunk, bytes: ArrayBuffer, start: number): BufferGeomet
   return it;
 }
 
+const BALL = new Sphere();
+/** The longest shadow, in metres. */
+const FALL = 60;
+/** How far from each joint its points go: pairs of joint and radius. */
+function holds(it: BufferGeometry, { k, o }: Chunk): Float32Array {
+  const p = it.attributes['position'].array;
+  const far = new Map<number, number>();
+  for (let i = 0; i < p.length; i += 4) {
+    const [x, y, z] = [(p[i] / 32767) * k + o[0], (p[i + 1] / 32767) * k + o[1], (p[i + 2] / 32767) * k + o[2]];
+    const d = x * x + y * y + z * z;
+    if (d > (far.get(p[i + 3]) ?? -1)) far.set(p[i + 3], d);
+  }
+  return Float32Array.from([...far].flatMap(([joint, d]) => [joint, Math.sqrt(d) + 0.05]));
+}
+
+/** Metres of each piece of the scenery. */
+const PIECE = 8;
+/** A shorter set than this one is always in the picture. */
+const LONG = 30;
+/** A long scenery in pieces, from left to right, that use the same points: only the ones that are seen get drawn. */
+function pieces(whole: BufferGeometry, { k, o, corners }: Chunk): BufferGeometry[] {
+  if (corners < 6000 || whole.boundingSphere!.radius * k < PIECE) return [whole];
+  const p = whole.attributes['position'].array;
+  const index = whole.index!.array;
+  const lists = new Map<number, number[]>();
+  for (let i = 0; i < corners; i += 3) {
+    const x = ((p[index[i] * 4] + p[index[i + 1] * 4] + p[index[i + 2] * 4]) / 98301) * k + o[0];
+    const cell = Math.floor(x / PIECE);
+    let list = lists.get(cell);
+    if (!list) lists.set(cell, (list = []));
+    list.push(index[i], index[i + 1], index[i + 2]);
+  }
+  if (lists.size === 1) return [whole];
+  return [...lists.values()].map((list) => {
+    const it = new BufferGeometry();
+    for (const [name, attribute] of Object.entries(whole.attributes)) it.setAttribute(name, attribute);
+    it.setIndex(new BufferAttribute(Uint16Array.from(list), 1));
+    const [low, high] = [new Vector3(1, 1, 1), new Vector3(-1, -1, -1)];
+    for (const c of list) { const v = V0.set(p[c * 4] / 32767, p[c * 4 + 1] / 32767, p[c * 4 + 2] / 32767); low.min(v); high.max(v); }
+    const middle = low.clone().add(high).multiplyScalar(0.5);
+    it.boundingSphere = new Sphere(middle, middle.distanceTo(high));
+    return it;
+  });
+}
+const V0 = new Vector3();
+
 export interface Place {
   id: string;
   /** Metres of the path until its door. */
@@ -251,16 +362,21 @@ export interface Place {
 }
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
+/** Lets the page draw and answer, and comes back. */
+const breath = (): Promise<void> => { const { scheduler } = globalThis as { scheduler?: { yield?: () => Promise<void> } }; return scheduler?.yield?.() ?? pause(0); };
 const pause = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 /** A graphics card may never answer. Nobody waits for it forever. */
 const within = <T>(ms: number, work: Promise<T>, what: string): Promise<T> => Promise.race([work, pause(ms).then(() => { throw new Error(`${what} took too long`); })]);
 /** The network blinks, so it asks three times. From the second one on, it does not trust what the browser has kept. */
-async function unpack(url: string): Promise<ArrayBuffer> {
+async function unpack(url: string, tell: (part: number) => void): Promise<ArrayBuffer> {
   for (let turn = 0; ; turn++) {
     try {
       const packed = await fetch(url, turn ? { cache: 'reload' } : {});
       if (!packed.ok) throw new Error(`${url}: ${packed.status}`);
-      return await new Response(packed.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+      const all = Number(packed.headers.get('content-length')) || 0;
+      let got = 0;
+      const count = new TransformStream<Uint8Array<ArrayBuffer>, Uint8Array<ArrayBuffer>>({ transform: (piece, out) => { got += piece.length; if (all) tell(Math.min(1, got / all)); out.enqueue(piece); } });
+      return await new Response(packed.body!.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
     } catch (error) {
       if (turn === 2) throw error;
       await pause(500 * 3 ** turn);
@@ -276,12 +392,15 @@ export class World {
   readonly camera = new PerspectiveCamera(30, 1, 0.3, 260);
   readonly sets = new Map<string, LiveSet>();
   private readonly loading = new Map<string, Promise<void>>();
+  /** How much of each set is ready, from 0 to 1, for who is waiting for it. */
+  readonly done = new Map<string, number>();
   private readonly sun = new DirectionalLight(0xffffff, 1);
   private readonly spread = uniform(0);
   private readonly pmrem: PMREMGenerator;
   private readonly blank: Texture;
   private readonly photos: Record<string, Texture> = {};
   readonly print: Print;
+  private readonly eyes = [new Frustum(), new Frustum()] as const;
   private clock = 0;
   /** How high the zero of the set of now is built. */
   private floor = 0;
@@ -335,14 +454,16 @@ export class World {
     const place = this.places.find((p) => p.id === id)!;
     const set = new LiveSet(id, place.act, place.at[0]);
     {
-      const bytes = await unpack(addressOf(`world/${id}.bin`, new URL(this.base, location.href).href));
+      const bytes = await unpack(addressOf(`world/${id}.bin`, new URL(this.base, location.href).href), (part) => this.done.set(id, part * 0.6));
       const head = new DataView(bytes).getUint32(0, true);
       const file = JSON.parse(new TextDecoder().decode(new Uint8Array(bytes, 4, head))) as SetFile;
       for (const chunk of [...file.stills, ...file.figures]) if (chunk.photo && !this.photos[chunk.photo]) this.photos[chunk.photo] = photoTexture(await new TextureLoader().loadAsync(this.base + chunk.photo));
       if (!this.loading.has(id)) return;
-      set.fill(file, bytes, 4 + head, this.air, this.photos, this.blank, this.tier.fine);
+      await set.fill(file, bytes, 4 + head, this.air, this.photos, this.blank, this.tier.fine);
+      if (!this.loading.has(id)) return set.dispose();
     }
     place.act.dress?.(set, this.air, this.tier.fine, this.tier.name);
+    this.done.set(id, 0.7);
     set.settle();
     set.group.visible = false;
     this.scene.add(set.group);
@@ -351,11 +472,13 @@ export class World {
     this.queue = before.then(async () => {
       if (!this.loading.has(id)) return;
       if (this.tier.fine && set.paint) this.mirror(set);
-      await this.warm(set);
+      this.done.set(id, 0.78);
+      await this.warm(set, (part) => this.done.set(id, 0.78 + part * 0.2));
     });
     await this.queue;
     if (!this.loading.has(id)) return set.dispose();
     this.sets.set(id, set);
+    this.done.set(id, 1);
   }
 
   /** Reflections: the set as seen from its middle, without the figures. */
@@ -383,9 +506,9 @@ export class World {
   }
 
   /** Prepares the materials before the set is seen, so that the walk does not stop. */
-  private async warm(set: LiveSet): Promise<void> {
+  private async warm(set: LiveSet, tell: (part: number) => void): Promise<void> {
     set.group.visible = true;
-    const work = this.print.compile(set.group);
+    const work = this.print.compile(set.group, tell);
     // It is already in line. If it stayed visible, the frames drawn in the meantime would show it before it is ready.
     set.group.visible = false;
     try {
@@ -398,6 +521,7 @@ export class World {
     this.sets.get(id)?.dispose();
     this.sets.delete(id);
     this.loading.delete(id);
+    this.done.delete(id);
   }
 
   resize(width: number, height: number, ratio: number): void {
@@ -491,6 +615,13 @@ export class World {
     this.spread.value = (ka.spread ?? 0) * (1 - k) + (kb.spread ?? 0) * k;
     Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: 90 });
     sun.shadow.camera.updateProjectionMatrix();
+    // The two that look: the camera, and the light from where it is now.
+    const { coordinateSystem, reversedDepth } = camera;
+    this.eyes[0].setFromProjectionMatrix(M1.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), coordinateSystem, reversedDepth);
+    M2.lookAt(sun.position, sun.target.position, UP).setPosition(sun.position).invert();
+    const eye2 = sun.shadow.camera;
+    this.eyes[1].setFromProjectionMatrix(M1.multiplyMatrices(eye2.projectionMatrix, M2), eye2.coordinateSystem, eye2.reversedDepth);
+    for (const it of this.sets.values()) if (it.group.visible) it.cull(...this.eyes, dir);
     for (const it of this.sets.values()) if (it.group.visible && it.pond?.awake) it.pond.draw(this.renderer, camera, it.group.position);
     this.print.render();
     this.clock++;
@@ -514,3 +645,4 @@ export class World {
 }
 const [V1, V2, V3] = [new Vector3(), new Vector3(), new Vector3()];
 const UP = new Vector3(0, 1, 0);
+const [M1, M2] = [new Matrix4(), new Matrix4()];

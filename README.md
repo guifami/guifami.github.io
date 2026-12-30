@@ -70,12 +70,14 @@ Medido em 30/12/2026 num Mac M4 com Chrome. São números de laboratório: **ain
 | CLS | 0,1 | 0 no jogo, 0,002 nas páginas para ler |
 | Interação mais lenta no início | 200 ms | 224 ms, com a CPU 4× mais lenta |
 | Fotografia da capa na mesma rede | | 1,1 s |
-| Primeiro quadro em 3D na mesma rede | | 8,8 s, com a fotografia, o nome e o texto já na tela |
-| Fluidez, tela de celular, CPU 4× mais lenta | 60 | 54 a 60 quadros/s, conforme a fase; 38 na abertura, enquanto as próximas cenas carregam |
+| Primeiro quadro em 3D na mesma rede | | 8,2 s, com a fotografia, o nome e o texto já na tela |
+| Fluidez, tela de celular, CPU 4× mais lenta | 60 | 55 a 60 quadros/s, conforme a fase; 45 na abertura, enquanto as próximas cenas carregam |
 | Fluidez, 1440 × 810 em 2× | 60 | 57 a 60 quadros/s, conforme a fase |
-| Site inteiro | 60 MB | 45 MB |
+| Site inteiro | 60 MB | 47 MB |
 
 A CPU foi desacelerada, a placa de vídeo não.
+
+O cenário é dividido em pedaços, e só entra no quadro o que a câmera vê ou o que faz sombra dentro da imagem (`cull`, em `src/world/world.ts`). Na tela de celular são até 56% menos triângulos por quadro. Cada cena é aberta aos poucos, sem travar a que está na tela, e o 3D da capa é pedido enquanto a página ainda acorda (`studio/finish.ts`).
 
 ## Para agentes
 

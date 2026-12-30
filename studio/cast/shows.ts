@@ -24,11 +24,11 @@ export function joDuo(): [Figure, Figure] {
     part(it, 'behind', () => carry(it, make(), strap));
     const y = COUCH.seat;
     strike(it, {
-      hips: { at: [0, y + 0.085, 0], turn: [-0.05, 0, 0] }, spine: [0.05, 0, turn * 0.06], neck: [0.0, turn, -0.04],
-      legs: [{ to: [0.1, y - 0.1, 0.285], bend: [0.1, 1, 0.6], turn: [0.25, 0.12, 0] }, { to: [-0.1, y - 0.08, 0.28], bend: [-0.1, 1, 0.6], turn: [0.2, -0.16, 0] }],
+      hips: { at: [0, y + 0.1, 0], turn: [-0.05, 0, 0] }, spine: [0.05, 0, turn * 0.06], neck: [0.0, turn, -0.04],
+      legs: [{ to: [0.105, y - 0.07, 0.268], bend: [0.1, 1, 0.6], turn: [0.25, 0.12, 0] }, { to: [-0.105, y - 0.06, 0.262], bend: [-0.1, 1, 0.6], turn: [0.2, -0.16, 0] }],
     });
-    hold(it, 0, { at: new Vector3(0.12, y + 0.18, 0.2), axis: new Vector3(-0.3, 0, 1), palm: [0, -1, 0], bend: [1, -0.4, -0.5], flat: true });
-    hold(it, 1, { at: new Vector3(-0.2, y + 0.36, 0.3), axis: new Vector3(0.2, 0.75, 0.6), palm: [0.7, 0.4, -0.2], bend: [-1, -0.8, 0], flat: true });
+    hold(it, 0, { at: new Vector3(0.112, y + 0.172, 0.18), axis: new Vector3(-0.22, -0.12, 1), palm: [-0.1, -1, 0], bend: [0.55, -0.4, -1], flat: true });
+    hold(it, 1, { at: new Vector3(-0.2, y + 0.36, 0.3), axis: new Vector3(0.2, 0.75, 0.6), palm: [0.7, 0.4, -0.2], bend: [-0.6, -1, -0.5], flat: true });
     return it;
   };
   return [sits('gui-jo', DUO.jo.gui, () => cort(0.84), LEATHER, 0.34), sits('rafa-jo', DUO.jo.rafa, () => whiteStrat(0.86), GREEN_STRAP, 0.26)];

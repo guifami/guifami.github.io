@@ -8,7 +8,7 @@ import { feet, fret, strum, wield } from '../cast/guests.ts';
 import { acoustic, amplifier, electric } from '../cast/instruments.ts';
 import { makePerson, plain, strike } from '../cast/people.ts';
 import { whiteStrat } from '../cast/strat.ts';
-import { sixties } from '../cast/unplugged.ts';
+import { jazz } from '../cast/jazz.ts';
 import { DUO, dressed } from '../cast/wardrobe.ts';
 import { Q, cable, cableOn, curtain, floor, lamp, metal, partition, spotlight, truss, wood, word } from '../kit.ts';
 import { block, fine, group, hoop, hose, piece, pill, rod } from '../sculpt/shapes.ts';
@@ -47,7 +47,7 @@ function young(): Group {
     outfit: { top: { kind: 'cloth', color: '#6B4A30', color2: '#573A25', rough: 0.9 }, sleeves: 'long', suit: { shirt: old(SEPIA.light, 0.75), tie: old(SEPIA.dark, 0.5), wide: 0.014, notch: 0.5, buttons: 2, lapels: true }, hat: { shape: 'flat', look: { kind: 'cloth', color: SEPIA.deep, color2: '#3A2416', rough: 0.92 }, tilt: -0.14 }, bottom: { kind: 'cloth', color: '#5A3D28', color2: '#4A311F', rough: 0.9 }, tailored: true, shoes: SEPIA.dark, sole: '#1C100A' },
   });
   it.root.name = 'avo-jovem';
-  const bass = sixties(1.12);
+  const bass = jazz(1.04);
   strike(it, { hips: { at: [0, it.build.leg * 0.985, 0], turn: [0, 0, 0] }, spine: [0.02, -0.04, 0.02], neck: [0.05, 0, 0.04], legs: feet(it, 0.14, 0.3) });
   wield(it, bass, old(SEPIA.dark, 0.6), { tilt: 0.92, at: [0.015, -0.03, 0.014], turn: 0.1 });
   fret(it, bass, 0.5); strum(it, bass, -0.05);

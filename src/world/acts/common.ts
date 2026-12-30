@@ -1,4 +1,4 @@
-import { Feet, stretch } from '../../app/domain/gait.ts';
+import { Feet, haste, stretch } from '../../app/domain/gait.ts';
 import type { Track } from '../../app/domain/track.ts';
 import type { Shot } from '../look.ts';
 import { PART, type Row, cycle, leap, mixRows, run, stand, surf, walk, wear } from '../puppet.ts';
@@ -45,6 +45,8 @@ export function travel(rig: Rig, track: Track, x: number, m: Moment, { z = 0, as
   const long = stretch(m.speed, here.move === 'run' ? short.run : short.walk, b.leg * size);
   const phase = feetOf(rig).step(track.strides(x, short) + shift, long);
   const hurry = ease((long - 1.05) / 0.95);
+  // Who is in a hurry stops walking, and runs.
+  const runs = here.move === 'run' ? 1 : haste(m.speed);
   const ground = floor ?? ((at: number) => track.floor(at));
   const under = (ahead: number) => clamp((ground(x + ahead * size * m.way) - here.y) / size, -0.4, 0.5);
   const breath = Math.sin(m.pulse.time * 2.1 + shift);
@@ -53,7 +55,7 @@ export function travel(rig: Rig, track: Track, x: number, m: Moment, { z = 0, as
     if (move === 'slide') return surf(b, tilt, Math.sin(x * 1.2 + shift));
     const still = stand(b, breath, under);
     if (move === 'play' || move === 'ride') return still;
-    const go = move === 'run' ? run(b, phase, under, energy) : walk(b, phase, under, energy, hurry);
+    const go = runs <= 0 ? walk(b, phase, under, energy, hurry) : runs >= 1 || move === 'run' ? run(b, phase, under, energy) : mixRows(walk(b, phase, under, energy, hurry), run(b, phase, under, energy), runs);
     return m.rest > 0 ? mixRows(go, still, ease(m.rest)) : go;
   };
   let r = pose(here.move, here.t, here.tilt);
